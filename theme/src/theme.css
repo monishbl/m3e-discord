@@ -591,6 +591,11 @@ body {
    The (long, unrolled) "is this mine?" selector runs ONCE per message row and only sets flags; everything inside reads
    the flags with style queries. Putting the chain in front of every descendant rule cost ~250 ms per channel switch. */
 $mine { --m3e-own: 1; }
+/* uploads in progress: Discord draws them as bare div.cozy_ rows at the end of the list (no <li>, no message id, so the
+   "is this mine?" chain never sees them), and they are only ever yours */
+[data-list-id="chat-messages"] > div.cozy_2i8Bfm { --m3e-own: 1; }
+/* the upload card is its own surface: no bubble around it */
+[data-list-id="chat-messages"] > div.cozy_2i8Bfm .messageContent_2i8Bfm:has(> .fileWrapper_-9z-XO) { background: none !important; padding: 0 !important; box-shadow: none !important; }
 /* last row of a run: the next item is a new group, a divider or the end (type-based so :has invalidation stays cheap:
    rows are <li>, dividers/spacer are <div>) */
 li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2T)) { --m3e-run-end: 1; }
