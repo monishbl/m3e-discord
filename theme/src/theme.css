@@ -20,7 +20,7 @@
   --m3e-chatbar: floating;    /* floating: pill chat bar island · inline */
   --m3e-mine: right;          /* right: your messages sit on the right (needs userId in theme/config.json) · left */
   --m3e-motion: expressive;   /* expressive: presses swell and bounce, panels rise in (iRice's Material look) · calm: no bounce */
-  --m3e-titlebar: off;        /* off: no title bar, the top edge is one --gap · on: Discord's title bar */
+  --m3e-titlebar: 0;          /* title bar height in steps: 0 hidden (the top edge is one --gap) · 3 Discord's full bar · anything between, e.g. 1.5 */
   --m3e-wincontrols: on;      /* on: minimise / maximise / close at the top right · off: use your window manager */
 
 }
@@ -44,7 +44,7 @@ $loaderframes
 @property --m3e-chatbar { syntax: 'floating | inline'; inherits: false; initial-value: floating; }
 @property --m3e-motion { syntax: 'calm | expressive'; inherits: false; initial-value: expressive; }
 @property --m3e-mine { syntax: 'right | left'; inherits: false; initial-value: right; }
-@property --m3e-titlebar { syntax: 'on | off'; inherits: false; initial-value: off; }
+@property --m3e-titlebar { syntax: '<number> | on | off'; inherits: true; initial-value: 0; }  /* (on / off: the old switch, = 3 / 0) */
 @property --m3e-wincontrols { syntax: 'on | off'; inherits: false; initial-value: on; }
 
 /* ════════════════════════════════════════════════════════════════
@@ -543,10 +543,17 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
    Midnight already moves the bar's buttons (inbox, window controls) into the
    channel header's right end and pads the header for them; these only shrink
    the bar or take the controls out. */
-@container root style(--m3e-titlebar: off) {
-  /* the freed title-bar row becomes one --gap (still a strip to drag the window by),
-     so the top edge matches the bottom/left/right */
-  body { --custom-app-top-bar-height: var(--gap) !important; --top-bar-height: var(--gap) !important; }
+/* height: one --gap at 0 (still a strip to drag the window by, matching the other edges) up to Discord's 32 px at 3 */
+body { --m3e-tb: var(--m3e-titlebar); }
+@container root style(--m3e-titlebar: off) { body { --m3e-tb: 0; } }
+@container root style(--m3e-titlebar: on) { body { --m3e-tb: 3; } }
+body {
+  --m3e-tb-height: calc(var(--gap) + (32px - var(--gap)) * clamp(0, var(--m3e-tb), 3) / 3);
+  --custom-app-top-bar-height: var(--m3e-tb-height) !important;
+  --top-bar-height: var(--m3e-tb-height) !important;
+}
+/* below full height the bar's own title and arrows would be clipped: only its buttons (moved into the header) stay */
+@container root (not style(--m3e-titlebar: 3)) and (not style(--m3e-titlebar: on)) {
   .bar_3zSH5d > :not(.trailing_3zSH5d) { visibility: hidden; }
 }
 @container root style(--m3e-wincontrols: off) {
@@ -554,7 +561,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
   /* the header keeps room only for the bar's buttons, not the controls */
   #app-mount, .base_pog62O { --top-bar-right-margin: calc(32px * var(--button-count, 0) + var(--button-count, 0) * var(--space-xs)) !important; }
 }
-@container root style(--m3e-titlebar: off) and style(--m3e-wincontrols: off) {
+@container root (style(--m3e-titlebar: 0) or style(--m3e-titlebar: off)) and style(--m3e-wincontrols: off) {
   .bar_3zSH5d { display: none !important; }
   #app-mount, .base_pog62O { --top-bar-right-margin: 0px !important; }
 }
@@ -609,8 +616,8 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
     .messageContent_2i8Bfm code.inline { background: color-mix(in oklab, var(--m3e-on-primary-c) 14%, transparent) !important; color: inherit !important; }
     .messageContent_2i8Bfm .timestamp_2i8Bfm, .messageContent_2i8Bfm [class*="edited_"] { color: inherit; opacity: 0.7; }
     /* attachments, embeds, polls and reactions line up on the right too */
-    .container_YUQhib { display: flex !important; flex-direction: column; align-items: flex-end; }
-    .container_YUQhib > * { margin-left: auto; }
+    .container_YUQhib { display: flex !important; flex-direction: column; align-items: safe flex-end; }
+    .container_YUQhib > * { margin-left: auto; max-width: 100%; }
     /* last bubble of your run rounds its bottom-right */
     @container style(--m3e-run-end: 1) {
       .cozy_2i8Bfm .messageContent_2i8Bfm:not(:empty) { border-bottom-right-radius: 22px; }
@@ -956,8 +963,9 @@ button[class*="button_"][class*="lg_"]:active { border-radius: 8px; }
 .menu_M3qk4j .item_M3qk4j:active { border-radius: 20px !important; }
 .menu_M3qk4j .item_M3qk4j.focused_M3qk4j * { color: inherit !important; }
 .menu_M3qk4j .item_M3qk4j.colorDanger_M3qk4j.focused_M3qk4j { background-color: var(--m3e-error-c) !important; color: var(--m3e-on-error-c) !important; }
-.menu_M3qk4j [class*="separator_"] { background: none !important; height: 6px !important; margin: 0 !important; position: relative; }
-.menu_M3qk4j [class*="separator_"]::after { content: ""; position: absolute; left: 12px; right: 12px; top: 2px; height: 2px; border-radius: 1px; background: var(--m3e-canvas); }
+.menu_M3qk4j [class*="separator_"] { background: none !important; border: none !important; height: 9px !important; margin: 0 !important; position: relative; }
+/* one M3 divider (1 px, outline-variant); Discord's own border is dropped so it isn't drawn twice */
+.menu_M3qk4j [class*="separator_"]::after { content: ""; position: absolute; left: 12px; right: 12px; top: 4px; height: 1px; background: var(--m3e-outline-var); }
 /* quick reactions: connected button group (2px gap, inner 8 → 4 pressed, pill ends) */
 .wrapper_Qi4I4L { gap: 2px !important; }
 .wrapper_Qi4I4L .button_Qi4I4L {

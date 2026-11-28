@@ -75,7 +75,7 @@ Paste this into **QuickCSS** and change the words after the colons:
   --m3e-chatbar: floating;  /* or inline */
   --m3e-mine: right;        /* left: your messages stay on the left */
   --m3e-motion: expressive; /* calm: no bounce, nothing swells */
-  --m3e-titlebar: off;      /* on: bring back Discord's title bar */
+  --m3e-titlebar: 0;        /* title bar height: 0 hidden … 3 Discord's full bar */
   --m3e-wincontrols: on;    /* off: no minimise / maximise / close buttons */
 }
 body {
@@ -136,7 +136,7 @@ It's made for Vencord and Vesktop. BetterDiscord might be fine, but nobody's tri
 
 The theme lives in `theme/src/theme.css`, each look's tweaks are in `theme/variants/`, and `node theme/build.mjs` builds them all into `dist/`. Add `--install` to drop them straight into Vencord. Put your ID in `theme/config.json` (copy `config.example.json`) and you won't need the snippet.
 
-To watch changes live, start Discord with `--remote-debugging-port=9222`. Then `node tools/cdp.mjs css dist/dev.css` puts your build on screen. The `tools/` folder also has a lag meter, a contrast checker, and `accent-check.mjs`, which runs every possible accent colour through the theme and checks it stays readable. `mockups/` holds the early sketches this grew from.
+To watch changes live, start Discord with `--remote-debugging-port=9222`. Then `node tools/cdp.mjs css dist/dev.css` puts your build on screen. The `tools/` folder also has a lag meter, a contrast checker, `accent-check.mjs`, which runs every possible accent colour through the theme and checks it stays readable, and `selcheck.mjs`, which asks Discord's own browser engine whether every selector in a build is valid. `mockups/` holds the early sketches this grew from.
 </details>
 
 <br>
