@@ -656,7 +656,7 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
     .messageContent_2i8Bfm .timestamp_2i8Bfm, .messageContent_2i8Bfm [class*="edited_"] { color: inherit; opacity: 0.7; }
     /* attachments, embeds, polls and reactions line up on the right too */
     .container_YUQhib { display: flex !important; flex-direction: column; align-items: safe flex-end; }
-    .container_YUQhib > * { margin-left: auto; max-width: 100%; }
+    .container_YUQhib > * { margin-left: auto; }   /* (no max-width here: it would replace Discord's own cap on media, which then fills the row) */
     /* last bubble of your run rounds its bottom-right */
     @container style(--m3e-run-end: 1) {
       .cozy_2i8Bfm .messageContent_2i8Bfm:not(:empty) { border-bottom-right-radius: 22px; }
