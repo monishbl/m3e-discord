@@ -623,6 +623,10 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
     /* attachments, embeds, polls and reactions line up on the right too */
     .container_YUQhib { display: flex !important; flex-direction: column; align-items: safe flex-end; }
     .container_YUQhib > * { margin-left: auto; }   /* (no max-width here: it would replace Discord's own cap on media, which then fills the row) */
+    /* a narrow image (a tall screenshot) is an inline block inside Discord's fixed 550 px media box: push it to the box's
+       right end too (its own contents keep normal alignment) */
+    .visualMediaItemContainer_idVBIj { text-align: end; }
+    .visualMediaItemContainer_idVBIj > * { text-align: start; }
     /* last bubble of your run rounds its bottom-right */
     @container style(--m3e-run-end: 1) {
       .cozy_2i8Bfm .messageContent_2i8Bfm:not(:empty) { border-bottom-right-radius: 22px; }
