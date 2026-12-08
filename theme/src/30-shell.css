@@ -89,7 +89,6 @@
 .aside_HbUF2J { padding: 0; background: none; }
 .aside_HbUF2J .user-profile-sidebar { margin-left: var(--gap); box-shadow: none; background-position: center; background-size: cover; }
 .outer_P1YEjQ, .inner_P1YEjQ { border-radius: var(--m3e-island-radius) !important; }
-.root_NxZlvf { background: none; }
 #user-profile-editing-panel.isExpanded_s3DB6Y + .outer_P1YEjQ { border-radius: 0 var(--m3e-island-radius) var(--m3e-island-radius) 0 !important; }
 .sidebarContainer_MLLsfk { margin-inline-start: var(--gap); }   /* mod view */
 

@@ -2,7 +2,7 @@
  * @name M3E Discord Light
  * @description M3E Discord in daylight: neutral blue-grey surfaces with the Midnight-seeded expressive accents (light scheme). Keep Discord's own appearance on Dark; this theme repaints it.
  * @author monishbl
- * @version 2.0.0
+ * @version 2.1.0
  * @source https://github.com/monishbl/m3e-discord
  */
 
@@ -21,7 +21,10 @@
   --m3e-motion: expressive;   /* expressive: presses swell and bounce, panels rise in (iRice's Material look) · calm: no bounce */
   --m3e-titlebar: 0;          /* title bar height in steps: 0 hidden (the top edge is one --gap) · 3 Discord's full bar · anything between, e.g. 1.5 */
   --m3e-wincontrols: on;      /* on: minimise / maximise / close at the top right · off: use your window manager */
-
+  --m3e-density: comfortable; /* comfortable · compact: shorter channel rows, tighter bubbles, a slimmer chat bar */
+  /* fonts — unset by default; name any font installed on your computer (or @import one in QuickCSS):
+     --m3e-font: 'Inter';          text and headings
+     --m3e-code-font: 'Fira Code'; code blocks */
 }
 body {
   --gap: 8px;                 /* space between islands */
@@ -78,6 +81,7 @@ body {
 @property --m3e-mine { syntax: 'right | left'; inherits: false; initial-value: right; }
 @property --m3e-titlebar { syntax: '<number> | on | off'; inherits: true; initial-value: 0; }  /* (on / off: the old switch, = 3 / 0) */
 @property --m3e-wincontrols { syntax: 'on | off'; inherits: false; initial-value: on; }
+@property --m3e-density { syntax: 'comfortable | compact'; inherits: false; initial-value: comfortable; }
 
 /* ════════════════════════════════════════════════════════════════
    COLOUR ROLES
@@ -501,10 +505,11 @@ body {
   --elevation-medium: none;
   --elevation-high: none;
 
-  --font-primary: 'Google Sans Flex', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif;
-  --font-display: 'Google Sans Flex', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif;
+  /* --m3e-font / --m3e-code-font (unset by default) go first; a font that isn't there falls through to the next */
+  --font-primary: var(--m3e-font, 'Google Sans Flex'), 'Google Sans Flex', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif;
+  --font-display: var(--font-primary);
   --font-headline: var(--font-display);
-  --font-code: 'Google Sans Code', 'gg mono', 'Source Code Pro', Consolas, monospace;
+  --font-code: var(--m3e-code-font, 'Google Sans Code'), 'Google Sans Code', 'gg mono', 'Source Code Pro', Consolas, monospace;
 }
 .app_QbT-Jy, #app-mount, body { background: transparent !important; }
 
@@ -637,7 +642,6 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 .aside_HbUF2J { padding: 0; background: none; }
 .aside_HbUF2J .user-profile-sidebar { margin-left: var(--gap); box-shadow: none; background-position: center; background-size: cover; }
 .outer_P1YEjQ, .inner_P1YEjQ { border-radius: var(--m3e-island-radius) !important; }
-.root_NxZlvf { background: none; }
 #user-profile-editing-panel.isExpanded_s3DB6Y + .outer_P1YEjQ { border-radius: 0 var(--m3e-island-radius) var(--m3e-island-radius) 0 !important; }
 .sidebarContainer_MLLsfk { margin-inline-start: var(--gap); }   /* mod view */
 
@@ -683,6 +687,8 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 body { --m3e-tb: var(--m3e-titlebar); }
 @container root style(--m3e-titlebar: off) { body { --m3e-tb: 0; } }
 @container root style(--m3e-titlebar: on) { body { --m3e-tb: 3; } }
+/* macOS app: its window buttons are drawn by the system, top left, and need the full bar */
+html.platform-osx body { --m3e-tb: 3; }
 body {
   --m3e-tb-height: calc(var(--gap) + (32px - var(--gap)) * clamp(0, var(--m3e-tb), 3) / 3);
   --custom-app-top-bar-height: var(--m3e-tb-height) !important;
@@ -732,7 +738,7 @@ body {
 .inviteToolbar_zrUwGA { padding-right: 0; }
 /* side chats and voice sidebars end the header themselves */
 .page_pog62O:has(> div > .chatLayerWrapper_FrbQJp) .chat_z_gUBg.threadSidebarOpen_z_gUBg .toolbar_ybUK7Z,
-.video_hbKzX7.sidebarOpen_hbKzX7 .toolbar_ybUK7Z { padding-right: 0; }
+.video_hbKzX7.sidebarOpen_hbKzX7:not(.noChat_hbKzX7) .toolbar_ybUK7Z { padding-right: 0; }
 .chat_z_gUBg > .layerContainer_VVADeK { z-index: 999; }
 .base_pog62O:has(> :is(.notice_Q02kKo, .notice_6g5Jai)) > .bar_3zSH5d > .trailing_3zSH5d {
   top: calc(var(--top-bar-height) + 8px + 40px + var(--gap));
@@ -1393,7 +1399,6 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
 #app-mount .channelTextArea_z_gUBg { margin: 0; border: none; }
 .stackedBars_2x8-Qn { background: none !important; }
 .slateTextArea_q99V_- { margin-left: 2px; }
-.attachedBars_2x8-Qn { background: none; }
 .typing_U9Tvvz { position: absolute; order: -1; top: calc(-1 * (26px + var(--gap))); left: 0; height: 26px; padding: 0 0 0 var(--space-sm); }
 .wrapper_ST_Y69 { margin: var(--gap) 0 0; height: var(--chatbar-height); padding: 0; border-radius: var(--m3e-island-radius); background-color: var(--m3e-s-low); }
 
@@ -1602,6 +1607,19 @@ input[class*="input_"], [class*="inputWrapper_"] input { border-radius: 14px; }
 }
 .container_9AraPt:active .switchIndicator_9AraPt::after { width: 28px; height: 28px; }
 .container_9AraPt:has(input:disabled) { opacity: 0.38; }
+
+/* ════════════════════════════════════════════════════════════════
+   DENSITY — --m3e-density: compact
+   Member and DM rows keep their height: Discord positions those lists from fixed row sizes.
+   ════════════════════════════════════════════════════════════════ */
+@container root style(--m3e-density: compact) {
+  body { --chatbar-height: 48px; }
+  .attachWrapper_7TM4SO { padding-block: 4px !important; }   /* Discord's 12px would hold the bar at 64 */
+  .wrapper_TNyK-N .link_TNyK-N { min-height: 32px; }
+  .containerDefault_yOdhm_ { padding-top: 8px !important; }
+  .cozy_2i8Bfm .messageContent_2i8Bfm:not(:empty) { padding: 4px 12px 5px !important; margin-top: 1px; }
+  li.messageListItem_SY_P2T > .groupStart_SY_P2T { margin-top: 8px; }
+}
 
 /* ════════════════════════════════════════════════════════════════
    EXPRESSIVE MOTION — iRice's Material look, in CSS (on by default;

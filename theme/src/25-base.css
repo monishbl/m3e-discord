@@ -23,10 +23,11 @@ body {
   --elevation-medium: none;
   --elevation-high: none;
 
-  --font-primary: 'Google Sans Flex', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif;
-  --font-display: 'Google Sans Flex', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif;
+  /* --m3e-font / --m3e-code-font (unset by default) go first; a font that isn't there falls through to the next */
+  --font-primary: var(--m3e-font, 'Google Sans Flex'), 'Google Sans Flex', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif;
+  --font-display: var(--font-primary);
   --font-headline: var(--font-display);
-  --font-code: 'Google Sans Code', 'gg mono', 'Source Code Pro', Consolas, monospace;
+  --font-code: var(--m3e-code-font, 'Google Sans Code'), 'Google Sans Code', 'gg mono', 'Source Code Pro', Consolas, monospace;
 }
 .app_QbT-Jy, #app-mount, body { background: transparent !important; }
 

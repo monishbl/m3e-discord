@@ -6,7 +6,6 @@
 #app-mount .channelTextArea_z_gUBg { margin: 0; border: none; }
 .stackedBars_2x8-Qn { background: none !important; }
 .slateTextArea_q99V_- { margin-left: 2px; }
-.attachedBars_2x8-Qn { background: none; }
 .typing_U9Tvvz { position: absolute; order: -1; top: calc(-1 * (26px + var(--gap))); left: 0; height: 26px; padding: 0 0 0 var(--space-sm); }
 .wrapper_ST_Y69 { margin: var(--gap) 0 0; height: var(--chatbar-height); padding: 0; border-radius: var(--m3e-island-radius); background-color: var(--m3e-s-low); }
 

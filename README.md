@@ -44,43 +44,49 @@ Same theme, five moods. Choose the one that matches your room's lighting.
 
 ## Install in under a minute.
 
-You'll need [Vencord](https://vencord.dev) (or Vesktop).
+The [setup page](https://monishbl.github.io/m3e-discord/) walks you through it and gives you the right link. Short version:
 
-1. **Open the theme settings.** In Discord: Settings → **Themes** → **Online Themes**.
-2. **Paste one link.**
+**Vencord, Vesktop, Equicord, Equibop:** Settings → **Themes** → **Online Themes**, paste one link.
 
-   | Look | Link |
-   |---|---|
-   | Midnight | `https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/m3e-midnight.theme.css` |
-   | Nord | `https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/m3e-nord.theme.css` |
-   | AMOLED | `https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/m3e-amoled.theme.css` |
-   | Light | `https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/m3e-light.theme.css` |
-   | Classic | `https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/m3e-classic.theme.css` |
+| Look | Link |
+|---|---|
+| Midnight | `https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/m3e-midnight.theme.css` |
+| Nord | `https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/m3e-nord.theme.css` |
+| AMOLED | `https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/m3e-amoled.theme.css` |
+| Light | `https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/m3e-light.theme.css` |
+| Classic | `https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/m3e-classic.theme.css` |
 
-3. **Want to be on the right?** Get your snippet from the [setup page](https://monishbl.github.io/m3e-discord/) and paste it into **QuickCSS**, just below Themes in the same settings.
+**BetterDiscord:** save a file from [`dist/betterdiscord/`](dist/betterdiscord) into your themes folder and switch it on. It fetches the theme, so it stays up to date.
 
-One look at a time: they don't share the stage well. And keep Discord itself on **Dark**, even for the Light look, which does its own repainting.
+**Discord in a browser:** with the Stylus extension, open a file from [`dist/browser/`](dist/browser) as raw and choose **Install style**. With the Vencord extension, use the links above.
+
+One look at a time: they don't share the stage well. And keep Discord itself on **Dark**, even for the Light look, which does its own repainting. The phone apps can't load themes.
 
 <br>
 
 ## Make it yours.
 
-Paste this into **QuickCSS** and change the words after the colons:
+The [setup page](https://monishbl.github.io/m3e-discord/) has a builder with a preview: click what you want, copy the result, paste it into **QuickCSS** (or your app's custom CSS). It also writes the snippet that puts your own messages on the right.
+
+Prefer typing? These are all the settings:
 
 ```css
 :root {
-  --m3e-bubbles: on;        /* off: plain messages, no bubbles */
-  --m3e-accent: auto;       /* or any colour, like #5865f2: text stays readable whatever you pick */
-  --m3e-shapes: on;         /* off: round server icons only */
-  --m3e-chatbar: floating;  /* or inline */
-  --m3e-mine: right;        /* left: your messages stay on the left */
-  --m3e-motion: expressive; /* calm: no bounce, nothing swells */
-  --m3e-titlebar: 0;        /* title bar height: 0 hidden … 3 Discord's full bar */
-  --m3e-wincontrols: on;    /* off: no minimise / maximise / close buttons */
+  --m3e-bubbles: on;            /* off: plain messages, no bubbles */
+  --m3e-accent: auto;           /* or any colour, like #5865f2: text stays readable whatever you pick */
+  --m3e-shapes: on;             /* off: round server icons only */
+  --m3e-chatbar: floating;      /* or inline */
+  --m3e-mine: right;            /* left: your messages stay on the left */
+  --m3e-motion: expressive;     /* calm: no bounce, nothing swells */
+  --m3e-density: comfortable;   /* compact: shorter channel rows, tighter bubbles, slimmer chat bar */
+  --m3e-titlebar: 0;            /* title bar height: 0 hidden … 3 Discord's full bar (macOS always keeps it) */
+  --m3e-wincontrols: on;        /* off: no minimise / maximise / close buttons */
+  /* --m3e-font: 'Inter'; */        /* any font on your computer */
+  /* --m3e-code-font: 'Fira Code'; */
 }
 body {
-  --gap: 8px;               /* space between panels */
-  --m3e-chat-max: 1280px;   /* how wide the messages get; none for edge to edge */
+  --gap: 8px;                   /* space between panels */
+  --m3e-chat-max: 1280px;       /* how wide the messages get; none for edge to edge */
 }
 ```
 
@@ -91,7 +97,7 @@ body {
 <details>
 <summary><b>My messages are still on the left.</b></summary>
 <br>
-Grab your snippet from the <a href="https://monishbl.github.io/m3e-discord/">setup page</a> and paste it into QuickCSS. It needs a profile picture, because Discord's default avatars don't carry your name tag. And if you send more than about 24 messages in a row, the rest drift back to the left. Maybe let someone else talk.
+Put your user ID into the builder on the <a href="https://monishbl.github.io/m3e-discord/">setup page</a> and paste the result into QuickCSS. It needs a profile picture, because Discord's default avatars don't carry your name tag. And if you send more than about 24 messages in a row, the rest drift back to the left. Maybe let someone else talk.
 </details>
 
 <details>
@@ -125,9 +131,9 @@ Set Discord's own appearance to Dark. The Light look repaints the dark one; Disc
 </details>
 
 <details>
-<summary><b>Does it work with BetterDiscord?</b></summary>
+<summary><b>Does it work with BetterDiscord and in a browser?</b></summary>
 <br>
-It's made for Vencord and Vesktop. BetterDiscord might be fine, but nobody's tried it yet. Be the first.
+There's a file for each (see Install). It's built and tested on Vencord, though, so if something looks off elsewhere, <a href="https://github.com/monishbl/m3e-discord/issues">say so</a>.
 </details>
 
 <details>
@@ -137,6 +143,10 @@ It's made for Vencord and Vesktop. BetterDiscord might be fine, but nobody's tri
 The theme lives in `theme/src/`, one file per area (colours, layout, title bar, messages and so on), each look's tweaks are in `theme/variants/`, and `node theme/build.mjs` builds them all into `dist/`. Add `--install` to drop them straight into Vencord. Put your ID in `theme/config.json` (copy `config.example.json`) and you won't need the snippet.
 
 To watch changes live, start Discord with `--remote-debugging-port=9222`. Then `node tools/cdp.mjs css dist/dev.css` puts your build on screen. `node tools/check.mjs` walks Discord and checks the things that have broken before (put a few of your channel paths in `config.json` first). The `tools/` folder also has a lag meter, a contrast checker, `accent-check.mjs`, which runs every possible accent colour through the theme and checks it stays readable, and `selcheck.mjs`, which asks Discord's own browser engine whether every selector in a build is valid. `mockups/` holds the early sketches this grew from.
+
+`node tools/classcheck.mjs` is the early warning: it reads Discord's public stylesheets and lists any class the theme names that no longer exists, with candidates for its new name. GitHub runs it every Monday and opens an issue if something has gone.
+
+**Releasing:** everyone's theme link points at `main`, so work happens on `next`. To try it for real, point your own theme link at the `next` branch; when it holds up, merge `next` into `main`.
 </details>
 
 <br>

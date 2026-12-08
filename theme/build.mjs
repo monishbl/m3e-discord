@@ -1,6 +1,11 @@
 // Build M3E Discord.
 //   node theme/build.mjs            -> dist/m3e-<variant>.theme.css for every variants/*.css (+ dist/dev.css for live injection)
 //   node theme/build.mjs --install  -> also writes them into ~/.config/Vencord/themes/, with your user ID from config.json
+// Every look is written for each kind of client:
+//   dist/m3e-<v>.theme.css                Vencord / Vesktop / Equicord / Equibop online link (raw.githubusercontent)
+//   docs/theme/m3e-<v>.css                the same file on GitHub Pages, served as text/css so it can be @import-ed
+//   dist/betterdiscord/m3e-<v>.theme.css  a small BetterDiscord theme that @imports the Pages copy (stays up to date)
+//   dist/browser/m3e-<v>.user.css         userstyle for Discord in a browser (Stylus), updates itself
 // The source (src/*.css, concatenated in name order) uses three macros the build expands:
 //   $shapes        -> :root { --m3e-shape-<name>[-r<deg>]: polygon(...) } for every shape referenced as var(--m3e-shape-…)
 //   $springs       -> :root { --m3e-spring-<name>: linear(...); --m3e-dur-<name>: <ms> }
@@ -89,11 +94,36 @@ const build = (vfile, mine) => {
 };
 const dist = path.join(here, '..', 'dist'); fs.mkdirSync(dist, { recursive: true });
 for (const f of fs.readdirSync(dist)) if (f.endsWith('.theme.css')) fs.rmSync(path.join(dist, f));
+const PAGES = 'https://monishbl.github.io/m3e-discord/theme', RAW = 'https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist';
+const out = { pages: path.join(here, '..', 'docs', 'theme'), bd: path.join(dist, 'betterdiscord'), web: path.join(dist, 'browser') };
+for (const d of Object.values(out)) { fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true }); }
+const forClients = (id, css) => {
+  const header = css.match(/^\/\*\*[\s\S]*?\*\//)[0], meta = k => header.match(new RegExp(`@${k} (.*)`))[1];
+  fs.writeFileSync(path.join(out.pages, `${id}.css`), css);
+  fs.writeFileSync(path.join(out.bd, `${id}.theme.css`), `${header}\n@import url('${PAGES}/${id}.css');\n`);
+  const imports = css.match(/^@import .*$/gm) || [];
+  const body = css.slice(header.length).replace(/^@import .*$\n?/gm, '').trim();
+  fs.writeFileSync(path.join(out.web, `${id}.user.css`), `/* ==UserStyle==
+@name         ${meta('name')}
+@namespace    github.com/monishbl/m3e-discord
+@version      ${meta('version')}
+@description  ${meta('description')}
+@author       monishbl
+@license      MIT
+@updateURL    ${RAW}/browser/${id}.user.css
+==/UserStyle== */
+${imports.join('\n')}
+@-moz-document domain("discord.com") {
+${body}
+}
+`);
+};
 const install = process.argv.includes('--install'), themesDir = path.join(os.homedir(), '.config/Vencord/themes');
 if (install) fs.mkdirSync(themesDir, { recursive: true });
 for (const vf of variants) {
   const name = `m3e-${vf.replace('.css', '')}.theme.css`, css = build(vf);
   fs.writeFileSync(path.join(dist, name), css);
+  forClients(name.replace('.theme.css', ''), css);
   console.log(`built dist/${name} (${(css.length / 1024).toFixed(1)} KB)`);
   if (install) { fs.writeFileSync(path.join(themesDir, name), build(vf, personalMine)); console.log(`  installed ${name}${personalMine ? ' (with your user ID)' : ''}`); }
 }

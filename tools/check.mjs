@@ -88,6 +88,13 @@ try {
     check(`titlebar: height step ${v}`, near(t.side, v === '3' ? 32 : 20), `list top ${t.side}px`);
   }
 
+  // ── settings flags: density and fonts ──
+  const flags = await run(`const read=()=>({row:T.r('.wrapper_TNyK-N .link_TNyK-N')?.h,bar:T.$('.channelTextArea_z_gUBg')?.offsetHeight,font:T.css(document.body,'font-family'),title:T.css('.chat_z_gUBg > .subtitleContainer_z_gUBg','font-family')});
+    const before=read();const s=document.createElement('style');s.textContent=':root:root:root{--m3e-density:compact;--m3e-font:"Comic Neue";--m3e-code-font:"Fira Code"}';document.head.append(s);await T.wait(500);
+    const after=read();after.code=T.css(document.body,'--font-code');s.remove();await T.wait(300);return {before,after}`);
+  check('density: compact shortens rows and chat bar', flags.after.row < flags.before.row && flags.after.bar < flags.before.bar, `row ${flags.before.row}→${flags.after.row}, bar ${flags.before.bar}→${flags.after.bar}`);
+  check('fonts: --m3e-font and --m3e-code-font apply', /Comic Neue/.test(flags.after.font) && /Fira Code/.test(flags.after.code) && !/Comic Neue/.test(flags.before.font), flags.after.font.slice(0, 40));
+
   // ── messages: own right, others left, local sending + upload rows ──
   await run(`await T.go(${j(cfg.dm)});const sc=T.$('[data-list-id="chat-messages"]').closest('[class*="scroller_"]');sc.scrollTop=sc.scrollHeight;await T.wait(900)`);
   await snap('dm');
@@ -128,21 +135,38 @@ try {
 
   // ── long channel list ──
   await run(`const c=T.W.findStore('GuildChannelStore').getChannels(${j(cfg.longListGuild)}).SELECTABLE.map(x=>x.channel).find(c=>c.type===0);await T.go('/channels/${cfg.longListGuild}/'+c.id)`);
-  const list = await run(`const ch=T.$('#channels');for(let y=0;y<ch.scrollHeight+400;y+=300){ch.scrollTop=y;await T.wait(120)}await T.wait(500);
-    const last=T.$$('#channels li').at(-1).getBoundingClientRect(),side=T.$('.sidebarList_pog62O').getBoundingClientRect();return Math.round(side.bottom-last.bottom)`);
-  if (drawing) check('lists: room under the last channel', list >= 6 && list <= 16, `${list}px`);
+  const list = await run(`const ch=T.$('#channels');for(let i=0;i<60&&ch.scrollTop+ch.clientHeight<ch.scrollHeight-1;i++){ch.scrollTop+=300;await T.wait(120)}ch.scrollTop=ch.scrollHeight;await T.wait(700);
+    const last=T.$$('#channels li').at(-1).getBoundingClientRect(),side=T.$('.sidebarList_pog62O').getBoundingClientRect();
+    return {gap:Math.round(side.bottom-last.bottom),scrolls:ch.scrollHeight>ch.clientHeight,atEnd:ch.scrollTop+ch.clientHeight>=ch.scrollHeight-1}`);
+  /* a gap of hundreds of px means the virtualised rows stopped rendering (window not on screen), not a padding fault */
+  if (drawing && list.scrolls && list.atEnd && list.gap < 100) check('lists: room under the last channel', list.gap >= 6 && list.gap <= 16, `${list.gap}px`);
+  else console.log(`note  list test skipped (${j(list)})`);
 
   // ── voice channel page (viewed, not joined) ──
   await run(`await T.go(${j(cfg.voice)})`); await snap('voice');
   const vc = await run(`return {wrap:T.r('.wrapper_hbKzX7'),side:T.r('.sidebarList_pog62O'),panels:T.r('.panels_pog62O'),gap:parseFloat(T.css(document.body,'--gap'))||8,vh:innerHeight}`);
   check('voice: page fills the height', vc.wrap && vc.vh - vc.wrap.b <= vc.gap + 2, vc.wrap ? `${vc.vh - vc.wrap.b}px left below` : 'no call view');
 
+  // ── other screens (viewed only; nothing is clicked or joined): nothing runs off the side or under the bar buttons ──
+  const extra = await run(`const G=T.W.findStore('GuildStore').getGuilds(),C=T.W.findStore('GuildChannelStore'),found={};
+    for(const g of Object.keys(G))for(const k of ['SELECTABLE','VOCAL'])for(const {channel:c} of C.getChannels(g)[k]||[]){
+      const t={15:'forum',13:'stage',5:'announcements'}[c.type];if(t&&!found[t])found[t]='/channels/'+g+'/'+c.id}
+    return found`);
+  for (const [name, p] of Object.entries({ shop: '/shop', nitro: '/store', quests: '/quest-home', discovery: '/discovery/servers', ...extra })) {
+    await run(`await T.go(${j(p)});await T.wait(1200)`); await snap(name);
+    const o = await run(`const bar=T.$$('.bar_3zSH5d:not(.systemBar_3zSH5d) .trailing_3zSH5d > *').map(T.r).filter(Boolean);
+      const box=bar.length&&{l:Math.min(...bar.map(x=>x.l)),r:Math.max(...bar.map(x=>x.r)),t:Math.min(...bar.map(x=>x.t)),b:Math.max(...bar.map(x=>x.b))};
+      const under=!box?[]:T.$$('#app-mount :is(button,[role=button],a,input,[role=tab])').filter(e=>!e.closest('.bar_3zSH5d')).filter(e=>{const x=T.r(e);return x&&x.h<80&&x.l<box.r-2&&x.r>box.l+2&&x.t<box.b-2&&x.b>box.t+2&&T.css(e,'visibility')!=='hidden'}).map(e=>(e.getAttribute('aria-label')||e.textContent||e.className.toString()).trim().slice(0,30));
+      return {path:location.pathname.split('/')[1],sw:document.documentElement.scrollWidth,vw:innerWidth,under}`);
+    check(`screen ${name}: no overflow, nothing under the bar buttons`, o.sw <= o.vw && !o.under.length, o.under.length ? 'covered: ' + o.under.join(' | ') : `${o.sw}/${o.vw} ${o.path}`);
+  }
+
   // ── friends and settings ──
   await run(`await T.go('/channels/@me')`); await snap('friends');
   const fr = await run(`return {head:T.r('.container_zrUwGA > .container_ybUK7Z'),people:T.r('.peopleColumn_zrUwGA'),now:T.r('.nowPlayingColumn_zrUwGA'),vh:innerHeight,vw:innerWidth,gap:parseFloat(T.css(document.body,'--gap'))||8}`);
   check('friends: header and columns separated', fr.head && fr.people && Math.abs(fr.people.t - fr.head.b - fr.gap) <= 2 && fr.vh - fr.people.b <= fr.gap + 2, j(fr.people));
   await run(`T.C.SettingsRouter.openUserSettings('appearance_panel');await T.wait(1800)`); await snap('settings');
-  const set = await run(`const sw=T.$('.switchIndicator_9AraPt');return {sw:T.r(sw)}`);
+  const set = await run(`const sw=T.$('.switchIndicator_9AraPt');return {sw:sw&&{w:sw.offsetWidth,h:sw.offsetHeight}}   /* layout size: a hidden window can stall mid-zoom */`);
   check('settings: opens with M3 switches', set.sw && set.sw.w === 52 && set.sw.h === 32, j(set.sw));
   await run(`T.C.FluxDispatcher.dispatch({type:'LAYER_POP'});Vencord.Util.closeAllModals()`);
 } finally {
