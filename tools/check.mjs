@@ -88,9 +88,13 @@ try {
     check(`titlebar: height step ${v}`, near(t.side, v === '3' ? 32 : 20), `list top ${t.side}px`);
   }
 
+  const mid = await run(`const a=T.$('.channelTextArea_z_gUBg'),c=e=>{const r=e.getBoundingClientRect();return r.top+r.height/2};
+    return [a.querySelector('[class*="attachButton_"]'),a.querySelector('[class*="placeholder_"]'),a.querySelector('[class*="buttons_"] svg')].filter(Boolean).map(e=>Math.round(c(e)-c(a)))`);
+  check('chat bar: +, text and icons share the centre line', mid.length >= 2 && mid.every(d => Math.abs(d) <= 1), 'off centre by ' + j(mid));
+
   // ── settings flags: density and fonts ──
   const flags = await run(`const read=()=>({row:T.r('.wrapper_TNyK-N .link_TNyK-N')?.h,bar:T.$('.channelTextArea_z_gUBg')?.offsetHeight,font:T.css(document.body,'font-family'),title:T.css('.chat_z_gUBg > .subtitleContainer_z_gUBg','font-family')});
-    const before=read();const s=document.createElement('style');s.textContent=':root:root:root{--m3e-density:compact;--m3e-font:"Comic Neue";--m3e-code-font:"Fira Code"}';document.head.append(s);await T.wait(500);
+    const before=read();const s=document.createElement('style');s.textContent=':root:root:root{--m3e-density:compact;--m3e-font:"Comic Neue";--m3e-code-font:"Fira Code"}';document.head.append(s);await T.go('/channels/@me');await T.go(${j(cfg.channel)});
     const after=read();after.code=T.css(document.body,'--font-code');s.remove();await T.wait(300);return {before,after}`);
   check('density: compact shortens rows and chat bar', flags.after.row < flags.before.row && flags.after.bar < flags.before.bar, `row ${flags.before.row}→${flags.after.row}, bar ${flags.before.bar}→${flags.after.bar}`);
   check('fonts: --m3e-font and --m3e-code-font apply', /Comic Neue/.test(flags.after.font) && /Fira Code/.test(flags.after.code) && !/Comic Neue/.test(flags.before.font), flags.after.font.slice(0, 40));
@@ -117,6 +121,9 @@ try {
     D.dispatch({type:'UPLOAD_FAIL',channelId:ch,file});await T.wait(300);o.left=T.W.findStore('UploadStore').getFiles(ch).length;return o`);
   check('messages: upload in progress sits right', upl.found && upl.inset <= 24, j(upl));
   check('check: fake upload removed', upl.left === 0, '');
+
+  const dm = await run(`return T.$$('.channel_zln_tS.dm_zln_tS [class*="interactive_"]').slice(0,4).map(e=>({bg:T.css(e,'background-color'),r:parseFloat(T.css(e,'border-top-left-radius'))}))`);
+  check('dm list: rows are cards with grouped corners', dm.length > 1 && dm.every(x => x.bg !== 'rgba(0, 0, 0, 0)') && dm[0].r === 16, j(dm.map(x => x.r)));
 
   // ── image viewer ──
   const view = await run(`const url='https://cdn.discordapp.com/embed/avatars/0.png';Vencord.Util.openMediaModal({items:[{url,original:url,proxyUrl:url,type:'IMAGE',width:256,height:256}]});await T.wait(1200);

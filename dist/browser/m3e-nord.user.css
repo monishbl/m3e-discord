@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         M3E Discord Nord
 @namespace    github.com/monishbl/m3e-discord
-@version      2.1.0
+@version      2.1.1
 @description  M3E Discord in Nord: the colours of refact0r's Midnight (nord) flavour (Polar Night panels, Snow Storm text, Frost accent, Aurora highlights).
 @author       monishbl
 @license      MIT
@@ -931,6 +931,17 @@ body {
 }
 .channel_zln_tS [class*="selected_"] [class*="name_"] { color: var(--m3e-on-secondary-c) !important; }
 
+/* conversations get the same cards as server channels: tonal rows, 16 corners at the ends of the list, 4 between */
+.channel_zln_tS.dm_zln_tS [class*="interactive_"]:not([class*="selected_"]) {
+  background-color: var(--m3e-s);
+  border-radius: 4px !important;
+}
+.channel_zln_tS.dm_zln_tS [class*="interactive_"]:not([class*="selected_"]):hover { background-color: var(--m3e-s-high); }
+h2 + .channel_zln_tS.dm_zln_tS [class*="interactive_"]:not([class*="selected_"]) { border-top-left-radius: 16px !important; border-top-right-radius: 16px !important; }
+.channel_zln_tS.dm_zln_tS:not(:has(+ .dm_zln_tS)) [class*="interactive_"]:not([class*="selected_"]) { border-bottom-left-radius: 16px !important; border-bottom-right-radius: 16px !important; }
+.channel_zln_tS.dm_zln_tS [class*="selected_"][class*="interactive_"] { background-color: var(--m3e-primary-c) !important; }
+.channel_zln_tS.dm_zln_tS [class*="selected_"] :is([class*="name_"], [class*="subText_"], [class*="closeButton_"]) { color: var(--m3e-on-primary-c) !important; }
+
 /* ════════════════════════════════════════════════════════════════
    MEMBER LIST — segmented
    ════════════════════════════════════════════════════════════════ */
@@ -972,9 +983,8 @@ body {
 .buttons_g6VwXp > :last-child { border-top-right-radius: 18px !important; border-bottom-right-radius: 18px !important; }
 .buttons_g6VwXp > button:hover,
 .buttons_g6VwXp .audioButtonParent_gKpIZP:hover { background-color: var(--m3e-s-highest) !important; }
-.buttons_g6VwXp > :is(button, .audioButtonParent_gKpIZP):active { border-radius: 4px !important; }
-.buttons_g6VwXp > :first-child:active { border-radius: 18px 4px 4px 18px !important; }
-.buttons_g6VwXp > :last-child:active { border-radius: 4px 18px 18px 4px !important; }
+/* No :active shape here or on the header and voice-card toggles: squaring and widening on press, then expanding
+   again when Discord flips the state, read as two animations. The press spring overshot those corners to ~0 too. */
 /* a toggled mic / headset / game: like a QS tile switching on, it expands
    and rounds into a pill; switched off, it collapses back to its corners */
 .buttons_g6VwXp .audioButtonParent_gKpIZP:has(> [role="switch"][aria-checked="true"]),
@@ -984,10 +994,6 @@ body {
 }
 .buttons_g6VwXp > .audioButtonParent_gKpIZP:has(> [role="switch"][aria-checked="true"]) { min-width: 61px; }
 .buttons_g6VwXp > button[aria-checked="true"] { min-width: 44px; }
-/* pressed while on: a little squarer than the pill (×0.7), not square */
-.buttons_g6VwXp .audioButtonParent_gKpIZP:has(> [role="switch"][aria-checked="true"]):active,
-.buttons_g6VwXp > button[aria-checked="true"]:active { border-radius: 11px !important; }
-
 /* voice connected card: a connected button group. Discord wraps each button in its own element (so :first-child
    is the wrapper's), paints the colour on an inner .buttonColor_ and marks "on" there, and lays them out in a grid;
    flex lets the active one widen. */
@@ -1009,14 +1015,10 @@ body {
 .actionButtons_9U6LUN .button_9U6LUN:hover { background-color: var(--m3e-s-highest) !important; }
 .actionButtons_9U6LUN > :first-child:is(.button_9U6LUN), .actionButtons_9U6LUN > :first-child .button_9U6LUN { border-radius: 20px 8px 8px 20px !important; }
 .actionButtons_9U6LUN > :last-child:is(.button_9U6LUN), .actionButtons_9U6LUN > :last-child .button_9U6LUN { border-radius: 8px 20px 20px 8px !important; }
-.actionButtons_9U6LUN .button_9U6LUN:active { border-radius: 4px !important; }
-.actionButtons_9U6LUN > :first-child:is(.button_9U6LUN):active, .actionButtons_9U6LUN > :first-child .button_9U6LUN:active { border-radius: 20px 4px 4px 20px !important; }
-.actionButtons_9U6LUN > :last-child:is(.button_9U6LUN):active, .actionButtons_9U6LUN > :last-child .button_9U6LUN:active { border-radius: 4px 20px 20px 4px !important; }
 /* on (camera, screen share, activity): expands into a secondary pill */
 .actionButtons_9U6LUN .button_9U6LUN:is(.buttonActive_9U6LUN, :has(> .buttonActive_9U6LUN)) {
   background-color: var(--m3e-secondary-c) !important; color: var(--m3e-on-secondary-c) !important; border-radius: 20px !important;
 }
-.actionButtons_9U6LUN .button_9U6LUN:is(.buttonActive_9U6LUN, :has(> .buttonActive_9U6LUN)):active { border-radius: 14px !important; }
 
 /* ── DM / group calls above the chat ──
    one island: nothing lighter behind its rounded corners, no line along the resize handle */
@@ -1035,11 +1037,10 @@ body {
 .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z {
   min-width: 32px; height: 32px; margin: 0 !important; border-radius: 16px;
   transition: min-width var(--m3e-dur-effects) var(--m3e-spring-effects), border-radius var(--m3e-dur-effects) var(--m3e-spring-effects),
-              scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast),
+              background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast),
               color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }
 .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:hover { background-color: color-mix(in oklab, var(--m3e-on-s) 8%, transparent); }
-.toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:active { border-radius: 8px; }
 .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:is(.selected_ybUK7Z, [aria-expanded="true"]) {
   min-width: 52px;
   background-color: var(--m3e-secondary-c);
@@ -1048,7 +1049,6 @@ body {
 .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:is(.selected_ybUK7Z, [aria-expanded="true"]):hover {
   background-color: color-mix(in oklab, var(--m3e-on-secondary-c) 8%, var(--m3e-secondary-c));
 }
-.toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:is(.selected_ybUK7Z, [aria-expanded="true"]):active { border-radius: 11px; }
 .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:is(.selected_ybUK7Z, [aria-expanded="true"]) svg { color: inherit !important; }
 
 /* ════════════════════════════════════════════════════════════════
@@ -1418,6 +1418,8 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
   }
 }
 .form_z_gUBg .themedBackground_2x8-Qn { background: transparent !important; }
+/* Discord pads the + button 12px, which made the bar 64 tall with the text and icons sitting 4px high in it */
+.attachWrapper_7TM4SO { padding-block: calc((var(--chatbar-height) - 40px) / 2) !important; }
 .attachButton_7TM4SO, .attachButton_2x8-Qn {
   border-radius: 999px !important;
 }
@@ -1615,7 +1617,6 @@ input[class*="input_"], [class*="inputWrapper_"] input { border-radius: 14px; }
    ════════════════════════════════════════════════════════════════ */
 @container root style(--m3e-density: compact) {
   body { --chatbar-height: 48px; }
-  .attachWrapper_7TM4SO { padding-block: 4px !important; }   /* Discord's 12px would hold the bar at 64 */
   .wrapper_TNyK-N .link_TNyK-N { min-height: 32px; }
   .containerDefault_yOdhm_ { padding-top: 8px !important; }
   .cozy_2i8Bfm .messageContent_2i8Bfm:not(:empty) { padding: 4px 12px 5px !important; margin-top: 1px; }
@@ -1630,7 +1631,7 @@ input[class*="input_"], [class*="inputWrapper_"] input { border-radius: 14px; }
      both on the press spring; on release it springs back past its size and settles
    · opening: panels and menus rise from 86% and fade in on the rise spring, their
      items staggered one after another
-   · groups: the pressed button widens, its neighbours make room
+   · toggles: no press effect; switching on expands them into a pill, once
    · the typing indicator is Material's morphing loading shape
    ════════════════════════════════════════════════════════════════ */
 @keyframes m3e-rise { from { scale: 0.86; opacity: 0; } }
@@ -1644,18 +1645,12 @@ input[class*="input_"], [class*="inputWrapper_"] input { border-radius: 14px; }
   .button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active,
   button[class*="button_"][class*="sm_"]:active, button[class*="button_"][class*="md_"]:active, button[class*="button_"][class*="lg_"]:active { scale: 1.05; }
   .buttons_2x8-Qn [class*="button_"]:active, .attachWrapper_7TM4SO .attachButton_7TM4SO:active,
-  .buttonsInner_SY_P2T [role="button"]:active, .toolbar_ybUK7Z .clickable_ybUK7Z:active,
+  .buttonsInner_SY_P2T [role="button"]:active,
   .wrapper_Qi4I4L .button_Qi4I4L:active, .reaction_MmKct8:active { scale: 1.1; }
   .listItem_rwEpIL .blobContainer_IaPwK5 { transition: scale var(--m3e-dur-press) var(--m3e-spring-press); }
   .listItem_rwEpIL .blobContainer_IaPwK5:active { scale: 1.08; }
   .wrapper_TNyK-N .link_TNyK-N:active, .member_86es0b.container_J1Adu_:active,
   .item_xyJHva:active, .side_6zZYhF .item_6zZYhF:active, .menu_M3qk4j .item_M3qk4j:active { scale: 1.03; }
-
-  /* ── button group: the pressed one widens, the rest make room ── */
-  .buttons_g6VwXp > button:active { min-width: 38px; }
-  .buttons_g6VwXp > .audioButtonParent_gKpIZP:active { min-width: 57px; }
-  .buttons_g6VwXp > button[aria-checked="true"]:active { min-width: 50px; }
-  .buttons_g6VwXp > .audioButtonParent_gKpIZP:has(> [role="switch"][aria-checked="true"]):active { min-width: 67px; }
 
   /* ── opening: rise in, items one after another ── */
   /* (fill: backwards only. A transform still applied after the animation would make the element the positioning box

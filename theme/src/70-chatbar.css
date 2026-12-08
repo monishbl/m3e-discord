@@ -24,6 +24,8 @@
   }
 }
 .form_z_gUBg .themedBackground_2x8-Qn { background: transparent !important; }
+/* Discord pads the + button 12px, which made the bar 64 tall with the text and icons sitting 4px high in it */
+.attachWrapper_7TM4SO { padding-block: calc((var(--chatbar-height) - 40px) / 2) !important; }
 .attachButton_7TM4SO, .attachButton_2x8-Qn {
   border-radius: 999px !important;
 }

@@ -4,7 +4,6 @@
    ════════════════════════════════════════════════════════════════ */
 @container root style(--m3e-density: compact) {
   body { --chatbar-height: 48px; }
-  .attachWrapper_7TM4SO { padding-block: 4px !important; }   /* Discord's 12px would hold the bar at 64 */
   .wrapper_TNyK-N .link_TNyK-N { min-height: 32px; }
   .containerDefault_yOdhm_ { padding-top: 8px !important; }
   .cozy_2i8Bfm .messageContent_2i8Bfm:not(:empty) { padding: 4px 12px 5px !important; margin-top: 1px; }
