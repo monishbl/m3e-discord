@@ -236,7 +236,7 @@
         <p>The top edge of the app and the space between panels.</p>
         <div class="field"><b>Title bar</b><div class="seg tiles" data-opt="titlebar" style="--cols:3" aria-label="Title bar height"></div><small>macOS always keeps the full bar for its window buttons.</small></div>
      <div class="field"><b>Window buttons</b><div class="seg tiles" data-opt="wincontrols" style="--cols:2" aria-label="Window buttons"></div></div>
-     <div class="field"><b>Gap between panels</b><div class="seg tiles" data-opt="gap" style="--cols:5" aria-label="Gap between panels"></div></div>
+     <div class="field"><b>Gap between panels <span id="gapv"></span></b><input type="range" id="gap" min="2" max="16" step="1" aria-label="Gap between panels"></div>
       </section>
       <section class="step" data-step="6" aria-labelledby="h6" hidden>
         <small>Step 7 of 8</small>
@@ -347,7 +347,6 @@ let musicals = 0.5;  // 0O1lI</pre>
   const win = h => svg((h ? R('a" opacity="0.35', 6, 3, 148, h - 6, 4) + R('t', 60, h / 2 - 2, 40, 4) + (h > 12 ? R('t', 10, h / 2 - 2, 6, 6, 3) + R('t', 20, h / 2 - 2, 6, 6, 3) : '') : '') +
     R('c', 6, h || 5, 38, 80, 9) + [0, 1, 2].map(i => R(i === 1 ? 'a' : 'h', 11, (h || 5) + 8 + i * 12, 28, 8, 3)).join('') +
     R('c', 48, h || 5, 106, 19, 8) + R('t', 56, (h || 5) + 8, 36, 4) + `<g transform="translate(${116} ${(h || 5) + 9.5})">${dots(0)}</g>` + R('c', 48, (h || 5) + 23, 106, 60, 9));
-  const gaps = g => svg(R('c', g, g, 20, 72 - 2 * g, 7) + R('c', 20 + 2 * g, g, 28, 72 - 2 * g, 7) + R('c', 48 + 3 * g, g, 96 - 48 - 4 * g, 72 - 2 * g, 7) + R('a', 20 + 2 * g + 5, g + 8, 18, 7, 3), 96);
   const apps = {
     vencord: svg(R('h', 56, 8, 44, 44, 12) + O('h', 78, 8, 8) + O('c', 100, 30, 8) + R('a', 66, 20, 24, 24, 8), 160, 60),
     betterdiscord: svg([14, 30, 46].map((y, i) => R('h', 44, y - 3, 72, 6) + O('a', 58 + [34, 6, 24][i], y, 8)).join(''), 160, 60),
@@ -369,7 +368,6 @@ let musicals = 0.5;  // 0O1lI</pre>
     motion: [['expressive', tile(art('', press()), 'Bouncy')], ['calm', tile(art('still', press()), 'Calm')]],
     wincontrols: [['on', tile(art('', header(true)), 'Show')], ['off', tile(art('', header(false)), 'Hide', 'use your window manager')]],
     titlebar: [['0', 'Hidden', 0], ['1.5', 'Slim', 15], ['3', 'Full', 24]].map(([v, name, h]) => [v, tile(art('', win(h)), name)]),
-    gap: [['4', 'Tight', 2], ['6', 'Snug', 3.5], ['8', 'Regular', 5], ['12', 'Roomy', 7.5], ['16', 'Wide', 10]].map(([v, name, g]) => [v, tile(art('', gaps(g)), name, `${v} px`)]),
   };
   const SWATCHES = [['auto', 'Default'], ['#5865f2', 'Blurple'], ['#a855f7', 'Violet'], ['#ec4899', 'Pink'], ['#ef4444', 'Red'], ['#f59e0b', 'Amber'], ['#22c55e', 'Green'], ['#14b8a6', 'Teal'], ['custom', 'Your own…']];
   const FONTS = ['Inter', 'Roboto', 'Nunito', 'Outfit', 'Figtree', 'DM Sans', 'Lexend', 'Poppins'];
@@ -467,6 +465,7 @@ let musicals = 0.5;  // 0O1lI</pre>
     }
     $('swatches').querySelector('span').style.setProperty('--h', LOOKS[look][2][5]);
     $('swatches').lastElementChild.querySelector('span').style.setProperty('--h', swatch === 'custom' ? $('accent').value : 'conic-gradient(#ef4444, #f59e0b, #22c55e, #14b8a6, #5865f2, #a855f7, #ec4899, #ef4444)');
+    $('gapv').textContent = `· ${value('gap')} px`;
     $('uidrow').hidden = value('mine') !== 'right';
     const id = $('uid').value.trim(), bad = id && !/^\d{15,22}$/.test(id);
     $('uid').setAttribute('aria-invalid', bad ? 'true' : 'false');
@@ -488,6 +487,7 @@ let musicals = 0.5;  // 0O1lI</pre>
       const k = box.dataset.opt;
       radios(box, k, CHOICES[k], value(k), v => { chosen[k] = v; update(); });
     }
+    $('gap').value = value('gap');
   }
   const ID_STEP = 2;
   const needsId = () => value('mine') === 'right' && !/^\d{15,22}$/.test($('uid').value.trim());
@@ -538,6 +538,7 @@ let musicals = 0.5;  // 0O1lI</pre>
     });
     $(id + 'name').oninput = update;
   }
+  $('gap').oninput = () => { chosen.gap = $('gap').value; update(); };
   $('uid').oninput = update;
   $('addid').onclick = () => { go(ID_STEP); $('uid').focus(); };
   $('copy').onclick = () => copy($('out').value, $('copy'));
