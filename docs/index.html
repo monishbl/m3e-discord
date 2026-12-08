@@ -35,8 +35,8 @@
   .step { margin-block: auto; padding: 12px 0; }
   .step > small { color: var(--primary); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
   h1 { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.1; margin: 4px 0 6px; font-weight: 800; font-variation-settings: "ROND" 100, "wdth" 108; letter-spacing: -0.02em; }
-  .step > p { margin: 0 0 18px; color: var(--on-s-var); }
-  .field { margin-bottom: 16px; }
+  .step > p { margin: 0 0 14px; color: var(--on-s-var); }
+  .field { margin-bottom: 12px; position: relative; }
   .field > b { display: block; font-size: 13px; margin-bottom: 6px; }
   .field > small, .note { display: block; color: var(--on-s-var); font-size: 12.5px; margin-top: 6px; }
   .seg { display: flex; flex-wrap: wrap; gap: 2px; }
@@ -65,12 +65,43 @@
   #variants i s::after { align-self: flex-end; width: 44%; background: var(--you); }
   #variants label:last-child i s::before, #variants label:last-child i s::after { height: 4px; align-self: flex-start; }   /* Classic: flat lines */
   #variants em { font-style: normal; font-weight: 400; font-size: 11.5px; line-height: 1.35; opacity: 0.75; }
-  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .swatch { width: 36px; height: 36px; padding: 0; border: none; border-radius: 50%; cursor: pointer; transition: border-radius 175ms var(--ease), scale 220ms var(--bounce); }
-  .swatch[aria-pressed="true"] { border-radius: 12px; scale: 1.12; box-shadow: 0 0 0 2px var(--on-s); }
-  input[type="color"] { width: 44px; height: 36px; padding: 0; border: none; background: none; cursor: pointer; }
+  /* picture tiles for every other choice: a drawing of what it does, in the colours picked so far */
+  .tiles { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; }
+  .tiles label { display: flex; min-width: 0; }
+  .tiles span { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 7px 7px 8px; border-radius: 10px !important; font-size: 13px; line-height: 1.3; }
+  .tiles input:checked + span { border-radius: 22px !important; }
+  .tiles em { font-style: normal; font-weight: 400; font-size: 11.5px; opacity: 0.75; }
+  .art { font-style: normal; display: flex; flex-direction: column; justify-content: center; gap: 4px; height: 52px; padding: 6px 8px; margin-bottom: 6px; border-radius: 14px; overflow: hidden; background: var(--p-low); box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.22); }
+  .art u, .art s { display: block; flex: none; text-decoration: none; background: var(--p-high); border-radius: 9px; }
+  .art s { background: var(--p-accent); }
+  .art.row { flex-direction: row; align-items: center; }
+  .a-chat u { height: 10px; width: 58%; } .a-chat s { height: 10px; width: 44%; align-self: flex-end; } .a-chat.left s { align-self: flex-start; }
+  .a-chat.flat u, .a-chat.flat s { height: 4px; align-self: flex-start; background: var(--p-on); opacity: 0.45; } .a-chat.flat s { background: var(--p-accent); opacity: 1; }
+  .a-list { gap: 3px; } .a-list u, .a-list s { height: 11px; border-radius: 3px; } .a-list.tight { gap: 2px; } .a-list.tight u, .a-list.tight s { height: 6px; }
+  .a-icons { gap: 7px; justify-content: center; } .a-icons u, .a-icons s { width: 26px; height: 26px; border-radius: 50%; }
+  .a-icons.shaped u { border-radius: 0; clip-path: var(--cookie); } .a-icons.shaped s { border-radius: 0; clip-path: var(--sunny); }
+  .a-bar { justify-content: flex-end; } .a-bar u { height: 20px; position: relative; } .a-bar u::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 99px; background: var(--p-accent); }
+  .a-bar.square u { border-radius: 5px; } .a-bar.square u::after { border-radius: 4px; }
+  .a-move { justify-content: center; } .a-move s { width: 34px; height: 24px; border-radius: 99px; animation: press-tile 2.2s var(--bounce) infinite; } .a-move.still s { animation: press-calm 2.2s var(--ease) infinite; }
+  @keyframes press-tile { 0%, 55%, 100% { scale: 1; width: 34px; } 66% { scale: 0.8; } 80% { scale: 1.12; width: 52px; } }
+  .a-head { justify-content: flex-start; } .a-head u { height: 18px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 6px; }
+  .a-head u i { width: 7px; height: 7px; border-radius: 50%; background: #c9ab56; } .a-head u i + i { background: #5bc4a3; } .a-head u i + i + i { background: #f2879f; }
+  .a-win { justify-content: flex-start; gap: 0; padding: 0 5px; background: var(--p-canvas); } .a-win u { width: 40%; height: 3px; margin: 0 auto; background: var(--p-on); opacity: 0.35; } .a-win s { flex: 1; width: 100%; margin-bottom: 5px; background: var(--p-low); box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.3); }
+  .a-gap { flex-direction: row; height: 38px; padding: var(--d); gap: var(--d); background: var(--p-canvas); } .a-gap u { flex: 1; border-radius: 6px; } .a-gap u:first-child { flex: 0.5; }
+  .a-font { align-items: center; height: 40px; font-size: 21px; font-weight: 700; color: var(--p-on); }
+  .a-hue { --h: var(--p-accent); height: 34px; align-items: flex-end; } .a-hue s { height: 9px; width: 62%; background: var(--h); } .a-hue u { height: 9px; width: 44%; align-self: flex-start; }
+  .a-app { flex-direction: row; align-items: center; justify-content: center; height: 30px; font-weight: 800; color: var(--p-accent); }
+  div.row { display: flex; align-items: center; gap: 8px; }
+  /* short windows: shallower pictures, so every step still fits */
+  @media (max-height: 760px) {
+    .art { height: 38px; margin-bottom: 4px; padding-block: 4px; }
+    .a-font { height: 30px; font-size: 18px; } .a-gap { height: 30px; padding: var(--d); } .a-hue { height: 32px; } .a-app { height: 28px; } .a-icons u, .a-icons s { width: 22px; height: 22px; } .a-list.tight u, .a-list.tight s { height: 4px; } .a-list u, .a-list s { height: 8px; }
+    .tiles span { padding-bottom: 6px; }
+    h1 { font-size: 30px; } .step { padding: 6px 0; } .step > p { margin-bottom: 10px; } .field { margin-bottom: 8px; }
+  }
+  #accent { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   input[type="text"], select { height: 42px; width: 100%; max-width: 320px; border: none; border-radius: 14px; padding: 0 14px; background: var(--s-highest); color: var(--on-s); font: inherit; }
-  input[type="text"] + input[type="text"], select + input[type="text"] { margin-top: 8px; }
+  .tiles + input[type="text"] { margin-top: 8px; }
   input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   input[aria-invalid="true"] { box-shadow: inset 0 -2px 0 var(--error); }
   input[type="range"] { width: 100%; max-width: 320px; accent-color: var(--primary); }
@@ -83,7 +114,7 @@
   .nav { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; }
   .linkrow { display: flex; gap: 8px; align-items: center; }
   .linkrow code { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--s-high); border-radius: 12px; padding: 9px 12px; font-size: 12px; }
-  textarea { display: block; width: 100%; height: 86px; resize: vertical; border: none; border-radius: 14px; padding: 10px 12px; margin-top: 8px; background: #0a0b0e; color: var(--on-s-var); font-size: 11.5px; line-height: 1.5; }
+  textarea { display: block; width: 100%; height: 66px; resize: vertical; border: none; border-radius: 14px; padding: 10px 12px; margin-top: 8px; background: #0a0b0e; color: var(--on-s-var); font-size: 11.5px; line-height: 1.5; }
 
   /* ── right: a close crop of the part you're changing ── */
   #stage {
@@ -174,14 +205,14 @@
         <small>Step 2 of 8</small>
         <h1 id="h1">Choose your colour</h1>
         <p>The theme keeps your colour's hue and sets the lightness itself, so text stays readable.</p>
-        <div class="field"><b>Accent</b><div class="row" id="swatches"></div><small>Or any colour: <input type="color" id="accent" value="#5865f2" aria-label="Any colour"></small></div>
+        <div class="field"><div class="seg tiles" id="swatches" style="--cols:3" aria-label="Accent colour"></div><input type="color" id="accent" value="#5865f2" aria-label="Your own colour" tabindex="-1"></div>
       </section>
       <section class="step" data-step="2" aria-labelledby="h2" hidden>
         <small>Step 3 of 8</small>
         <h1 id="h2">Messages</h1>
         <p>How the conversation reads.</p>
-        <div class="field"><b>Style</b><div class="seg" data-opt="bubbles" aria-label="Message style"></div></div>
-     <div class="field"><b>Yours sit</b><div class="seg" data-opt="mine" aria-label="Your messages"></div></div>
+        <div class="field"><b>Style</b><div class="seg tiles" data-opt="bubbles" style="--cols:2" aria-label="Message style"></div></div>
+     <div class="field"><b>Yours sit</b><div class="seg tiles" data-opt="mine" style="--cols:2" aria-label="Your messages"></div></div>
      <div class="field" id="uidrow"><b>Your user ID</b><input type="text" id="uid" inputmode="numeric" autocomplete="off" placeholder="123456789012345678" aria-label="Your user ID">
        <small id="msg" role="status"></small></div>
       </section>
@@ -189,36 +220,36 @@
         <small>Step 4 of 8</small>
         <h1 id="h3">Lists and icons</h1>
         <p>Room to breathe, or more on screen.</p>
-        <div class="field"><b>Spacing</b><div class="seg" data-opt="density" aria-label="Spacing"></div><small>Compact tightens channel rows, bubbles and the chat bar.</small></div>
-     <div class="field"><b>Server icons and avatars</b><div class="seg" data-opt="shapes" aria-label="Icon shapes"></div></div>
+        <div class="field"><b>Spacing</b><div class="seg tiles" data-opt="density" style="--cols:2" aria-label="Spacing"></div><small>Compact tightens channel rows, bubbles and the chat bar.</small></div>
+     <div class="field"><b>Server icons and avatars</b><div class="seg tiles" data-opt="shapes" style="--cols:2" aria-label="Icon shapes"></div></div>
       </section>
       <section class="step" data-step="4" aria-labelledby="h4" hidden>
         <small>Step 5 of 8</small>
         <h1 id="h4">Chat bar and motion</h1>
         <p>Where you type, and how things move when you press them.</p>
-        <div class="field"><b>Chat bar</b><div class="seg" data-opt="chatbar" aria-label="Chat bar"></div></div>
-     <div class="field"><b>Motion</b><div class="seg" data-opt="motion" aria-label="Motion"></div><small>Watch the send button.</small></div>
+        <div class="field"><b>Chat bar</b><div class="seg tiles" data-opt="chatbar" style="--cols:2" aria-label="Chat bar"></div></div>
+     <div class="field"><b>Motion</b><div class="seg tiles" data-opt="motion" style="--cols:2" aria-label="Motion"></div><small>Watch the send button.</small></div>
       </section>
       <section class="step" data-step="5" aria-labelledby="h5" hidden>
         <small>Step 6 of 8</small>
         <h1 id="h5">Window</h1>
         <p>The top edge of the app and the space between panels.</p>
-        <div class="field"><b>Title bar <span id="titlebarv"></span></b><input type="range" id="titlebar" min="0" max="3" step="0.5" aria-label="Title bar height"><small>macOS always keeps the full bar for its window buttons.</small></div>
-     <div class="field"><b>Window buttons</b><div class="seg" data-opt="wincontrols" aria-label="Window buttons"></div></div>
-     <div class="field"><b>Gap between panels <span id="gapv"></span></b><input type="range" id="gap" min="2" max="16" step="1" aria-label="Gap between panels"></div>
+        <div class="field"><b>Title bar</b><div class="seg tiles" data-opt="titlebar" style="--cols:3" aria-label="Title bar height"></div><small>macOS always keeps the full bar for its window buttons.</small></div>
+     <div class="field"><b>Window buttons</b><div class="seg tiles" data-opt="wincontrols" style="--cols:2" aria-label="Window buttons"></div></div>
+     <div class="field"><b>Gap between panels</b><div class="seg tiles" data-opt="gap" style="--cols:5" aria-label="Gap between panels"></div></div>
       </section>
       <section class="step" data-step="6" aria-labelledby="h6" hidden>
         <small>Step 7 of 8</small>
         <h1 id="h6">Fonts</h1>
         <p>Keep Google Sans, or bring your own.</p>
-        <div class="field"><b>Text</b><select id="font" aria-label="Text font"></select><input type="text" id="fontname" placeholder="Name of a font on your computer" aria-label="Text font name" hidden></div>
-     <div class="field"><b>Code</b><select id="codefont" aria-label="Code font"></select><input type="text" id="codefontname" placeholder="Name of a font on your computer" aria-label="Code font name" hidden></div>
+        <div class="field"><b>Text</b><div class="seg tiles" id="font" style="--cols:5" aria-label="Text font"></div><input type="text" id="fontname" placeholder="Name of a font on your computer" aria-label="Text font name" hidden></div>
+     <div class="field"><b>Code</b><div class="seg tiles" id="codefont" style="--cols:3" aria-label="Code font"></div><input type="text" id="codefontname" placeholder="Name of a font on your computer" aria-label="Code font name" hidden></div>
       </section>
       <section class="step" data-step="7" aria-labelledby="h7" hidden>
         <small>Step 8 of 8</small>
         <h1 id="h7">Install it</h1>
         <p>Add the theme, then paste your settings.</p>
-        <div class="field"><b>Your app</b><div class="seg" id="client" aria-label="Your app"></div></div>
+        <div class="field"><b>Your app</b><div class="seg tiles" id="client" style="--cols:3" aria-label="Your app"></div></div>
      <div class="field"><b>1 · The theme</b><div id="install"></div></div>
      <div class="field"><div class="row" style="justify-content:space-between"><b>2 · Your settings</b><button class="btn small" id="copy">Copy CSS</button></div>
        <small id="hint"></small><textarea id="out" readonly aria-label="Your settings as CSS"></textarea></div>
@@ -285,23 +316,29 @@ let musicals = 0.5;  // 0O1lI</pre>
     classic: ['Classic', 'The familiar layout, better dressed', ['#08090c', '#14161b', '#1a1d23', '#21242c', '#e7ebf3', 'oklch(0.75 0.13 215)', 'oklch(0.22 0.06 215)', 'oklch(0.35 0.06 215)', 'oklch(0.93 0.035 215)'], [.75, .22, .35, .93]],
   };
   const CLIENTS = { vencord: 'Vencord', betterdiscord: 'BetterDiscord', browser: 'Browser' };
+  const art = (cls, inner = '<u></u><s></s>', style = '') => `<i class="art ${cls}" style="${style}">${inner}</i>`;
+  const tile = (picture, name, about = '') => `${picture}${name}${about ? `<em>${about}</em>` : ''}`;
+  const dots = '<u><i></i><i></i><i></i></u>';
   const CHOICES = {
-    bubbles: [['on', 'Bubbles'], ['off', 'Flat']],
-    mine: [['right', 'On the right'], ['left', 'On the left']],
-    density: [['comfortable', 'Comfortable'], ['compact', 'Compact']],
-    shapes: [['on', 'Shapes'], ['off', 'Circles']],
-    chatbar: [['floating', 'Pill'], ['inline', 'Inline']],
-    motion: [['expressive', 'Bouncy'], ['calm', 'Calm']],
-    wincontrols: [['on', 'Show'], ['off', 'Hide']],
+    bubbles: [['on', tile(art('a-chat'), 'Bubbles')], ['off', tile(art('a-chat flat', '<u></u><u></u><s></s>'), 'Flat', 'like stock Discord')]],
+    mine: [['right', tile(art('a-chat'), 'On the right')], ['left', tile(art('a-chat left'), 'On the left')]],
+    density: [['comfortable', tile(art('a-list', '<u></u><s></s><u></u>'), 'Comfortable')], ['compact', tile(art('a-list tight', '<u></u><s></s><u></u><u></u><u></u>'), 'Compact')]],
+    shapes: [['on', tile(art('a-icons row shaped', '<u></u><s></s><u></u>'), 'Shapes')], ['off', tile(art('a-icons row', '<u></u><s></s><u></u>'), 'Circles')]],
+    chatbar: [['floating', tile(art('a-bar', '<u></u>'), 'Pill')], ['inline', tile(art('a-bar square', '<u></u>'), 'Inline')]],
+    motion: [['expressive', tile(art('a-move row', '<s></s>'), 'Bouncy')], ['calm', tile(art('a-move row still', '<s></s>'), 'Calm')]],
+    wincontrols: [['on', tile(art('a-head', dots), 'Show')], ['off', tile(art('a-head', '<u></u>'), 'Hide', 'use your window manager')]],
+    titlebar: [['0', 'Hidden', 0], ['1.5', 'Slim', 9], ['3', 'Full', 17]].map(([v, name, h]) => [v, tile(art('a-win', `<span style="all:unset;display:flex;align-items:center;height:${Math.max(h, 5)}px">${h ? '<u></u>' : ''}</span><s></s>`), name)]),
+    gap: [['4', 'Tight', 2], ['6', 'Snug', 3], ['8', 'Regular', 4], ['12', 'Roomy', 6], ['16', 'Wide', 8]].map(([v, name, d]) => [v, tile(art('a-gap', '<u></u><u></u>', `--d:${d}px`), name, `${v} px`)]),
   };
-  const SWATCHES = ['#5865f2', '#a855f7', '#ec4899', '#ef4444', '#f59e0b', '#22c55e', '#14b8a6'];
+  const SWATCHES = [['auto', 'Default'], ['#5865f2', 'Blurple'], ['#a855f7', 'Violet'], ['#ec4899', 'Pink'], ['#ef4444', 'Red'], ['#f59e0b', 'Amber'], ['#22c55e', 'Green'], ['#14b8a6', 'Teal'], ['custom', 'Your own…']];
   const FONTS = ['Inter', 'Roboto', 'Nunito', 'Outfit', 'Figtree', 'DM Sans', 'Lexend', 'Poppins'];
   const CODEFONTS = ['JetBrains Mono', 'Fira Code', 'Source Code Pro', 'IBM Plex Mono'];
   // what each look does when you change nothing
   const BASE = { accentMode: 'auto', bubbles: 'on', mine: 'right', density: 'comfortable', shapes: 'on', chatbar: 'floating', motion: 'expressive', wincontrols: 'on', titlebar: '0', gap: '8' };
   const defaults = look => look === 'classic' ? { ...BASE, bubbles: 'off', mine: 'left', chatbar: 'inline', gap: '6' } : BASE;
 
-  let look = 'midnight', client = 'vencord', step = 0;
+  let look = 'midnight', client = 'vencord', step = 0, swatch = 'auto';
+  const fontPick = { font: '', codefont: '' };
   const chosen = {};   // only what the visitor changed
   const value = k => chosen[k] ?? defaults(look)[k];
   const steps = document.querySelectorAll('[data-step]'), LAST = steps.length - 1;
@@ -317,8 +354,8 @@ let musicals = 0.5;  // 0O1lI</pre>
     const t = i / 64 * 2 * Math.PI, r = 1 - depth * (0.5 - 0.5 * Math.cos(n * t));
     return `${(50 + 50 * r * Math.sin(t)).toFixed(1)}% ${(50 - 50 * r * Math.cos(t)).toFixed(1)}%`;
   }).join(',')})`;
-  $('stage').style.setProperty('--cookie', cookie(9, 0.12));
-  $('stage').style.setProperty('--sunny', cookie(8, 0.2));
+  document.querySelector('main').style.setProperty('--cookie', cookie(9, 0.12));
+  document.querySelector('main').style.setProperty('--sunny', cookie(8, 0.2));
 
   const files = { vencord: f => `${f}.theme.css`, betterdiscord: f => `betterdiscord/${f}.theme.css`, browser: f => `browser/${f}.user.css` };
   async function copy(text, button) {
@@ -347,7 +384,7 @@ let musicals = 0.5;  // 0O1lI</pre>
   }
 
   const clean = name => name.replace(/[^\p{L}\p{N} _.-]/gu, '').trim();
-  const fontOf = id => $(id).value === 'own' ? clean($(id + 'name').value) : $(id).value;
+  const fontOf = id => fontPick[id] === 'own' ? clean($(id + 'name').value) : fontPick[id];
 
   function css() {
     const d = defaults(look), root = [], body = [], imports = [], out = [];
@@ -358,7 +395,7 @@ let musicals = 0.5;  // 0O1lI</pre>
       const name = fontOf(id);
       if (!name) continue;
       root.push(`${prop}: '${name}';`);
-      if ($(id).value !== 'own') imports.push(`@import url('https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}:wght@400;500;600;700&display=swap');`);
+      if (fontPick[id] !== 'own') imports.push(`@import url('https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}:wght@400;500;600;700&display=swap');`);
     }
     if (value('gap') !== d.gap) body.push(`--gap: ${value('gap')}px;`);
     // doubled selectors so these win wherever the app puts them, before or after the theme
@@ -370,11 +407,11 @@ let musicals = 0.5;  // 0O1lI</pre>
   }
 
   function update() {
-    const [, , c, tone] = LOOKS[look], stage = $('stage');
+    const [, , c, tone] = LOOKS[look], stage = $('stage'), page = document.querySelector('main');
     const own = value('accentMode') === 'custom', seed = $('accent').value;
     const roles = own ? [`oklch(from ${seed} ${tone[0]} min(c, 0.13) h)`, `oklch(from ${seed} ${tone[1]} min(c, 0.06) h)`, `oklch(from ${seed} ${tone[2]} min(c, 0.06) h)`, `oklch(from ${seed} ${tone[3]} min(c, 0.04) h)`] : c.slice(5);
-    [...c.slice(0, 5), ...roles].forEach((v, i) => stage.style.setProperty(['--p-canvas', '--p-low', '--p-s', '--p-high', '--p-on', '--p-accent', '--p-on-accent', '--p-me', '--p-on-me'][i], v));
-    stage.style.setProperty('--p-a', roles[0]);   // the backdrop takes its colour from the accent
+    [...c.slice(0, 5), ...roles].forEach((v, i) => page.style.setProperty(['--p-canvas', '--p-low', '--p-s', '--p-high', '--p-on', '--p-accent', '--p-on-accent', '--p-me', '--p-on-me'][i], v));
+    page.style.setProperty('--p-a', roles[0]);   // the backdrop takes its colour from the accent
     stage.style.setProperty('--g', value('gap') / 16 + 'em');
     for (const [cls, on] of [['flat', value('bubbles') === 'off'], ['right', value('mine') === 'right'], ['compact', value('density') === 'compact'], ['shapes', value('shapes') === 'on'], ['inline', value('chatbar') === 'inline'], ['calm', value('motion') === 'calm'], ['nodots', value('wincontrols') === 'off']]) stage.classList.toggle(cls, on);
     $('tbar').style.height = `calc(var(--g) + (2.1em - var(--g)) * ${value('titlebar') / 3})`;
@@ -383,14 +420,11 @@ let musicals = 0.5;  // 0O1lI</pre>
     stage.style.fontFamily = font ? `'${font}', 'Google Sans Flex', sans-serif` : '';
     stage.style.setProperty('--pv-code', code ? `'${code}'` : "'Google Sans Code'");
     for (const [id, name] of [['font', font], ['codefont', code]]) {
-      if (!name || $(id).value === 'own' || document.querySelector(`link[data-font="${name}"]`)) continue;
+      if (!name || fontPick[id] === 'own' || document.querySelector(`link[data-font="${name}"]`)) continue;
       const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}:wght@400;700&display=swap` });
       l.dataset.font = name; document.head.append(l);
     }
-    for (const b of $('swatches').children) b.setAttribute('aria-pressed', b.dataset.colour === (own ? seed : 'auto'));
-    $('swatches').firstElementChild.style.background = LOOKS[look][2][5];
-    $('titlebarv').textContent = '· ' + (value('titlebar') === '0' ? 'hidden' : value('titlebar') + ' of 3');
-    $('gapv').textContent = `· ${value('gap')} px`;
+    $('swatches').firstElementChild.querySelector('.art').style.setProperty('--h', LOOKS[look][2][5]);
     $('uidrow').hidden = value('mine') !== 'right';
     const id = $('uid').value.trim(), bad = id && !/^\d{15,22}$/.test(id);
     $('uid').setAttribute('aria-invalid', bad ? 'true' : 'false');
@@ -406,7 +440,6 @@ let musicals = 0.5;  // 0O1lI</pre>
       const k = box.dataset.opt;
       radios(box, k, CHOICES[k], value(k), v => { chosen[k] = v; update(); });
     }
-    $('titlebar').value = value('titlebar'); $('gap').value = value('gap');
   }
   function go(i) {
     step = Math.max(0, Math.min(LAST, i));
@@ -417,6 +450,7 @@ let musicals = 0.5;  // 0O1lI</pre>
     $('next').classList.toggle('quiet', step === LAST);
     $('skip').hidden = step === LAST;
     $('steps').scrollTop = 0;
+    if (steps[step].querySelector('#font')) loadSamples();
   }
 
   $('progress').innerHTML = [...steps].map((s, i) => `<button aria-label="Step ${i + 1}: ${s.querySelector('h1').textContent}"></button>`).join('');
@@ -427,22 +461,30 @@ let musicals = 0.5;  // 0O1lI</pre>
 
   radios($('variants'), 'look', Object.entries(LOOKS).map(([id, [name, about, c]]) => [id,
     `<i style="background:${c[0]};--them:${c[3]};--you:${c[5]}"><u style="background:${c[1]}"></u><s style="background:${c[1]}"></s></i>${name}<em>${about}</em>`]), look, v => { look = v; controls(); install(); });
-  radios($('client'), 'client', Object.entries(CLIENTS), client, v => { client = v; install(); });
-  $('swatches').innerHTML = ['auto', ...SWATCHES].map(c => `<button class="swatch" data-colour="${c}" style="background:${c}" aria-label="${c === 'auto' ? "The look's own colour" : c}" title="${c === 'auto' ? "The look's own" : c}"></button>`).join('');
-  $('swatches').onclick = e => {
-    const c = e.target.dataset.colour;
-    if (!c) return;
+  radios($('client'), 'client', Object.entries(CLIENTS).map(([id, name]) => [id, tile(art('a-app', { vencord: 'V', betterdiscord: 'BD', browser: '&lt;/&gt;' }[id]), name)]), client, v => { client = v; install(); });
+  radios($('swatches'), 'swatch', SWATCHES.map(([c, name]) => [c, tile(art('a-hue', '<u></u><s></s>', c === 'auto' ? '' : c === 'custom' ? '--h:conic-gradient(#ef4444,#f59e0b,#22c55e,#14b8a6,#5865f2,#a855f7,#ec4899,#ef4444)' : `--h:${c}`), name)]), swatch, c => {
+    swatch = c;
     chosen.accentMode = c === 'auto' ? 'auto' : 'custom';
-    if (c !== 'auto') $('accent').value = c;
+    if (c === 'custom') { try { $('accent').showPicker(); } catch { $('accent').click(); } }
+    else if (c !== 'auto') $('accent').value = c;
     update();
-  };
+  });
   $('accent').oninput = () => { chosen.accentMode = 'custom'; update(); };
-  for (const [id, list] of [['font', FONTS], ['codefont', CODEFONTS]]) {
-    $(id).innerHTML = `<option value="">The theme's own</option>${list.map(f => `<option>${f}</option>`).join('')}<option value="own">One on my computer…</option>`;
-    $(id).onchange = () => { $(id + 'name').hidden = $(id).value !== 'own'; update(); };
+  // font tiles show their own face; the samples are fetched only when that step is opened
+  const family = f => f.replace(/ /g, '+');
+  let sampled = false;
+  function loadSamples() {
+    if (sampled) return;
+    sampled = true;
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?${[...FONTS, ...CODEFONTS].map(f => `family=${family(f)}:wght@700`).join('&')}&display=swap` }));
+  }
+  for (const [id, list, sample, own] of [['font', FONTS, 'Aa', 'Google Sans'], ['codefont', CODEFONTS, '{ }', 'Google Code']]) {
+    const face = f => art('a-font', sample, `font-family:'${f}', sans-serif`);
+    radios($(id), id, [['', tile(face(id === 'font' ? 'Google Sans Flex' : 'Google Sans Code'), 'Default')], ...list.map(f => [f, tile(face(f), f)]), ['own', tile(art('a-font', '+'), 'Mine')]], '', v => {
+      fontPick[id] = v; $(id + 'name').hidden = v !== 'own'; update();
+    });
     $(id + 'name').oninput = update;
   }
-  for (const k of ['titlebar', 'gap']) $(k).oninput = () => { chosen[k] = $(k).value; update(); };
   $('uid').oninput = update;
   $('copy').onclick = () => copy($('out').value, $('copy'));
   controls(); install(); go(0);
