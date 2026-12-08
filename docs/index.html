@@ -8,164 +8,264 @@
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,1..1000,0..100&family=Google+Sans+Code:wght@400..600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --canvas: #08090c; --s-low: #14161b; --s: #1a1d23; --s-high: #21242c; --s-highest: #292d36;
+    --canvas: #08090c; --s-low: #14161b; --s-high: #21242c; --s-highest: #292d36;
     --on-s: #e7ebf3; --on-s-var: #a4adbe; --outline-var: #353a46;
     --primary: #98e6fa; --primary-c: #8ad8ec; --on-primary-c: #003a45; --tertiary-c: #dca3f9; --on-tertiary-c: #43155d;
-    --error: #f2879f;
-    --ease: cubic-bezier(0.2, 0, 0, 1);
+    --error: #f2879f; --ease: cubic-bezier(0.2, 0, 0, 1); --bounce: cubic-bezier(0.34, 1.7, 0.5, 1);
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body {
-    margin: 0; min-height: 100vh; background: var(--canvas); color: var(--on-s);
-    font: 14px/1.5 'Google Sans Flex', system-ui, sans-serif; font-variation-settings: "ROND" 100;
-    padding: 12px;
-  }
-  /* one screen on a desktop: header, then settings beside the result */
-  main { max-width: 1180px; margin: 0 auto; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "top top" "settings preview" "settings result" "foot foot"; align-items: stretch; }
-  .island { background: var(--s-low); border-radius: 24px; padding: 14px 20px; min-width: 0; }
-  header { grid-area: top; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  h1 { font-size: 28px; line-height: 1.1; margin: 0; font-weight: 800; font-variation-settings: "ROND" 100, "wdth" 110; letter-spacing: -0.02em; }
-  h1 span { color: var(--primary); }
-  header p { margin: 2px 0 0; }
-  h2 { font-size: 16px; margin: 0; font-weight: 700; }
-  p { margin: 0; color: var(--on-s-var); }
-  p strong { color: var(--on-s); }
-  .note { font-size: 12.5px; }
+  body { margin: 0; background: var(--canvas); color: var(--on-s); font: 15px/1.5 'Google Sans Flex', system-ui, sans-serif; font-variation-settings: "ROND" 100; }
   a { color: var(--primary); }
-  code { font-family: 'Google Sans Code', monospace; }
+  code, textarea { font-family: 'Google Sans Code', monospace; }
 
-  /* segmented buttons: looks, apps, tabs and every choice */
+  main { display: grid; grid-template-columns: minmax(380px, 5fr) 7fr; height: 100vh; height: 100dvh; min-height: 560px; padding: 10px; gap: 10px; }
+
+  /* ── left: one step at a time ── */
+  #form { display: flex; flex-direction: column; min-height: 0; background: var(--s-low); border-radius: 28px; padding: 22px clamp(18px, 3vw, 44px); }
+  .brand { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; }
+  .brand span { color: var(--primary); }
+  .brand button { background: none; border: none; color: var(--on-s-var); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 6px 0; }
+  .brand button:hover { color: var(--primary); }
+  #progress { display: flex; gap: 4px; margin: 14px 0 0; }
+  #progress button { flex: 1; height: 18px; padding: 7px 0; border: none; background: none; cursor: pointer; }
+  #progress button::before { content: ""; display: block; height: 4px; border-radius: 4px; background: var(--s-highest); transition: background-color 150ms var(--ease); }
+  #progress button.past::before { background: var(--primary-c); }
+  #steps { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; margin: 0 -4px; padding: 0 4px; }
+  .step { margin-block: auto; padding: 12px 0; }
+  .step > small { color: var(--primary); font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  h1 { font-size: clamp(26px, 3.2vw, 40px); line-height: 1.1; margin: 4px 0 6px; font-weight: 800; font-variation-settings: "ROND" 100, "wdth" 108; letter-spacing: -0.02em; }
+  .step > p { margin: 0 0 18px; color: var(--on-s-var); }
+  .field { margin-bottom: 16px; }
+  .field > b { display: block; font-size: 13px; margin-bottom: 6px; }
+  .field > small, .note { display: block; color: var(--on-s-var); font-size: 12.5px; margin-top: 6px; }
   .seg { display: flex; flex-wrap: wrap; gap: 2px; }
-  .seg label { margin: 0; cursor: pointer; }
+  .seg label { cursor: pointer; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg span { display: block; padding: 7px 14px; background: var(--s-highest); color: var(--on-s); font-size: 13px; font-weight: 600; border-radius: 6px; transition: border-radius 175ms var(--ease), background-color 120ms var(--ease); }
-  .seg label:first-child span { border-radius: 18px 6px 6px 18px; }
-  .seg label:last-child span { border-radius: 6px 18px 18px 6px; }
-  .seg input:checked + span { background: var(--primary-c); color: var(--on-primary-c); border-radius: 18px; }
+  .seg span { display: block; padding: 9px 18px; background: var(--s-highest); font-size: 14px; font-weight: 600; border-radius: 6px; transition: border-radius 175ms var(--ease), background-color 120ms var(--ease); }
+  .seg label:first-child span { border-radius: 20px 6px 6px 20px; }
+  .seg label:last-child span { border-radius: 6px 20px 20px 6px; }
+  .seg input:checked + span { background: var(--primary-c); color: var(--on-primary-c); border-radius: 20px; }
   .seg input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
-
-  #settings { grid-area: settings; display: flex; flex-direction: column; gap: 14px; }
-  .tab { display: flex; flex-direction: column; }
-  .opt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 52px; padding: 8px 0; border-top: 1px solid var(--outline-var); }
-  .opt:first-child { border-top: 0; }
-  .opt > b { font-weight: 600; }
-  .opt .ctl { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
-  .opt > small { flex-basis: 100%; color: var(--on-s-var); font-size: 12px; }
-  input[type="text"], select { height: 36px; border: none; border-radius: 12px; padding: 0 12px; background: var(--s-highest); color: var(--on-s); font: inherit; width: 210px; max-width: 100%; }
-  input[type="text"]:focus-visible, select:focus-visible { outline: 2px solid var(--primary); }
+  #variants { display: grid; gap: 2px; flex-wrap: nowrap; }
+  #variants label span { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 6px !important; }
+  #variants label:first-child span { border-radius: 18px 18px 6px 6px !important; }
+  #variants label:last-child span { border-radius: 6px 6px 18px 18px !important; }
+  #variants input:checked + span { border-radius: 18px !important; }
+  #variants i { width: 26px; height: 26px; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); }
+  #variants em { font-style: normal; font-weight: 400; font-size: 12.5px; opacity: 0.75; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .swatch { width: 36px; height: 36px; padding: 0; border: none; border-radius: 50%; cursor: pointer; transition: border-radius 175ms var(--ease), scale 220ms var(--bounce); }
+  .swatch[aria-pressed="true"] { border-radius: 12px; scale: 1.12; box-shadow: 0 0 0 2px var(--on-s); }
+  input[type="color"] { width: 44px; height: 36px; padding: 0; border: none; background: none; cursor: pointer; }
+  input[type="text"], select { height: 42px; width: 100%; max-width: 320px; border: none; border-radius: 14px; padding: 0 14px; background: var(--s-highest); color: var(--on-s); font: inherit; }
+  input[type="text"] + input[type="text"], select + input[type="text"] { margin-top: 8px; }
+  input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   input[aria-invalid="true"] { box-shadow: inset 0 -2px 0 var(--error); }
-  input[type="range"] { width: 210px; accent-color: var(--primary); }
-  input[type="color"] { width: 40px; height: 34px; padding: 0; border: none; background: none; cursor: pointer; }
-  #msg { color: var(--error); flex-basis: 100%; font-size: 12px; }
-
-  button, .btn {
-    display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 18px; border: none; border-radius: 999px; cursor: pointer; text-decoration: none; white-space: nowrap;
-    background: var(--primary-c); color: var(--on-primary-c); font: inherit; font-weight: 700;
-    transition: border-radius 175ms var(--ease);
-  }
-  button:active, .btn:active { border-radius: 10px; }
-  button:disabled { opacity: 0.38; cursor: default; }
-  button.done { background: var(--tertiary-c); color: var(--on-tertiary-c); }
-
-  #result { grid-area: result; display: flex; flex-direction: column; gap: 8px; }
-  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  input[type="range"] { width: 100%; max-width: 320px; accent-color: var(--primary); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 26px; border: none; border-radius: 999px; background: var(--primary-c); color: var(--on-primary-c); font: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-radius 175ms var(--ease), scale 220ms var(--bounce); }
+  .btn:active { border-radius: 12px; scale: 0.96; }
+  .btn.quiet { background: var(--s-highest); color: var(--on-s); }
+  .btn.small { height: 36px; padding: 0 18px; font-size: 13.5px; }
+  .btn:disabled { opacity: 0.38; cursor: default; }
+  .btn.done { background: var(--tertiary-c); color: var(--on-tertiary-c); }
+  .nav { display: flex; justify-content: space-between; gap: 8px; padding-top: 12px; }
   .linkrow { display: flex; gap: 8px; align-items: center; }
   .linkrow code { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--s-high); border-radius: 12px; padding: 9px 12px; font-size: 12px; }
-  textarea { width: 100%; flex: 1; height: 72px; min-height: 72px; resize: vertical; border: none; border-radius: 14px; padding: 10px 12px; background: #0a0b0e; color: var(--on-s-var); font: 11.5px/1.5 'Google Sans Code', monospace; outline: none; }
-  footer { grid-area: foot; text-align: center; color: var(--on-s-var); font-size: 12.5px; }
+  textarea { display: block; width: 100%; height: 86px; resize: vertical; border: none; border-radius: 14px; padding: 10px 12px; margin-top: 8px; background: #0a0b0e; color: var(--on-s-var); font-size: 11.5px; line-height: 1.5; }
 
-  @media (max-width: 860px) {
-    main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "preview" "settings" "result" "foot"; }
-    .island { border-radius: 20px; padding: 14px; }
+  /* ── right: a close crop of the part you're changing ── */
+  #stage {
+    --p-a: oklch(0.75 0.13 215);
+    position: relative; overflow: hidden; border-radius: 28px; display: grid; place-items: center; min-width: 0; min-height: 0;
+    background:
+      radial-gradient(80% 60% at 72% 6%, oklch(from var(--p-a) 0.95 0.03 calc(h + 40)), transparent 70%),
+      radial-gradient(90% 90% at 0% 100%, oklch(from var(--p-a) 0.66 0.14 calc(h + 130)), transparent 70%),
+      linear-gradient(160deg, oklch(from var(--p-a) 0.78 0.08 calc(h + 60)), oklch(from var(--p-a) 0.72 0.11 h));
   }
+  .scene { position: relative; width: min(86%, 38em); height: min(78%, 28em); font-size: clamp(11px, 1.35vw, 19px); }
+  .crop {
+    position: absolute; inset: 0; overflow: hidden; border-radius: 1.4em; background: var(--p-canvas); color: var(--p-on);
+    box-shadow: 0 2em 4em rgb(20 12 30 / 0.34), 0 0.2em 0.8em rgb(20 12 30 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.14);
+    animation: float 7s ease-in-out infinite;
+  }
+  .calm .crop { animation: none; }
+  @keyframes float { 50% { translate: 0 -0.55em; } }
+  .island { position: absolute; background: var(--p-low); border-radius: 1.5em; }
+  .av { width: 2.5em; height: 2.5em; flex: none; display: grid; place-items: center; font-weight: 800; font-size: 0.95em; color: #1b1030; border-radius: 50%; }
+  .shapes .av.cookie { border-radius: 0; clip-path: var(--cookie); }
+  .shapes .av.sunny { border-radius: 0; clip-path: var(--sunny); }
+  .msg { display: flex; align-items: flex-start; gap: 0.7em; margin-top: 1em; }
+  .msg > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2em; min-width: 0; max-width: 84%; }
+  .who { font-weight: 700; font-size: 0.9em; }
+  .who time { font-weight: 400; opacity: 0.55; margin-left: 0.5em; font-size: 0.85em; }
+  .bub { padding: 0.55em 0.95em; background: var(--p-high); border-radius: 0.35em 1.25em 1.25em 0.35em; transition: padding 200ms var(--ease); }
+  .bub:first-of-type { border-top-left-radius: 1.25em; }
+  .bub:last-child { border-bottom-left-radius: 1.25em; }
+  .right .msg.me { flex-direction: row-reverse; }
+  .right .msg.me > div { align-items: flex-end; }
+  .right .msg.me .bub { border-radius: 1.25em 0.35em 0.35em 1.25em; }
+  .right .msg.me .bub:first-of-type { border-top-right-radius: 1.25em; }
+  .right .msg.me .bub:last-child { border-bottom-right-radius: 1.25em; }
+  .msg.me .bub { background: var(--p-me); color: var(--p-on-me); }
+  .flat .bub { background: none; color: var(--p-on); padding: 0.05em 0; }
+  .compact .bub { padding-block: 0.25em; }
+  .compact.flat .bub { padding-block: 0; }
+  .compact .msg { margin-top: 0.55em; }
 
-  /* preview: a small Discord wearing the chosen look */
-  #preview { --g: 8px; display: grid; grid-template-columns: 40px 110px minmax(0, 1fr); gap: var(--g); grid-area: preview; height: 244px; padding: var(--g); border-radius: 24px; background: var(--p-canvas); color: var(--p-on); font-size: 13px; overflow: hidden; }
-  #preview > div { background: var(--p-low); border-radius: 18px; min-width: 0; min-height: 0; }
-  #preview .rail { background: none; display: flex; flex-direction: column; gap: 8px; align-items: center; }
-  #preview .rail i { width: 34px; height: 34px; flex: none; background: var(--p-high); border-radius: 50%; }
-  #preview.shapes .rail i:nth-child(1) { border-radius: 12px; background: var(--p-accent); }
-  #preview.shapes .rail i:nth-child(3) { border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%; }
-  #preview .chans { padding: 8px 6px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
-  #preview .chans i { font-style: normal; display: flex; align-items: center; height: 32px; flex: none; padding: 0 10px; border-radius: 4px; background: var(--p-s); }
-  #preview.compact .chans i { height: 26px; }
-  #preview .chans i.on { background: var(--p-accent); color: var(--p-on-accent); border-radius: 14px; font-weight: 700; }
-  #preview .chat { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 10px; }
-  #preview .m { align-self: flex-start; max-width: 80%; padding: 7px 12px; background: var(--p-high); border-radius: 6px 18px 18px 18px; }
-  #preview.compact .m { padding: 3px 10px; }
-  #preview .m.me { background: var(--p-me); color: var(--p-on-me); }
-  #preview.right .m.me { align-self: flex-end; border-radius: 18px 6px 18px 18px; }
-  #preview:not(.bubbles) .m { background: none; color: var(--p-on); padding-block: 1px; padding-inline: 0; }
-  #preview code { background: none; padding: 0; color: inherit; }
-  #preview .bar { height: 40px; flex: none; margin-top: 4px; border-radius: 999px; background: var(--p-s); display: flex; align-items: center; padding: 0 16px; opacity: 0.8; }
-  #preview.compact .bar { height: 34px; }
-  #preview.inline .bar { border-radius: 10px; }
+  .chan { display: flex; align-items: center; gap: 0.6em; height: 2.7em; padding: 0 1em; margin-bottom: 0.15em; background: var(--p-s); border-radius: 0.3em; transition: height 200ms var(--ease); }
+  .chan::before { content: "#"; opacity: 0.55; font-weight: 700; }
+  .chan:first-of-type { border-radius: 1.1em 1.1em 0.3em 0.3em; }
+  .chan:last-of-type { border-radius: 0.3em 0.3em 1.1em 1.1em; }
+  .chan.on { background: var(--p-accent); color: var(--p-on-accent); border-radius: 1.1em; font-weight: 700; }
+  .compact .chan { height: 2.05em; }
+  .cat { font-size: 0.75em; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin: 0 0 0.6em 0.4em; }
+
+  .bar { display: flex; align-items: center; gap: 0.8em; height: 3.6em; padding: 0 0.6em; background: var(--p-s); border-radius: 99em; box-shadow: 0 0.2em 0.9em rgb(0 0 0 / 0.35); transition: border-radius 220ms var(--ease), height 200ms var(--ease); }
+  .bar b { width: 2.5em; height: 2.5em; flex: none; display: grid; place-items: center; border-radius: 99em; background: var(--p-high); font-weight: 600; }
+  .bar span { flex: 1; opacity: 0.6; white-space: nowrap; overflow: hidden; }
+  .bar b.send { background: var(--p-accent); color: var(--p-on-accent); animation: press 2.4s var(--bounce) infinite; }
+  .calm .bar b.send { animation: press-calm 2.4s var(--ease) infinite; }
+  @keyframes press { 0%, 60%, 100% { scale: 1; border-radius: 99em; width: 2.5em; } 70% { scale: 0.86; border-radius: 0.6em; width: 2.5em; } 82% { scale: 1.1; width: 3.4em; } }
+  @keyframes press-calm { 0%, 60%, 100% { border-radius: 99em; } 70%, 82% { border-radius: 0.6em; } }
+  .inline .bar { border-radius: 1em; box-shadow: none; background: var(--p-high); }
+  .compact .bar { height: 3em; }
+
+  .dots { display: flex; gap: 0.75em; margin-left: auto; padding-right: 0.3em; }
+  .dots i { width: 0.95em; height: 0.95em; border-radius: 50%; }
+  .nodots .dots { display: none; }
+  .head { display: flex; align-items: center; gap: 0.8em; height: 3.6em; padding: 0 1.2em; font-weight: 700; white-space: nowrap; }
+  .head u { text-decoration: none; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--p-high); flex: none; }
+  pre { margin: 0.4em 0 0; padding: 0.8em 1em; border-radius: 0.9em; background: rgb(0 0 0 / 0.3); font: 0.85em/1.6 var(--pv-code, 'Google Sans Code'), monospace; color: #dbe4f3; }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  @media (max-width: 860px) {
+    main { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 100dvh; }
+    #stage { order: -1; height: 300px; }
+    .scene { font-size: 11px; width: 90%; height: 84%; }
+    #steps { overflow: visible; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <header class="island">
-    <div>
-      <h1>M3E <span>Discord</span></h1>
-      <p>Rounded panels, playful shapes, chat bubbles.</p>
+  <div id="form">
+    <div class="brand"><div>M3E <span>Discord</span></div><button id="skip">Just give me the link</button></div>
+    <div id="progress"></div>
+    <div id="steps">
+      <section class="step" data-step="0" aria-labelledby="h0">
+        <small>Step 1 of 8</small>
+        <h1 id="h0">Pick a look</h1>
+        <p>Five moods, one theme. Start with the one that suits your room.</p>
+        <div class="field"><div class="seg" id="variants" aria-label="Look"></div></div>
+      </section>
+      <section class="step" data-step="1" aria-labelledby="h1" hidden>
+        <small>Step 2 of 8</small>
+        <h1 id="h1">Choose your colour</h1>
+        <p>The theme keeps your colour's hue and sets the lightness itself, so text stays readable.</p>
+        <div class="field"><b>Accent</b><div class="row" id="swatches"></div><small>Or any colour: <input type="color" id="accent" value="#5865f2" aria-label="Any colour"></small></div>
+      </section>
+      <section class="step" data-step="2" aria-labelledby="h2" hidden>
+        <small>Step 3 of 8</small>
+        <h1 id="h2">Messages</h1>
+        <p>How the conversation reads.</p>
+        <div class="field"><b>Style</b><div class="seg" data-opt="bubbles" aria-label="Message style"></div></div>
+     <div class="field"><b>Yours sit</b><div class="seg" data-opt="mine" aria-label="Your messages"></div></div>
+     <div class="field" id="uidrow"><b>Your user ID</b><input type="text" id="uid" inputmode="numeric" autocomplete="off" placeholder="123456789012345678" aria-label="Your user ID">
+       <small id="msg" role="status"></small></div>
+      </section>
+      <section class="step" data-step="3" aria-labelledby="h3" hidden>
+        <small>Step 4 of 8</small>
+        <h1 id="h3">Lists and icons</h1>
+        <p>Room to breathe, or more on screen.</p>
+        <div class="field"><b>Spacing</b><div class="seg" data-opt="density" aria-label="Spacing"></div><small>Compact tightens channel rows, bubbles and the chat bar.</small></div>
+     <div class="field"><b>Server icons and avatars</b><div class="seg" data-opt="shapes" aria-label="Icon shapes"></div></div>
+      </section>
+      <section class="step" data-step="4" aria-labelledby="h4" hidden>
+        <small>Step 5 of 8</small>
+        <h1 id="h4">Chat bar and motion</h1>
+        <p>Where you type, and how things move when you press them.</p>
+        <div class="field"><b>Chat bar</b><div class="seg" data-opt="chatbar" aria-label="Chat bar"></div></div>
+     <div class="field"><b>Motion</b><div class="seg" data-opt="motion" aria-label="Motion"></div><small>Watch the send button.</small></div>
+      </section>
+      <section class="step" data-step="5" aria-labelledby="h5" hidden>
+        <small>Step 6 of 8</small>
+        <h1 id="h5">Window</h1>
+        <p>The top edge of the app and the space between panels.</p>
+        <div class="field"><b>Title bar <span id="titlebarv"></span></b><input type="range" id="titlebar" min="0" max="3" step="0.5" aria-label="Title bar height"><small>macOS always keeps the full bar for its window buttons.</small></div>
+     <div class="field"><b>Window buttons</b><div class="seg" data-opt="wincontrols" aria-label="Window buttons"></div></div>
+     <div class="field"><b>Gap between panels <span id="gapv"></span></b><input type="range" id="gap" min="2" max="16" step="1" aria-label="Gap between panels"></div>
+      </section>
+      <section class="step" data-step="6" aria-labelledby="h6" hidden>
+        <small>Step 7 of 8</small>
+        <h1 id="h6">Fonts</h1>
+        <p>Keep Google Sans, or bring your own.</p>
+        <div class="field"><b>Text</b><select id="font" aria-label="Text font"></select><input type="text" id="fontname" placeholder="Name of a font on your computer" aria-label="Text font name" hidden></div>
+     <div class="field"><b>Code</b><select id="codefont" aria-label="Code font"></select><input type="text" id="codefontname" placeholder="Name of a font on your computer" aria-label="Code font name" hidden></div>
+      </section>
+      <section class="step" data-step="7" aria-labelledby="h7" hidden>
+        <small>Step 8 of 8</small>
+        <h1 id="h7">Install it</h1>
+        <p>Add the theme, then paste your settings.</p>
+        <div class="field"><b>Your app</b><div class="seg" id="client" aria-label="Your app"></div></div>
+     <div class="field"><b>1 · The theme</b><div id="install"></div></div>
+     <div class="field"><div class="row" style="justify-content:space-between"><b>2 · Your settings</b><button class="btn small" id="copy">Copy CSS</button></div>
+       <small id="hint"></small><textarea id="out" readonly aria-label="Your settings as CSS"></textarea></div>
+      </section>
     </div>
-    <div class="seg" id="variants" aria-label="Look"></div>
-  </header>
-
-  <div id="preview" aria-hidden="true">
-    <div class="rail"><i></i><i></i><i></i><i></i></div>
-    <div class="chans"><i>general</i><i class="on">hangout</i><i>screenshots</i><i>music</i></div>
-    <div class="chat">
-      <span class="m">did you change your theme?</span>
-      <span class="m me">maybe. look at these bubbles</span>
-      <span class="m"><code>--m3e-accent: yes;</code></span>
-      <span class="m me">suits me, I think</span>
-      <span class="bar">Message #hangout</span>
-    </div>
+    <div class="nav"><button class="btn quiet" id="back">Back</button><button class="btn" id="next">Next</button></div>
   </div>
 
-  <section class="island" id="settings" aria-label="Settings">
-    <div class="seg" id="tabs" aria-label="Settings group"></div>
-
-    <div class="tab" data-tab="style">
-      <div class="opt"><b>Accent</b><div class="ctl"><div class="seg" data-opt="accentMode" aria-label="Accent"></div><input type="color" id="accent" value="#5865f2" aria-label="Accent colour"></div></div>
-      <div class="opt"><b>Messages</b><div class="seg" data-opt="bubbles" aria-label="Messages"></div></div>
-      <div class="opt"><b>Yours sit</b><div class="seg" data-opt="mine" aria-label="Your messages"></div></div>
-      <div class="opt" id="uidrow"><b>Your user ID</b><input type="text" id="uid" inputmode="numeric" autocomplete="off" placeholder="123456789012345678" aria-label="Your user ID">
-        <small>Needed for the right side: turn on Settings → Advanced → Developer Mode, right-click your name → Copy User ID. It stays on this page, and needs a profile picture.</small><span id="msg" role="status"></span></div>
-      <div class="opt"><b>Server icons</b><div class="seg" data-opt="shapes" aria-label="Server icons"></div></div>
-      <div class="opt"><b>Motion</b><div class="seg" data-opt="motion" aria-label="Motion"></div></div>
-    </div>
-
-    <div class="tab" data-tab="layout" hidden>
-      <div class="opt"><b>Spacing</b><div class="seg" data-opt="density" aria-label="Spacing"></div></div>
-      <div class="opt"><b>Chat bar</b><div class="seg" data-opt="chatbar" aria-label="Chat bar"></div></div>
-      <div class="opt"><b>Panel gap <span id="gapv"></span></b><input type="range" id="gap" min="2" max="16" step="1" aria-label="Gap between panels"></div>
-      <div class="opt"><b>Window buttons</b><div class="seg" data-opt="wincontrols" aria-label="Window buttons"></div></div>
-      <div class="opt"><b>Title bar <span id="titlebarv"></span></b><input type="range" id="titlebar" min="0" max="3" step="0.5" aria-label="Title bar height"><small>macOS always keeps the full bar for its window buttons.</small></div>
-    </div>
-
-    <div class="tab" data-tab="fonts" hidden>
-      <div class="opt"><b>Text font</b><div class="ctl"><select id="font" aria-label="Text font"></select><input type="text" id="fontname" placeholder="Font name" aria-label="Text font name" hidden></div></div>
-      <div class="opt"><b>Code font</b><div class="ctl"><select id="codefont" aria-label="Code font"></select><input type="text" id="codefontname" placeholder="Font name" aria-label="Code font name" hidden></div></div>
-    </div>
-  </section>
-
-  <section class="island" id="result">
-    <div class="head"><h2>1 · Install</h2><div class="seg" id="client" aria-label="Your app"></div></div>
-    <div id="install"></div>
-    <div class="head"><h2>2 · Your settings</h2><button id="copy">Copy CSS</button></div>
-    <p class="note" id="hint"></p>
-    <textarea id="out" readonly aria-label="Your settings as CSS"></textarea>
-  </section>
-
-  <footer>Keep Discord's own appearance on Dark. Phone apps can't load themes. · MIT · <a href="https://github.com/monishbl/m3e-discord">GitHub</a> · started from <a href="https://github.com/refact0r/midnight-discord">Midnight</a> by refact0r</footer>
+  <div id="stage" aria-hidden="true">
+    <div class="scene" data-scene="0"><div class="crop">
+      <div class="island" style="left:1em;top:1em;bottom:1em;width:3.6em;background:none"><div class="av sunny" style="background:var(--p-accent)">M3</div><div class="av cookie" style="margin-top:.7em;background:#e8b4f5">N</div><div class="av" style="margin-top:.7em;background:#f5c9a0">T</div><div class="av" style="margin-top:.7em;background:var(--p-high);color:var(--p-on)">+</div></div>
+      <div class="island" style="left:5.4em;top:1em;bottom:-2em;width:12em;padding:1.1em .7em"><div class="cat">Hangout</div><div class="chan">general</div><div class="chan on">weekend</div><div class="chan">screenshots</div><div class="chan">music</div></div>
+      <div class="island" style="left:18.4em;top:1em;bottom:-2em;right:1em;padding:.4em 1.1em"><div class="msg"><span class="av cookie" style="background:#e8b4f5">M</span><div><span class="who">Maya<time>9:41</time></span><span class="bub">did you change your theme?</span></div></div><div class="msg me"><span class="av sunny" style="background:#9be3f0">Y</span><div><span class="who">You<time>9:41</time></span><span class="bub">maybe. look at these bubbles</span></div></div><div class="msg"><span class="av cookie" style="background:#f5c9a0">T</span><div><span class="who">Theo<time>9:41</time></span><span class="bub">ok that is nice</span></div></div><div class="msg"><span class="av cookie" style="background:#e8b4f5">M</span><div><span class="who">Maya<time>9:41</time></span><span class="bub">send the link</span></div></div></div>
+    </div></div>
+    <div class="scene" data-scene="1" hidden><div class="crop">
+      <div class="island" style="left:1.5em;top:1.5em;width:12.5em;padding:1.1em .8em;font-size:1.2em"><div class="cat">Hangout</div><div class="chan">general</div><div class="chan on">weekend</div><div class="chan">music</div></div>
+      <div style="position:absolute;left:15.5em;right:1em;top:3.5em;font-size:1.1em"><div class="msg me"><span class="av sunny" style="background:#9be3f0">Y</span><div><span class="who">You<time>9:42</time></span><span class="bub">this one's my colour</span><span class="bub">everything follows it</span></div></div></div>
+      <div style="position:absolute;left:1.5em;right:1.5em;bottom:1.8em;font-size:1.2em"><div class="bar"><b>+</b><span>Message #weekend</span><b class="send">➤</b></div></div>
+    </div></div>
+    <div class="scene" data-scene="2" hidden><div class="crop">
+      <div class="island" style="left:1.4em;right:1.4em;top:-1em;bottom:-1em;padding:1.2em 1.4em;font-size:1.18em"><div class="msg"><span class="av cookie" style="background:#e8b4f5">M</span><div><span class="who">Maya<time>9:42</time></span><span class="bub">movie tonight?</span><span class="bub">I'll bring snacks</span></div></div><div class="msg me"><span class="av sunny" style="background:#9be3f0">Y</span><div><span class="who">You<time>9:42</time></span><span class="bub">only if I pick</span><span class="bub">no musicals</span></div></div><div class="msg"><span class="av cookie" style="background:#f5c9a0">T</span><div><span class="who">Theo<time>9:41</time></span><span class="bub">one musical</span></div></div></div>
+    </div></div>
+    <div class="scene" data-scene="3" hidden><div class="crop">
+      <div class="island" style="left:2em;top:2em;bottom:-2em;width:4.4em;background:none;font-size:1.25em"><div class="av sunny" style="background:var(--p-accent)">M3</div><div class="av cookie" style="margin-top:.8em;background:#e8b4f5">N</div><div class="av cookie" style="margin-top:.8em;background:#f5c9a0">T</div><div class="av sunny" style="margin-top:.8em;background:#a8e6bd">B</div><div class="av cookie" style="margin-top:.8em;background:var(--p-high);color:var(--p-on)">+</div></div>
+      <div class="island" style="left:9em;right:-3em;top:2em;bottom:-3em;padding:1.4em 1em;font-size:1.2em"><div class="cat">Text channels</div><div class="chan">general</div><div class="chan on">weekend</div><div class="chan">screenshots</div><div class="chan">music</div><div class="chan">recipes</div><div class="cat" style="margin-top:1.2em">Games</div><div class="chan">co-op</div><div class="chan">clips</div></div>
+    </div></div>
+    <div class="scene" data-scene="4" hidden><div class="crop">
+      <div class="island" style="left:2em;right:2em;top:-2em;bottom:8.4em;padding:0 1.6em;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:1.2em"><div class="msg"><span class="av cookie" style="background:#f5c9a0">T</span><div><span class="who">Theo<time>9:41</time></span><span class="bub">what time?</span></div></div><div class="msg me"><span class="av sunny" style="background:#9be3f0">Y</span><div><span class="who">You<time>9:41</time></span><span class="bub">seven-ish</span></div></div></div>
+      <div style="position:absolute;left:2em;right:2em;bottom:2.2em;font-size:1.25em"><div class="bar"><b>+</b><span>Message #weekend</span><b class="send">➤</b></div></div>
+    </div></div>
+    <div class="scene" data-scene="5" hidden><div class="crop">
+      <div id="win" style="position:absolute;left:-6em;right:0;top:0;bottom:-3em;display:flex;flex-direction:column;font-size:1.2em">
+        <div id="tbar" style="flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.85em;font-weight:700;opacity:.75;transition:height 200ms var(--ease)">Weekend plans</div>
+        <div style="flex:1;display:flex;gap:var(--g);padding:0 var(--g)">
+          <div style="flex:1;display:flex;flex-direction:column;gap:var(--g)">
+            <div class="island head" style="position:static"><span style="opacity:.55;margin-left:6em">#</span>weekend<span class="dots-wrap" style="margin-left:auto;display:flex;gap:.8em;align-items:center"><u></u><u></u><span class="dots"><i style="background:#c9ab56"></i><i style="background:#5bc4a3"></i><i style="background:#f2879f"></i></span></span></div>
+            <div class="island" style="position:static;flex:1;padding:0 1.4em 0 7em"><div class="msg"><span class="av cookie" style="background:#e8b4f5">M</span><div><span class="who">Maya<time>9:41</time></span><span class="bub">look up there</span></div></div><div class="msg me"><span class="av sunny" style="background:#9be3f0">Y</span><div><span class="who">You<time>9:41</time></span><span class="bub">the three little dots</span></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="scene" data-scene="6" hidden><div class="crop">
+      <div class="island" style="left:2em;right:-4em;top:2em;bottom:-2em;padding:1.4em 1.8em;font-size:1.2em">
+        <div style="font-size:1.7em;font-weight:800;line-height:1.2">Weekend plans</div>
+        <div style="margin-top:.4em">Pizza at seven, film at eight.<br>Bring your own cushions.</div>
+        <pre>const snacks = ['popcorn', 'dumplings'];
+let musicals = 0.5;  // 0O1lI</pre>
+        <div style="margin-top:1em">Doors open from <b>6:45</b>. <i>Don't be late.</i></div></div>
+    </div></div>
+    <div class="scene" data-scene="7" hidden><div class="crop">
+      <div class="island" style="left:1em;top:1em;bottom:1em;width:11em;padding:1em .6em;font-size:.9em"><div class="cat">Hangout</div><div class="chan">general</div><div class="chan on">weekend</div><div class="chan">screenshots</div><div class="chan">music</div></div>
+      <div class="island" style="left:11.9em;right:1em;top:1em;bottom:1em;display:flex;flex-direction:column;justify-content:flex-end;padding:1em;overflow:hidden"><div class="msg"><span class="av cookie" style="background:#e8b4f5">M</span><div><span class="who">Maya<time>9:41</time></span><span class="bub">it's yours now</span></div></div><div class="msg me"><span class="av sunny" style="background:#9be3f0">Y</span><div><span class="who">You<time>9:41</time></span><span class="bub">suits me, I think</span></div></div><div class="bar" style="margin-top:1.2em;flex:none"><b>+</b><span>Message #weekend</span><b class="send">➤</b></div></div>
+    </div></div>
+  </div>
 </main>
 <script>
   const RAW = 'https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/';
   const $ = id => document.getElementById(id);
-  // preview colours: canvas, island, segment, bubble, text, accent, on-accent, your bubble, on-your-bubble; then the tones a custom accent gets
   const LOOKS = {
     midnight: ['Midnight', 'Deep blue-grey, cyan glow', ['#08090c', '#14161b', '#1a1d23', '#21242c', '#e7ebf3', 'oklch(0.75 0.13 215)', 'oklch(0.22 0.06 215)', 'oklch(0.35 0.06 215)', 'oklch(0.93 0.035 215)'], [.75, .22, .35, .93]],
     nord: ['Nord', 'Midnight\'s Nord colours', ['#272b35', '#2e3440', '#353b49', '#3b4252', '#eceff4', 'hsl(193 43% 62%)', '#272b35', '#4a5f6b', '#e5e9f0'], [.75, .22, .35, .93]],
@@ -174,26 +274,26 @@
     classic: ['Classic', 'The familiar layout, better dressed', ['#08090c', '#14161b', '#1a1d23', '#21242c', '#e7ebf3', 'oklch(0.75 0.13 215)', 'oklch(0.22 0.06 215)', 'oklch(0.35 0.06 215)', 'oklch(0.93 0.035 215)'], [.75, .22, .35, .93]],
   };
   const CLIENTS = { vencord: 'Vencord', betterdiscord: 'BetterDiscord', browser: 'Browser' };
-  const TABS = [['style', 'Style'], ['layout', 'Layout'], ['fonts', 'Fonts']];
   const CHOICES = {
-    accentMode: [['auto', 'Default'], ['custom', 'Custom']],
     bubbles: [['on', 'Bubbles'], ['off', 'Flat']],
-    mine: [['right', 'Right'], ['left', 'Left']],
+    mine: [['right', 'On the right'], ['left', 'On the left']],
     density: [['comfortable', 'Comfortable'], ['compact', 'Compact']],
     shapes: [['on', 'Shapes'], ['off', 'Circles']],
     chatbar: [['floating', 'Pill'], ['inline', 'Inline']],
     motion: [['expressive', 'Bouncy'], ['calm', 'Calm']],
     wincontrols: [['on', 'Show'], ['off', 'Hide']],
   };
+  const SWATCHES = ['#5865f2', '#a855f7', '#ec4899', '#ef4444', '#f59e0b', '#22c55e', '#14b8a6'];
   const FONTS = ['Inter', 'Roboto', 'Nunito', 'Outfit', 'Figtree', 'DM Sans', 'Lexend', 'Poppins'];
   const CODEFONTS = ['JetBrains Mono', 'Fira Code', 'Source Code Pro', 'IBM Plex Mono'];
   // what each look does when you change nothing
   const BASE = { accentMode: 'auto', bubbles: 'on', mine: 'right', density: 'comfortable', shapes: 'on', chatbar: 'floating', motion: 'expressive', wincontrols: 'on', titlebar: '0', gap: '8' };
   const defaults = look => look === 'classic' ? { ...BASE, bubbles: 'off', mine: 'left', chatbar: 'inline', gap: '6' } : BASE;
 
-  let look = 'midnight', client = 'vencord';
+  let look = 'midnight', client = 'vencord', step = 0;
   const chosen = {};   // only what the visitor changed
   const value = k => chosen[k] ?? defaults(look)[k];
+  const steps = document.querySelectorAll('[data-step]'), LAST = steps.length - 1;
 
   function radios(box, name, entries, current, pick) {
     box.setAttribute('role', 'radiogroup');
@@ -201,22 +301,29 @@
     box.onchange = e => pick(e.target.value);
   }
 
+  // the theme's cookie shapes, for the mockups
+  const cookie = (n, depth) => `polygon(${Array.from({ length: 64 }, (_, i) => {
+    const t = i / 64 * 2 * Math.PI, r = 1 - depth * (0.5 - 0.5 * Math.cos(n * t));
+    return `${(50 + 50 * r * Math.sin(t)).toFixed(1)}% ${(50 - 50 * r * Math.cos(t)).toFixed(1)}%`;
+  }).join(',')})`;
+  $('stage').style.setProperty('--cookie', cookie(9, 0.12));
+  $('stage').style.setProperty('--sunny', cookie(8, 0.2));
+
   const files = { vencord: f => `${f}.theme.css`, betterdiscord: f => `betterdiscord/${f}.theme.css`, browser: f => `browser/${f}.user.css` };
-  function install() {
-    const url = RAW + files[client](`m3e-${look}`);
-    $('install').innerHTML = {
-      vencord: `<div class="linkrow"><code title="${url}">${url}</code><button id="copylink">Copy link</button></div><p class="note">Paste into Settings → <strong>Themes</strong> → <strong>Online Themes</strong>. Same for Vesktop, Equicord and Equibop.</p>`,
-      betterdiscord: `<div class="linkrow"><code title="${url}">${url}</code><a class="btn" href="${url}">Open file</a></div><p class="note">Save it with the same name into Settings → <strong>Themes</strong> → <strong>Open Themes Folder</strong>, then switch it on.</p>`,
-      browser: `<div class="linkrow"><code title="${url}">${url}</code><a class="btn" href="${url}">Install</a></div><p class="note">Needs the <strong>Stylus</strong> extension. With the Vencord extension, choose Vencord instead.</p>`,
-    }[client];
-    const link = $('copylink');
-    if (link) link.onclick = () => copy(url, link);
-    update();
-  }
   async function copy(text, button) {
     try { await navigator.clipboard.writeText(text); }
     catch { const t = Object.assign(document.createElement('textarea'), { value: text }); document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
     button.textContent = 'Copied'; button.classList.add('done');
+  }
+  function install() {
+    const url = RAW + files[client](`m3e-${look}`), link = `<code title="${url}">${url}</code>`;
+    $('install').innerHTML = {
+      vencord: `<div class="linkrow">${link}<button class="btn small" id="copylink">Copy link</button></div><small class="note">Paste into Settings → Themes → Online Themes. Same for Vesktop, Equicord and Equibop.</small>`,
+      betterdiscord: `<div class="linkrow">${link}<a class="btn small" href="${url}">Open file</a></div><small class="note">Save it with the same name into Settings → Themes → Open Themes Folder, then switch it on.</small>`,
+      browser: `<div class="linkrow">${link}<a class="btn small" href="${url}">Install</a></div><small class="note">Needs the Stylus extension. With the Vencord extension, choose Vencord instead.</small>`,
+    }[client];
+    if ($('copylink')) $('copylink').onclick = () => copy(url, $('copylink'));
+    update();
   }
 
   // keep in sync with theme/mine.mjs
@@ -252,28 +359,34 @@
   }
 
   function update() {
-    const [, , c, tone] = LOOKS[look], pv = $('preview');
+    const [, , c, tone] = LOOKS[look], stage = $('stage');
     const own = value('accentMode') === 'custom', seed = $('accent').value;
     const roles = own ? [`oklch(from ${seed} ${tone[0]} min(c, 0.13) h)`, `oklch(from ${seed} ${tone[1]} min(c, 0.06) h)`, `oklch(from ${seed} ${tone[2]} min(c, 0.06) h)`, `oklch(from ${seed} ${tone[3]} min(c, 0.04) h)`] : c.slice(5);
-    [...c.slice(0, 5), ...roles].forEach((v, i) => pv.style.setProperty(['--p-canvas', '--p-low', '--p-s', '--p-high', '--p-on', '--p-accent', '--p-on-accent', '--p-me', '--p-on-me'][i], v));
-    pv.style.setProperty('--g', value('gap') + 'px');
-    for (const [cls, on] of [['bubbles', value('bubbles') === 'on'], ['right', value('mine') === 'right'], ['compact', value('density') === 'compact'], ['shapes', value('shapes') === 'on'], ['inline', value('chatbar') === 'inline']]) pv.classList.toggle(cls, on);
-    const font = fontOf('font');
-    pv.style.fontFamily = font ? `'${font}', 'Google Sans Flex', sans-serif` : '';
-    if (font && $('font').value !== 'own' && !document.querySelector(`link[data-font="${font}"]`)) {
-      const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${font.replace(/ /g, '+')}:wght@400;700&display=swap` });
-      l.dataset.font = font; document.head.append(l);
+    [...c.slice(0, 5), ...roles].forEach((v, i) => stage.style.setProperty(['--p-canvas', '--p-low', '--p-s', '--p-high', '--p-on', '--p-accent', '--p-on-accent', '--p-me', '--p-on-me'][i], v));
+    stage.style.setProperty('--p-a', roles[0]);   // the backdrop takes its colour from the accent
+    stage.style.setProperty('--g', value('gap') / 16 + 'em');
+    for (const [cls, on] of [['flat', value('bubbles') === 'off'], ['right', value('mine') === 'right'], ['compact', value('density') === 'compact'], ['shapes', value('shapes') === 'on'], ['inline', value('chatbar') === 'inline'], ['calm', value('motion') === 'calm'], ['nodots', value('wincontrols') === 'off']]) stage.classList.toggle(cls, on);
+    $('tbar').style.height = `calc(var(--g) + (2.1em - var(--g)) * ${value('titlebar') / 3})`;
+    $('tbar').style.color = value('titlebar') === '3' ? '' : 'transparent';
+    const font = fontOf('font'), code = fontOf('codefont');
+    stage.style.fontFamily = font ? `'${font}', 'Google Sans Flex', sans-serif` : '';
+    stage.style.setProperty('--pv-code', code ? `'${code}'` : "'Google Sans Code'");
+    for (const [id, name] of [['font', font], ['codefont', code]]) {
+      if (!name || $(id).value === 'own' || document.querySelector(`link[data-font="${name}"]`)) continue;
+      const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}:wght@400;700&display=swap` });
+      l.dataset.font = name; document.head.append(l);
     }
-    $('accent').hidden = !own;
+    for (const b of $('swatches').children) b.setAttribute('aria-pressed', b.dataset.colour === (own ? seed : 'auto'));
+    $('swatches').firstElementChild.style.background = LOOKS[look][2][5];
     $('titlebarv').textContent = '· ' + (value('titlebar') === '0' ? 'hidden' : value('titlebar') + ' of 3');
-    $('uidrow').hidden = value('mine') !== 'right';
     $('gapv').textContent = `· ${value('gap')} px`;
+    $('uidrow').hidden = value('mine') !== 'right';
     const id = $('uid').value.trim(), bad = id && !/^\d{15,22}$/.test(id);
     $('uid').setAttribute('aria-invalid', bad ? 'true' : 'false');
-    $('msg').textContent = bad ? 'A user ID is 15–22 digits.' : '';
+    $('msg').textContent = bad ? 'A user ID is 15–22 digits.' : 'Settings → Advanced → Developer Mode, then right-click your name → Copy User ID. It stays on this page and needs a profile picture.';
     $('out').value = css();
     const where = { vencord: 'QuickCSS', betterdiscord: 'Custom CSS', browser: 'a new Stylus style for discord.com' }[client];
-    $('hint').textContent = $('out').value ? `Paste into ${where}, replacing any earlier M3E settings.` : 'Nothing to paste yet: change a setting and it appears below.';
+    $('hint').textContent = $('out').value ? `Paste into ${where}, replacing any earlier M3E settings.` : 'Nothing to paste: you kept the look as it comes.';
     $('copy').disabled = !$('out').value; $('copy').textContent = 'Copy CSS'; $('copy').classList.remove('done');
   }
 
@@ -284,24 +397,43 @@
     }
     $('titlebar').value = value('titlebar'); $('gap').value = value('gap');
   }
-
-  function pickLook(id) {
-    look = id;
-    controls(); install();
+  function go(i) {
+    step = Math.max(0, Math.min(LAST, i));
+    for (const el of document.querySelectorAll('[data-step], [data-scene]')) el.hidden = +(el.dataset.step ?? el.dataset.scene) !== step;
+    [...$('progress').children].forEach((b, n) => { b.classList.toggle('past', n <= step); b.setAttribute('aria-current', n === step ? 'step' : 'false'); });
+    $('back').style.visibility = step ? '' : 'hidden';
+    $('next').textContent = step === LAST ? 'Start over' : step === LAST - 1 ? 'Install it' : 'Next';
+    $('next').classList.toggle('quiet', step === LAST);
+    $('skip').hidden = step === LAST;
+    $('steps').scrollTop = 0;
   }
-  radios($('variants'), 'look', Object.entries(LOOKS).map(([id, [n]]) => [id, n]), look, pickLook);
+
+  $('progress').innerHTML = [...steps].map((s, i) => `<button aria-label="Step ${i + 1}: ${s.querySelector('h1').textContent}"></button>`).join('');
+  [...$('progress').children].forEach((b, i) => b.onclick = () => go(i));
+  $('back').onclick = () => go(step - 1);
+  $('next').onclick = () => go(step === LAST ? 0 : step + 1);
+  $('skip').onclick = () => go(LAST);
+
+  radios($('variants'), 'look', Object.entries(LOOKS).map(([id, [name, about, c]]) => [id, `<i style="background:linear-gradient(135deg, ${c[1]} 50%, ${c[5]} 50%)"></i>${name}<em>${about}</em>`]), look, v => { look = v; controls(); install(); });
   radios($('client'), 'client', Object.entries(CLIENTS), client, v => { client = v; install(); });
-  radios($('tabs'), 'tab', TABS, 'style', v => { for (const t of document.querySelectorAll('[data-tab]')) t.hidden = t.dataset.tab !== v; });
+  $('swatches').innerHTML = ['auto', ...SWATCHES].map(c => `<button class="swatch" data-colour="${c}" style="background:${c}" aria-label="${c === 'auto' ? "The look's own colour" : c}" title="${c === 'auto' ? "The look's own" : c}"></button>`).join('');
+  $('swatches').onclick = e => {
+    const c = e.target.dataset.colour;
+    if (!c) return;
+    chosen.accentMode = c === 'auto' ? 'auto' : 'custom';
+    if (c !== 'auto') $('accent').value = c;
+    update();
+  };
+  $('accent').oninput = () => { chosen.accentMode = 'custom'; update(); };
   for (const [id, list] of [['font', FONTS], ['codefont', CODEFONTS]]) {
     $(id).innerHTML = `<option value="">The theme's own</option>${list.map(f => `<option>${f}</option>`).join('')}<option value="own">One on my computer…</option>`;
     $(id).onchange = () => { $(id + 'name').hidden = $(id).value !== 'own'; update(); };
     $(id + 'name').oninput = update;
   }
   for (const k of ['titlebar', 'gap']) $(k).oninput = () => { chosen[k] = $(k).value; update(); };
-  $('accent').oninput = update;
   $('uid').oninput = update;
   $('copy').onclick = () => copy($('out').value, $('copy'));
-  pickLook('midnight');
+  controls(); install(); go(0);
 </script>
 </body>
 </html>
