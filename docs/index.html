@@ -57,13 +57,6 @@
   #variants label:nth-child(4) span { border-bottom-left-radius: 22px !important; }
   #variants label:last-child span { border-bottom-right-radius: 22px !important; }
   #variants input:checked + span { border-radius: 22px !important; }
-  #variants i { display: flex; gap: 4px; height: 62px; padding: 5px; margin-bottom: 8px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
-  #variants i u, #variants i s { display: block; border-radius: 9px; text-decoration: none; }
-  #variants i u { width: 26%; }
-  #variants i s { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 6px; }
-  #variants i s::before, #variants i s::after { content: ""; height: 9px; width: 56%; border-radius: 9px; background: var(--them); }
-  #variants i s::after { align-self: flex-end; width: 44%; background: var(--you); }
-  #variants label:last-child i s::before, #variants label:last-child i s::after { height: 4px; align-self: flex-start; }   /* Classic: flat lines */
   #variants em { font-style: normal; font-weight: 400; font-size: 11.5px; line-height: 1.35; opacity: 0.75; }
   /* picture tiles for every other choice: a drawing of what it does, in the colours picked so far */
   .tiles { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; }
@@ -71,31 +64,31 @@
   .tiles span { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 7px 7px 8px; border-radius: 10px !important; font-size: 13px; line-height: 1.3; }
   .tiles input:checked + span { border-radius: 22px !important; }
   .tiles em { font-style: normal; font-weight: 400; font-size: 11.5px; opacity: 0.75; }
-  .art { font-style: normal; display: flex; flex-direction: column; justify-content: center; gap: 4px; height: 52px; padding: 6px 8px; margin-bottom: 6px; border-radius: 14px; overflow: hidden; background: var(--p-low); box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.22); }
-  .art u, .art s { display: block; flex: none; text-decoration: none; background: var(--p-high); border-radius: 9px; }
-  .art s { background: var(--p-accent); }
-  .art.row { flex-direction: row; align-items: center; }
-  .a-chat u { height: 10px; width: 58%; } .a-chat s { height: 10px; width: 44%; align-self: flex-end; } .a-chat.left s { align-self: flex-start; }
-  .a-chat.flat u, .a-chat.flat s { height: 4px; align-self: flex-start; background: var(--p-on); opacity: 0.45; } .a-chat.flat s { background: var(--p-accent); opacity: 1; }
-  .a-list { gap: 3px; } .a-list u, .a-list s { height: 11px; border-radius: 3px; } .a-list.tight { gap: 2px; } .a-list.tight u, .a-list.tight s { height: 6px; }
-  .a-icons { gap: 7px; justify-content: center; } .a-icons u, .a-icons s { width: 26px; height: 26px; border-radius: 50%; }
-  .a-icons.shaped u { border-radius: 0; clip-path: var(--cookie); } .a-icons.shaped s { border-radius: 0; clip-path: var(--sunny); }
-  .a-bar { justify-content: flex-end; } .a-bar u { height: 20px; position: relative; } .a-bar u::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 99px; background: var(--p-accent); }
-  .a-bar.square u { border-radius: 5px; } .a-bar.square u::after { border-radius: 4px; }
-  .a-move { justify-content: center; } .a-move s { width: 34px; height: 24px; border-radius: 99px; animation: press-tile 2.2s var(--bounce) infinite; } .a-move.still s { animation: press-calm 2.2s var(--ease) infinite; }
-  @keyframes press-tile { 0%, 55%, 100% { scale: 1; width: 34px; } 66% { scale: 0.8; } 80% { scale: 1.12; width: 52px; } }
-  .a-head { justify-content: flex-start; } .a-head u { height: 18px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 6px; }
-  .a-head u i { width: 7px; height: 7px; border-radius: 50%; background: #c9ab56; } .a-head u i + i { background: #5bc4a3; } .a-head u i + i + i { background: #f2879f; }
-  .a-win { justify-content: flex-start; gap: 0; padding: 0 5px; background: var(--p-canvas); } .a-win u { width: 40%; height: 3px; margin: 0 auto; background: var(--p-on); opacity: 0.35; } .a-win s { flex: 1; width: 100%; margin-bottom: 5px; background: var(--p-low); box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.3); }
-  .a-gap { flex-direction: row; height: 38px; padding: var(--d); gap: var(--d); background: var(--p-canvas); } .a-gap u { flex: 1; border-radius: 6px; } .a-gap u:first-child { flex: 0.5; }
-  .a-font { align-items: center; height: 40px; font-size: 21px; font-weight: 700; color: var(--p-on); }
-  .a-hue { --h: var(--p-accent); height: 34px; align-items: flex-end; } .a-hue s { height: 9px; width: 62%; background: var(--h); } .a-hue u { height: 9px; width: 44%; align-self: flex-start; }
-  .a-app { flex-direction: row; align-items: center; justify-content: center; height: 30px; font-weight: 800; color: var(--p-accent); }
+  .art { font-style: normal; display: flex; align-items: center; justify-content: center; height: 74px; margin-bottom: 7px; border-radius: 14px; overflow: hidden; background: var(--p-canvas); box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.2); }
+  .art svg { width: 100%; height: 100%; display: block; }
+  .art .c { fill: var(--p-low); } .art .h { fill: var(--p-high); } .art .a { fill: var(--p-accent); } .art .t { fill: var(--p-on); opacity: 0.42; } .art .on { fill: var(--p-on-accent); opacity: 0.75; } .art .l { fill: var(--p-on); opacity: 0.14; }
+  .art .p1 { fill: #e8b4f5; } .art .p2 { fill: #f5c9a0; } .art .p3 { fill: #a8e6bd; } .art .w1 { fill: #c9ab56; } .art .w2 { fill: #5bc4a3; } .art .w3 { fill: #f2879f; }
+  .art text { font-family: inherit; font-weight: 800; fill: #1b1030; text-anchor: middle; dominant-baseline: central; }
+  /* motion: a button that gets pressed */
+  .art .btnx, .art .ring { transform-box: fill-box; transform-origin: center; }
+  .art .btnx { animation: tile-bounce 2.2s var(--bounce) infinite; } .art .ring { fill: none; stroke: var(--p-accent); stroke-width: 2; opacity: 0; animation: tile-ring 2.2s ease-out infinite; }
+  .art.still .btnx { animation: tile-calm 2.2s var(--ease) infinite; } .art.still .ring { animation: none; }
+  @keyframes tile-bounce { 0%, 50%, 100% { scale: 1; } 60% { scale: 0.78; } 76% { scale: 1.34 1.06; } }
+  @keyframes tile-calm { 0%, 50%, 100% { opacity: 1; } 65% { opacity: 0.55; } }
+  @keyframes tile-ring { 0%, 58% { opacity: 0; scale: 0.9; } 66% { opacity: 0.7; } 100% { opacity: 0; scale: 1.7; } }
+  .a-font { flex-direction: column; gap: 1px; height: 58px; background: var(--p-low); color: var(--p-on); line-height: 1.1; }
+  .a-font b { font-size: 24px; } .a-font small { font-size: 10px; opacity: 0.6; white-space: nowrap; }
+  .a-app { height: 46px; }
+  /* colours: plain, big boxes */
+  #swatches span { position: relative; height: 82px; padding: 0; background: var(--h) !important; border-radius: 12px !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); transition: border-radius 175ms var(--ease), scale 220ms var(--bounce); }
+  #swatches label:hover span { scale: 1.03; }
+  #swatches input:checked + span { border-radius: 28px !important; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px rgb(0 0 0 / 0.45); }
+  #swatches small { position: absolute; left: 0; right: 0; bottom: 7px; text-align: center; font-size: 11.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgb(0 0 0 / 0.7); }
   div.row { display: flex; align-items: center; gap: 8px; }
   /* short windows: shallower pictures, so every step still fits */
   @media (max-height: 760px) {
-    .art { height: 38px; margin-bottom: 4px; padding-block: 4px; }
-    .a-font { height: 30px; font-size: 18px; } .a-gap { height: 30px; padding: var(--d); } .a-hue { height: 32px; } .a-app { height: 28px; } .a-icons u, .a-icons s { width: 22px; height: 22px; } .a-list.tight u, .a-list.tight s { height: 4px; } .a-list u, .a-list s { height: 8px; }
+    .art { height: 64px; margin-bottom: 5px; } [data-step="5"] .art { height: 48px; } #variants .art { height: 66px; } .a-font { height: 40px; } .a-font b { font-size: 19px; } .a-font small { display: none; } .a-app { height: 34px; }
+    #swatches span { height: 66px; }
     .tiles span { padding-bottom: 6px; }
     h1 { font-size: 30px; } .step { padding: 6px 0; } .step > p { margin-bottom: 10px; } .field { margin-bottom: 8px; }
   }
@@ -316,19 +309,60 @@ let musicals = 0.5;  // 0O1lI</pre>
     classic: ['Classic', 'The familiar layout, better dressed', ['#08090c', '#14161b', '#1a1d23', '#21242c', '#e7ebf3', 'oklch(0.75 0.13 215)', 'oklch(0.22 0.06 215)', 'oklch(0.35 0.06 215)', 'oklch(0.93 0.035 215)'], [.75, .22, .35, .93]],
   };
   const CLIENTS = { vencord: 'Vencord', betterdiscord: 'BetterDiscord', browser: 'Browser' };
-  const art = (cls, inner = '<u></u><s></s>', style = '') => `<i class="art ${cls}" style="${style}">${inner}</i>`;
+  const art = (cls, inner, style = '') => `<i class="art ${cls}" style="${style}">${inner}</i>`;
   const tile = (picture, name, about = '') => `${picture}${name}${about ? `<em>${about}</em>` : ''}`;
-  const dots = '<u><i></i><i></i><i></i></u>';
+  // small drawings of the real thing, coloured by the look and accent picked so far (classes: c panel, h bubble, a accent, t text)
+  const svg = (inner, w = 160, h = 72) => `<svg viewBox="0 0 ${w} ${h}">${inner}</svg>`;
+  const R = (cls, x, y, w, h, r = h / 2) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+  const O = (cls, x, y, r) => `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`;
+  const blob = (cls, x, y, r, n, depth) => `<path class="${cls}" d="M${Array.from({ length: 72 }, (_, i) => {
+    const a = i / 72 * 2 * Math.PI, d = r * (1 - depth * (0.5 - 0.5 * Math.cos(n * a)));
+    return `${(x + d * Math.sin(a)).toFixed(1)} ${(y - d * Math.cos(a)).toFixed(1)}`;
+  }).join('L')}Z"/>`;
+  const them = (y, bubbles) => O('p1', 15, y + 8, 7) + (bubbles ? R('h', 27, y, 78, 16) + R('t', 35, y + 6, 58, 4) : R('t', 27, y + 1, 26, 5) + R('t', 27, y + 10, 92, 4));
+  const mine = (y, side) => side === 'right'
+    ? O('p2', 145, y + 8, 7) + R('a', 62, y, 71, 16) + R('on', 70, y + 6, 54, 4)
+    : O('p2', 15, y + 8, 7) + R('a', 27, y, 71, 16) + R('on', 35, y + 6, 54, 4);
+  const chat = inner => svg(R('c', 4, 4, 152, 64, 12) + inner);
+  const rows = (n, h, gap) => svg(R('c', 24, 4, 112, 64, 12) + Array.from({ length: n }, (_, i) => {
+    const y = 36 - (n * (h + gap) - gap) / 2 + i * (h + gap), on = i === 1;
+    return R(on ? 'a' : 'h', 31, y, 98, h, on ? h / 2 : 3) + R(on ? 'on' : 't', 37, y + h / 2 - 2.5, 5, 5, 1) + R(on ? 'on' : 't', 47, y + h / 2 - 2, 34 + (i * 17) % 40, 4);
+  }).join(''));
+  const icons = shaped => svg([['a', 34, 8, 0.2, 'M'], ['p1', 80, 9, 0.12, 'N'], ['p3', 126, 8, 0.2, 'B']].map(([c, x, n, d, ch]) =>
+    (shaped ? blob(c, x, 36, 22, n, d) : O(c, x, 36, 20)) + `<text x="${x}" y="37" font-size="17">${ch}</text>`).join(''));
+  const bar = r => svg(R('c', 4, 4, 152, 30, 10) + R('t', 16, 14, 60, 4) + R('t', 16, 23, 42, 4) +
+    R('h', 4, 40, 152, 28, r) + R('c', 10, 44, 20, 20, r > 9 ? 10 : 5) + R('t', 16, 53, 8, 2) + R('t', 19, 50, 2, 8) + R('t', 38, 52, 52, 4) +
+    R('t', 102, 50, 8, 8, 2) + R('t', 115, 50, 8, 8, 2) + R('a', 130, 44, 20, 20, r > 9 ? 10 : 5) + `<path class="on" d="M136 49l11 5-11 5 3-5z"/>`);
+  const press = () => svg(R('ring', 48, 15, 64, 42) + `<g class="btnx">${R('a', 48, 15, 64, 42)}<path class="on" d="M68 36l8 8 16-17-4-4-12 13-4-4z"/></g>`);
+  const dots = x => O('w1', x, 0, 4) + O('w2', x + 13, 0, 4) + O('w3', x + 26, 0, 4);
+  const header = buttons => svg(R('c', 4, 8, 152, 26, 11) + R('t', 14, 18, 6, 6, 1) + R('t', 25, 19, 42, 4) + (buttons ? `<g transform="translate(116 21)">${dots(0)}</g>` : O('h', 142, 21, 6) + O('h', 124, 21, 6)) +
+    R('c', 4, 40, 152, 40, 11) + O('p1', 17, 55, 6) + R('h', 28, 49, 66, 13));
+  const win = h => svg((h ? R('a" opacity="0.35', 6, 3, 148, h - 6, 4) + R('t', 60, h / 2 - 2, 40, 4) + (h > 12 ? R('t', 10, h / 2 - 2, 6, 6, 3) + R('t', 20, h / 2 - 2, 6, 6, 3) : '') : '') +
+    R('c', 6, h || 5, 38, 80, 9) + [0, 1, 2].map(i => R(i === 1 ? 'a' : 'h', 11, (h || 5) + 8 + i * 12, 28, 8, 3)).join('') +
+    R('c', 48, h || 5, 106, 19, 8) + R('t', 56, (h || 5) + 8, 36, 4) + `<g transform="translate(${116} ${(h || 5) + 9.5})">${dots(0)}</g>` + R('c', 48, (h || 5) + 23, 106, 60, 9));
+  const gaps = g => svg(R('c', g, g, 20, 72 - 2 * g, 7) + R('c', 20 + 2 * g, g, 28, 72 - 2 * g, 7) + R('c', 48 + 3 * g, g, 96 - 48 - 4 * g, 72 - 2 * g, 7) + R('a', 20 + 2 * g + 5, g + 8, 18, 7, 3), 96);
+  const apps = {
+    vencord: svg(R('h', 56, 8, 44, 44, 12) + O('h', 78, 8, 8) + O('c', 100, 30, 8) + R('a', 66, 20, 24, 24, 8), 160, 60),
+    betterdiscord: svg([14, 30, 46].map((y, i) => R('h', 44, y - 3, 72, 6) + O('a', 58 + [34, 6, 24][i], y, 8)).join(''), 160, 60),
+    browser: svg(R('c', 36, 5, 88, 50, 9) + O('w3', 45, 14, 2.5) + O('w1', 53, 14, 2.5) + O('w2', 61, 14, 2.5) + R('h', 68, 10, 50, 8) + R('a', 42, 24, 22, 25, 5) + R('h', 68, 24, 50, 11, 5) + R('h', 68, 38, 38, 11, 5), 160, 60),
+  };
+  // a whole little window, for the looks
+  const looksArt = (flat, c) => art('', svg(O('a', 14, 14, 8) + O('p1', 14, 33, 8) + O('p2', 14, 52, 8) +
+    R('c', 27, 4, 44, 80, 10) + [0, 1, 2, 3].map(i => R(i === 1 ? 'a' : 'h', 32, 11 + i * 14, 34, 11, i === 1 ? 5.5 : 3)).join('') +
+    R('c', 75, 4, 81, 80, 10) + (flat
+      ? [14, 32, 50].map((y, i) => O(i === 1 ? 'a' : 'p1', 84, y + 4, 4) + R('t', 92, y, 22, 4) + R('t', 92, y + 7, [52, 40, 46][i], 4)).join('')
+      : R('h', 82, 12, 48, 13) + R('a', 100, 31, 49, 13) + R('h', 82, 50, 36, 13))),
+    `--p-canvas:${c[0]};--p-low:${c[1]};--p-high:${c[3]};--p-on:${c[4]};--p-accent:${c[5]}`);
   const CHOICES = {
-    bubbles: [['on', tile(art('a-chat'), 'Bubbles')], ['off', tile(art('a-chat flat', '<u></u><u></u><s></s>'), 'Flat', 'like stock Discord')]],
-    mine: [['right', tile(art('a-chat'), 'On the right')], ['left', tile(art('a-chat left'), 'On the left')]],
-    density: [['comfortable', tile(art('a-list', '<u></u><s></s><u></u>'), 'Comfortable')], ['compact', tile(art('a-list tight', '<u></u><s></s><u></u><u></u><u></u>'), 'Compact')]],
-    shapes: [['on', tile(art('a-icons row shaped', '<u></u><s></s><u></u>'), 'Shapes')], ['off', tile(art('a-icons row', '<u></u><s></s><u></u>'), 'Circles')]],
-    chatbar: [['floating', tile(art('a-bar', '<u></u>'), 'Pill')], ['inline', tile(art('a-bar square', '<u></u>'), 'Inline')]],
-    motion: [['expressive', tile(art('a-move row', '<s></s>'), 'Bouncy')], ['calm', tile(art('a-move row still', '<s></s>'), 'Calm')]],
-    wincontrols: [['on', tile(art('a-head', dots), 'Show')], ['off', tile(art('a-head', '<u></u>'), 'Hide', 'use your window manager')]],
-    titlebar: [['0', 'Hidden', 0], ['1.5', 'Slim', 9], ['3', 'Full', 17]].map(([v, name, h]) => [v, tile(art('a-win', `<span style="all:unset;display:flex;align-items:center;height:${Math.max(h, 5)}px">${h ? '<u></u>' : ''}</span><s></s>`), name)]),
-    gap: [['4', 'Tight', 2], ['6', 'Snug', 3], ['8', 'Regular', 4], ['12', 'Roomy', 6], ['16', 'Wide', 8]].map(([v, name, d]) => [v, tile(art('a-gap', '<u></u><u></u>', `--d:${d}px`), name, `${v} px`)]),
+    bubbles: [['on', tile(art('', chat(them(13, true) + mine(41, 'right'))), 'Bubbles')], ['off', tile(art('', chat(them(13, false) + them(41, false))), 'Flat', 'like stock Discord')]],
+    mine: [['right', tile(art('', chat(them(13, true) + mine(41, 'right'))), 'On the right')], ['left', tile(art('', chat(them(13, true) + mine(41, 'left'))), 'On the left')]],
+    density: [['comfortable', tile(art('', rows(3, 16, 3)), 'Comfortable')], ['compact', tile(art('', rows(5, 10, 2)), 'Compact')]],
+    shapes: [['on', tile(art('', icons(true)), 'Shapes')], ['off', tile(art('', icons(false)), 'Circles')]],
+    chatbar: [['floating', tile(art('', bar(14)), 'Pill')], ['inline', tile(art('', bar(6)), 'Inline')]],
+    motion: [['expressive', tile(art('', press()), 'Bouncy')], ['calm', tile(art('still', press()), 'Calm')]],
+    wincontrols: [['on', tile(art('', header(true)), 'Show')], ['off', tile(art('', header(false)), 'Hide', 'use your window manager')]],
+    titlebar: [['0', 'Hidden', 0], ['1.5', 'Slim', 15], ['3', 'Full', 24]].map(([v, name, h]) => [v, tile(art('', win(h)), name)]),
+    gap: [['4', 'Tight', 2], ['6', 'Snug', 3.5], ['8', 'Regular', 5], ['12', 'Roomy', 7.5], ['16', 'Wide', 10]].map(([v, name, g]) => [v, tile(art('', gaps(g)), name, `${v} px`)]),
   };
   const SWATCHES = [['auto', 'Default'], ['#5865f2', 'Blurple'], ['#a855f7', 'Violet'], ['#ec4899', 'Pink'], ['#ef4444', 'Red'], ['#f59e0b', 'Amber'], ['#22c55e', 'Green'], ['#14b8a6', 'Teal'], ['custom', 'Your own…']];
   const FONTS = ['Inter', 'Roboto', 'Nunito', 'Outfit', 'Figtree', 'DM Sans', 'Lexend', 'Poppins'];
@@ -424,7 +458,8 @@ let musicals = 0.5;  // 0O1lI</pre>
       const l = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}:wght@400;700&display=swap` });
       l.dataset.font = name; document.head.append(l);
     }
-    $('swatches').firstElementChild.querySelector('.art').style.setProperty('--h', LOOKS[look][2][5]);
+    $('swatches').querySelector('span').style.setProperty('--h', LOOKS[look][2][5]);
+    $('swatches').lastElementChild.querySelector('span').style.setProperty('--h', swatch === 'custom' ? $('accent').value : 'conic-gradient(#ef4444, #f59e0b, #22c55e, #14b8a6, #5865f2, #a855f7, #ec4899, #ef4444)');
     $('uidrow').hidden = value('mine') !== 'right';
     const id = $('uid').value.trim(), bad = id && !/^\d{15,22}$/.test(id);
     $('uid').setAttribute('aria-invalid', bad ? 'true' : 'false');
@@ -459,16 +494,16 @@ let musicals = 0.5;  // 0O1lI</pre>
   $('next').onclick = () => go(step === LAST ? 0 : step + 1);
   $('skip').onclick = () => go(LAST);
 
-  radios($('variants'), 'look', Object.entries(LOOKS).map(([id, [name, about, c]]) => [id,
-    `<i style="background:${c[0]};--them:${c[3]};--you:${c[5]}"><u style="background:${c[1]}"></u><s style="background:${c[1]}"></s></i>${name}<em>${about}</em>`]), look, v => { look = v; controls(); install(); });
-  radios($('client'), 'client', Object.entries(CLIENTS).map(([id, name]) => [id, tile(art('a-app', { vencord: 'V', betterdiscord: 'BD', browser: '&lt;/&gt;' }[id]), name)]), client, v => { client = v; install(); });
-  radios($('swatches'), 'swatch', SWATCHES.map(([c, name]) => [c, tile(art('a-hue', '<u></u><s></s>', c === 'auto' ? '' : c === 'custom' ? '--h:conic-gradient(#ef4444,#f59e0b,#22c55e,#14b8a6,#5865f2,#a855f7,#ec4899,#ef4444)' : `--h:${c}`), name)]), swatch, c => {
+  radios($('variants'), 'look', Object.entries(LOOKS).map(([id, [name, about, c]]) => [id, tile(looksArt(id === 'classic', c), name, about)]), look, v => { look = v; controls(); install(); });
+  radios($('client'), 'client', Object.entries(CLIENTS).map(([id, name]) => [id, tile(art('a-app', apps[id]), name)]), client, v => { client = v; install(); });
+  radios($('swatches'), 'swatch', SWATCHES.map(([c, name]) => [c, `<small>${name}</small>`]), swatch, c => {
     swatch = c;
     chosen.accentMode = c === 'auto' ? 'auto' : 'custom';
     if (c === 'custom') { try { $('accent').showPicker(); } catch { $('accent').click(); } }
     else if (c !== 'auto') $('accent').value = c;
     update();
   });
+  [...$('swatches').querySelectorAll('span')].forEach((el, i) => { const c = SWATCHES[i][0]; if (c !== 'auto' && c !== 'custom') el.style.setProperty('--h', c); });
   $('accent').oninput = () => { chosen.accentMode = 'custom'; update(); };
   // font tiles show their own face; the samples are fetched only when that step is opened
   const family = f => f.replace(/ /g, '+');
@@ -478,9 +513,9 @@ let musicals = 0.5;  // 0O1lI</pre>
     sampled = true;
     document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?${[...FONTS, ...CODEFONTS].map(f => `family=${family(f)}:wght@700`).join('&')}&display=swap` }));
   }
-  for (const [id, list, sample, own] of [['font', FONTS, 'Aa', 'Google Sans'], ['codefont', CODEFONTS, '{ }', 'Google Code']]) {
-    const face = f => art('a-font', sample, `font-family:'${f}', sans-serif`);
-    radios($(id), id, [['', tile(face(id === 'font' ? 'Google Sans Flex' : 'Google Sans Code'), 'Default')], ...list.map(f => [f, tile(face(f), f)]), ['own', tile(art('a-font', '+'), 'Mine')]], '', v => {
+  for (const [id, list, sample] of [['font', FONTS, 'Aa'], ['codefont', CODEFONTS, '0O1l']]) {
+    const face = f => art('a-font', `<b>${sample}</b><small>${id === 'font' ? 'quick brown fox' : 'if (a != b)'}</small>`, `font-family:'${f}', sans-serif`);
+    radios($(id), id, [['', tile(face(id === 'font' ? 'Google Sans Flex' : 'Google Sans Code'), 'Default')], ...list.map(f => [f, tile(face(f), f)]), ['own', tile(art('a-font', '<b>+</b><small>from your PC</small>'), 'Mine')]], '', v => {
       fontPick[id] = v; $(id + 'name').hidden = v !== 'own'; update();
     });
     $(id + 'name').oninput = update;
