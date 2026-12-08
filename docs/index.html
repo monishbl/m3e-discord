@@ -15,76 +15,76 @@
     --ease: cubic-bezier(0.2, 0, 0, 1);
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0; min-height: 100vh; background: var(--canvas); color: var(--on-s);
-    font: 16px/1.55 'Google Sans Flex', system-ui, sans-serif; font-variation-settings: "ROND" 100;
-    padding: 32px 16px 64px;
+    font: 14px/1.5 'Google Sans Flex', system-ui, sans-serif; font-variation-settings: "ROND" 100;
+    padding: 12px;
   }
-  main { max-width: 760px; margin: 0 auto; display: grid; gap: 8px; }
-  .island { background: var(--s-low); border-radius: 28px; padding: 28px; }
-  h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.05; margin: 0 0 8px; font-weight: 800; font-variation-settings: "ROND" 100, "wdth" 110; letter-spacing: -0.02em; }
+  /* one screen on a desktop: header, then settings beside the result */
+  main { max-width: 1180px; margin: 0 auto; display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "top top" "settings preview" "settings result" "foot foot"; align-items: stretch; }
+  .island { background: var(--s-low); border-radius: 24px; padding: 14px 20px; min-width: 0; }
+  header { grid-area: top; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 28px; line-height: 1.1; margin: 0; font-weight: 800; font-variation-settings: "ROND" 100, "wdth" 110; letter-spacing: -0.02em; }
   h1 span { color: var(--primary); }
-  h2 { font-size: 22px; margin: 0 0 12px; font-weight: 700; font-variation-settings: "ROND" 100, "wdth" 105; }
-  p { margin: 0 0 12px; color: var(--on-s-var); }
-  p strong, li strong { color: var(--on-s); }
-  ol { margin: 0 0 16px; padding-left: 22px; color: var(--on-s-var); }
-  li { margin-bottom: 6px; }
-  code { font-family: 'Google Sans Code', monospace; font-size: 0.9em; background: var(--s-high); padding: 1px 6px; border-radius: 6px; color: var(--on-s); }
-  .variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 2px; margin-top: 16px; }
-  .variant { height: auto; text-align: left; font-weight: 400; color: var(--on-s); background: var(--s); padding: 14px 16px; border-radius: 4px; display: grid; gap: 2px; align-content: start; }
-  .variant:hover { background: var(--s-high); }
-  .variant[aria-pressed="true"] { background: var(--primary-c); color: var(--on-primary-c); border-radius: 20px; }
-  .variant[aria-pressed="true"] small { color: inherit; }
-  .variant:first-child { border-radius: 16px 4px 4px 16px; }
-  .variant:last-child { border-radius: 4px 16px 16px 4px; }
-  .variant b { font-weight: 700; }
-  .variant small { color: var(--on-s-var); font-size: 13px; }
-  label { display: block; font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  input {
-    flex: 1 1 260px; min-width: 0; height: 56px; padding: 0 20px; border-radius: 16px; border: none; outline: none;
-    background: var(--s-highest); color: var(--on-s); font: inherit; font-size: 18px; letter-spacing: 0.02em;
-    box-shadow: inset 0 -2px 0 var(--on-s-var); transition: box-shadow 120ms var(--ease);
-  }
-  input:focus { box-shadow: inset 0 -3px 0 var(--primary); }
-  input[aria-invalid="true"] { box-shadow: inset 0 -3px 0 var(--error); }
-  button {
-    height: 56px; padding: 0 28px; border: none; border-radius: 999px; cursor: pointer;
-    background: var(--primary-c); color: var(--on-primary-c); font: inherit; font-weight: 700;
-    transition: border-radius 175ms var(--ease), background-color 120ms var(--ease);
-  }
-  button:hover { background: color-mix(in oklab, var(--on-primary-c) 8%, var(--primary-c)); }
-  button:active { border-radius: 12px; }
-  button:disabled { opacity: 0.38; cursor: default; }
-  button.done { background: var(--tertiary-c); color: var(--on-tertiary-c); }
-  .msg { min-height: 1.5em; margin: 8px 0 0; font-size: 14px; }
-  .msg.err { color: var(--error); }
-  textarea {
-    width: 100%; height: 180px; margin-top: 12px; resize: vertical; border: none; border-radius: 16px; padding: 14px 16px;
-    background: #0a0b0e; color: var(--on-s-var); font: 12px/1.5 'Google Sans Code', monospace; outline: none;
-  }
+  header p { margin: 2px 0 0; }
+  h2 { font-size: 16px; margin: 0; font-weight: 700; }
+  p { margin: 0; color: var(--on-s-var); }
+  p strong { color: var(--on-s); }
+  .note { font-size: 12.5px; }
+  a { color: var(--primary); }
+  code { font-family: 'Google Sans Code', monospace; }
+
+  /* segmented buttons: looks, apps, tabs and every choice */
   .seg { display: flex; flex-wrap: wrap; gap: 2px; }
   .seg label { margin: 0; cursor: pointer; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg span { display: block; padding: 9px 16px; background: var(--s-highest); color: var(--on-s); font-size: 14px; font-weight: 600; border-radius: 6px; transition: border-radius 175ms var(--ease), background-color 120ms var(--ease); }
-  .seg label:first-child span { border-radius: 20px 6px 6px 20px; }
-  .seg label:last-child span { border-radius: 6px 20px 20px 6px; }
-  .seg input:checked + span { background: var(--primary-c); color: var(--on-primary-c); border-radius: 20px; }
+  .seg span { display: block; padding: 7px 14px; background: var(--s-highest); color: var(--on-s); font-size: 13px; font-weight: 600; border-radius: 6px; transition: border-radius 175ms var(--ease), background-color 120ms var(--ease); }
+  .seg label:first-child span { border-radius: 18px 6px 6px 18px; }
+  .seg label:last-child span { border-radius: 6px 18px 18px 6px; }
+  .seg input:checked + span { background: var(--primary-c); color: var(--on-primary-c); border-radius: 18px; }
   .seg input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 24px; margin: 18px 0; }
-  .opt > b { display: block; font-size: 13px; color: var(--primary); margin-bottom: 6px; }
-  .opt small { display: block; color: var(--on-s-var); font-size: 12px; margin-top: 4px; }
-  select, .opt input[type="text"] { width: 100%; height: 40px; border: none; border-radius: 12px; padding: 0 12px; background: var(--s-highest); color: var(--on-s); font: inherit; font-size: 14px; }
-  .opt input[type="text"] { margin-top: 6px; box-shadow: none; letter-spacing: 0; }
-  input[type="range"] { width: 100%; accent-color: var(--primary); }
-  input[type="color"] { width: 56px; height: 38px; flex: none; padding: 0; border: none; background: none; box-shadow: none; cursor: pointer; vertical-align: middle; }
-  [hidden] { display: none !important; }
+
+  #settings { grid-area: settings; display: flex; flex-direction: column; gap: 14px; }
+  .tab { display: flex; flex-direction: column; }
+  .opt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; min-height: 52px; padding: 8px 0; border-top: 1px solid var(--outline-var); }
+  .opt:first-child { border-top: 0; }
+  .opt > b { font-weight: 600; }
+  .opt .ctl { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  .opt > small { flex-basis: 100%; color: var(--on-s-var); font-size: 12px; }
+  input[type="text"], select { height: 36px; border: none; border-radius: 12px; padding: 0 12px; background: var(--s-highest); color: var(--on-s); font: inherit; width: 210px; max-width: 100%; }
+  input[type="text"]:focus-visible, select:focus-visible { outline: 2px solid var(--primary); }
+  input[aria-invalid="true"] { box-shadow: inset 0 -2px 0 var(--error); }
+  input[type="range"] { width: 210px; accent-color: var(--primary); }
+  input[type="color"] { width: 40px; height: 34px; padding: 0; border: none; background: none; cursor: pointer; }
+  #msg { color: var(--error); flex-basis: 100%; font-size: 12px; }
+
+  button, .btn {
+    display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 18px; border: none; border-radius: 999px; cursor: pointer; text-decoration: none; white-space: nowrap;
+    background: var(--primary-c); color: var(--on-primary-c); font: inherit; font-weight: 700;
+    transition: border-radius 175ms var(--ease);
+  }
+  button:active, .btn:active { border-radius: 10px; }
+  button:disabled { opacity: 0.38; cursor: default; }
+  button.done { background: var(--tertiary-c); color: var(--on-tertiary-c); }
+
+  #result { grid-area: result; display: flex; flex-direction: column; gap: 8px; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .linkrow { display: flex; gap: 8px; align-items: center; }
+  .linkrow code { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--s-high); border-radius: 12px; padding: 9px 12px; font-size: 12px; }
+  textarea { width: 100%; flex: 1; height: 72px; min-height: 72px; resize: vertical; border: none; border-radius: 14px; padding: 10px 12px; background: #0a0b0e; color: var(--on-s-var); font: 11.5px/1.5 'Google Sans Code', monospace; outline: none; }
+  footer { grid-area: foot; text-align: center; color: var(--on-s-var); font-size: 12.5px; }
+
+  @media (max-width: 860px) {
+    main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "preview" "settings" "result" "foot"; }
+    .island { border-radius: 20px; padding: 14px; }
+  }
 
   /* preview: a small Discord wearing the chosen look */
-  #preview { --g: 8px; display: grid; grid-template-columns: 44px 120px 1fr; gap: var(--g); height: 300px; padding: var(--g); border-radius: 20px; background: var(--p-canvas); color: var(--p-on); font-size: 13px; overflow: hidden; }
+  #preview { --g: 8px; display: grid; grid-template-columns: 40px 110px minmax(0, 1fr); gap: var(--g); grid-area: preview; height: 244px; padding: var(--g); border-radius: 24px; background: var(--p-canvas); color: var(--p-on); font-size: 13px; overflow: hidden; }
   #preview > div { background: var(--p-low); border-radius: 18px; min-width: 0; min-height: 0; }
   #preview .rail { background: none; display: flex; flex-direction: column; gap: 8px; align-items: center; }
-  #preview .rail i { width: 36px; height: 36px; flex: none; background: var(--p-high); border-radius: 50%; }
+  #preview .rail i { width: 34px; height: 34px; flex: none; background: var(--p-high); border-radius: 50%; }
   #preview.shapes .rail i:nth-child(1) { border-radius: 12px; background: var(--p-accent); }
   #preview.shapes .rail i:nth-child(3) { border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%; }
   #preview .chans { padding: 8px 6px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
@@ -101,73 +101,66 @@
   #preview .bar { height: 40px; flex: none; margin-top: 4px; border-radius: 999px; background: var(--p-s); display: flex; align-items: center; padding: 0 16px; opacity: 0.8; }
   #preview.compact .bar { height: 34px; }
   #preview.inline .bar { border-radius: 10px; }
-  .note { font-size: 14px; }
-  #install a { color: var(--primary); }
-  footer { text-align: center; color: var(--on-s-var); font-size: 14px; margin-top: 16px; }
-  footer a { color: var(--primary); }
-  @media (max-width: 520px) { .island { padding: 22px 18px; border-radius: 24px; } }
 </style>
 </head>
 <body>
 <main>
-  <section class="island">
-    <h1>M3E <span>Discord</span></h1>
-    <p>Discord with rounded panels, playful shapes and chat bubbles. Pick a look, pick your app, make it yours.</p>
-    <div class="variants" id="variants"></div>
-  </section>
+  <header class="island">
+    <div>
+      <h1>M3E <span>Discord</span></h1>
+      <p>Rounded panels, playful shapes, chat bubbles.</p>
+    </div>
+    <div class="seg" id="variants" aria-label="Look"></div>
+  </header>
 
-  <section class="island">
-    <h2>Install</h2>
-    <div class="seg" id="client" role="radiogroup" aria-label="Your app"></div>
-    <div id="install" style="margin-top:16px"></div>
-    <p class="note">One look at a time, and keep Discord's own appearance on <strong>Dark</strong>. The phone apps can't load themes.</p>
-  </section>
+  <div id="preview" aria-hidden="true">
+    <div class="rail"><i></i><i></i><i></i><i></i></div>
+    <div class="chans"><i>general</i><i class="on">hangout</i><i>screenshots</i><i>music</i></div>
+    <div class="chat">
+      <span class="m">did you change your theme?</span>
+      <span class="m me">maybe. look at these bubbles</span>
+      <span class="m"><code>--m3e-accent: yes;</code></span>
+      <span class="m me">suits me, I think</span>
+      <span class="bar">Message #hangout</span>
+    </div>
+  </div>
 
-  <section class="island">
-    <h2>Make it yours</h2>
-    <p>Change anything, then copy the result into <strong id="where">QuickCSS</strong>. It replaces any earlier M3E settings you pasted.</p>
-    <div id="preview" aria-hidden="true">
-      <div class="rail"><i></i><i></i><i></i><i></i></div>
-      <div class="chans"><i>general</i><i class="on">hangout</i><i>screenshots</i><i>music</i></div>
-      <div class="chat">
-        <span class="m">did you change your theme?</span>
-        <span class="m me">maybe. look at these bubbles</span>
-        <span class="m"><code>--m3e-accent: yes;</code></span>
-        <span class="m me">suits me, I think</span>
-        <span class="bar">Message #hangout</span>
-      </div>
+  <section class="island" id="settings" aria-label="Settings">
+    <div class="seg" id="tabs" aria-label="Settings group"></div>
+
+    <div class="tab" data-tab="style">
+      <div class="opt"><b>Accent</b><div class="ctl"><div class="seg" data-opt="accentMode" aria-label="Accent"></div><input type="color" id="accent" value="#5865f2" aria-label="Accent colour"></div></div>
+      <div class="opt"><b>Messages</b><div class="seg" data-opt="bubbles" aria-label="Messages"></div></div>
+      <div class="opt"><b>Yours sit</b><div class="seg" data-opt="mine" aria-label="Your messages"></div></div>
+      <div class="opt" id="uidrow"><b>Your user ID</b><input type="text" id="uid" inputmode="numeric" autocomplete="off" placeholder="123456789012345678" aria-label="Your user ID">
+        <small>Needed for the right side: turn on Settings → Advanced → Developer Mode, right-click your name → Copy User ID. It stays on this page, and needs a profile picture.</small><span id="msg" role="status"></span></div>
+      <div class="opt"><b>Server icons</b><div class="seg" data-opt="shapes" aria-label="Server icons"></div></div>
+      <div class="opt"><b>Motion</b><div class="seg" data-opt="motion" aria-label="Motion"></div></div>
     </div>
 
-    <div class="opts">
-      <div class="opt"><b>Accent colour</b>
-        <div class="row" style="align-items:center">
-          <div class="seg" data-opt="accentMode"></div>
-          <input type="color" id="accent" value="#5865f2" aria-label="Accent colour">
-        </div>
-        <small>Any colour: the theme keeps its hue and sets the lightness, so text stays readable.</small></div>
-      <div class="opt"><b>Message bubbles</b><div class="seg" data-opt="bubbles"></div></div>
-      <div class="opt"><b>Your messages</b><div class="seg" data-opt="mine"></div></div>
-      <div class="opt"><b>Spacing</b><div class="seg" data-opt="density"></div></div>
-      <div class="opt"><b>Server icons</b><div class="seg" data-opt="shapes"></div></div>
-      <div class="opt"><b>Chat bar</b><div class="seg" data-opt="chatbar"></div></div>
-      <div class="opt"><b>Motion</b><div class="seg" data-opt="motion"></div></div>
-      <div class="opt"><b>Window buttons</b><div class="seg" data-opt="wincontrols"></div></div>
-      <div class="opt"><b>Title bar height: <span id="titlebarv"></span></b><input type="range" id="titlebar" min="0" max="3" step="0.5"><small>macOS keeps the full bar for its window buttons.</small></div>
-      <div class="opt"><b>Gap between panels: <span id="gapv"></span></b><input type="range" id="gap" min="2" max="16" step="1"></div>
-      <div class="opt"><b>Font</b><select id="font"></select><input type="text" id="fontname" placeholder="Name of a font on your computer" hidden></div>
-      <div class="opt"><b>Code font</b><select id="codefont"></select><input type="text" id="codefontname" placeholder="Name of a font on your computer" hidden></div>
+    <div class="tab" data-tab="layout" hidden>
+      <div class="opt"><b>Spacing</b><div class="seg" data-opt="density" aria-label="Spacing"></div></div>
+      <div class="opt"><b>Chat bar</b><div class="seg" data-opt="chatbar" aria-label="Chat bar"></div></div>
+      <div class="opt"><b>Panel gap <span id="gapv"></span></b><input type="range" id="gap" min="2" max="16" step="1" aria-label="Gap between panels"></div>
+      <div class="opt"><b>Window buttons</b><div class="seg" data-opt="wincontrols" aria-label="Window buttons"></div></div>
+      <div class="opt"><b>Title bar <span id="titlebarv"></span></b><input type="range" id="titlebar" min="0" max="3" step="0.5" aria-label="Title bar height"><small>macOS always keeps the full bar for its window buttons.</small></div>
     </div>
 
-    <label for="uid">Your user ID (only for messages on the right)</label>
-    <div class="row"><input id="uid" inputmode="numeric" autocomplete="off" placeholder="e.g. 123456789012345678" aria-describedby="msg"></div>
-    <p class="msg" id="msg" role="status"></p>
-    <p class="note">Discord doesn't tell themes who wrote what, so introduce yourself once: Settings → Advanced → <strong>Developer Mode</strong>, then right-click your name → <strong>Copy User ID</strong>. It stays on this page. You'll need a profile picture, because default avatars don't carry your ID.</p>
+    <div class="tab" data-tab="fonts" hidden>
+      <div class="opt"><b>Text font</b><div class="ctl"><select id="font" aria-label="Text font"></select><input type="text" id="fontname" placeholder="Font name" aria-label="Text font name" hidden></div></div>
+      <div class="opt"><b>Code font</b><div class="ctl"><select id="codefont" aria-label="Code font"></select><input type="text" id="codefontname" placeholder="Font name" aria-label="Code font name" hidden></div></div>
+    </div>
+  </section>
 
+  <section class="island" id="result">
+    <div class="head"><h2>1 · Install</h2><div class="seg" id="client" aria-label="Your app"></div></div>
+    <div id="install"></div>
+    <div class="head"><h2>2 · Your settings</h2><button id="copy">Copy CSS</button></div>
+    <p class="note" id="hint"></p>
     <textarea id="out" readonly aria-label="Your settings as CSS"></textarea>
-    <div class="row" style="margin-top:12px"><button id="copy">Copy CSS</button></div>
   </section>
 
-  <footer>MIT · <a href="https://github.com/monishbl/m3e-discord">github.com/monishbl/m3e-discord</a> · started from <a href="https://github.com/refact0r/midnight-discord">Midnight</a> by refact0r</footer>
+  <footer>Keep Discord's own appearance on Dark. Phone apps can't load themes. · MIT · <a href="https://github.com/monishbl/m3e-discord">GitHub</a> · started from <a href="https://github.com/refact0r/midnight-discord">Midnight</a> by refact0r</footer>
 </main>
 <script>
   const RAW = 'https://raw.githubusercontent.com/monishbl/m3e-discord/main/dist/';
@@ -180,15 +173,12 @@
     light: ['Light', 'For sunny rooms', ['#d9dee6', '#f7f9fc', '#eef1f6', '#e5e9f0', '#161a21', 'oklch(0.80 0.13 215)', 'oklch(0.27 0.06 215)', 'oklch(0.89 0.05 215)', 'oklch(0.27 0.05 215)'], [.80, .27, .89, .27]],
     classic: ['Classic', 'The familiar layout, better dressed', ['#08090c', '#14161b', '#1a1d23', '#21242c', '#e7ebf3', 'oklch(0.75 0.13 215)', 'oklch(0.22 0.06 215)', 'oklch(0.35 0.06 215)', 'oklch(0.93 0.035 215)'], [.75, .22, .35, .93]],
   };
-  const CLIENTS = {
-    vencord: ['Vencord', 'Vesktop, Equicord and Equibop work the same way.'],
-    betterdiscord: ['BetterDiscord'],
-    browser: ['In a browser'],
-  };
+  const CLIENTS = { vencord: 'Vencord', betterdiscord: 'BetterDiscord', browser: 'Browser' };
+  const TABS = [['style', 'Style'], ['layout', 'Layout'], ['fonts', 'Fonts']];
   const CHOICES = {
-    accentMode: [['auto', 'The look\'s own'], ['custom', 'Mine']],
+    accentMode: [['auto', 'Default'], ['custom', 'Custom']],
     bubbles: [['on', 'Bubbles'], ['off', 'Flat']],
-    mine: [['right', 'On the right'], ['left', 'On the left']],
+    mine: [['right', 'Right'], ['left', 'Left']],
     density: [['comfortable', 'Comfortable'], ['compact', 'Compact']],
     shapes: [['on', 'Shapes'], ['off', 'Circles']],
     chatbar: [['floating', 'Pill'], ['inline', 'Inline']],
@@ -213,13 +203,20 @@
 
   const files = { vencord: f => `${f}.theme.css`, betterdiscord: f => `betterdiscord/${f}.theme.css`, browser: f => `browser/${f}.user.css` };
   function install() {
-    const url = RAW + files[client](`m3e-${look}`), link = `<p><code style="word-break:break-all">${url}</code></p>`;
+    const url = RAW + files[client](`m3e-${look}`);
     $('install').innerHTML = {
-      vencord: `<ol><li>Settings → <strong>Themes</strong> → <strong>Online Themes</strong>.</li><li>Paste this link. It updates itself.</li></ol>${link}<p class="note">${CLIENTS.vencord[1]}</p>`,
-      betterdiscord: `<ol><li>Open <a href="${url}">this file</a> and save it with the same name.</li><li>Settings → <strong>Themes</strong> → <strong>Open Themes Folder</strong>, put it there and switch it on.</li></ol><p class="note">It's a two-line file that fetches the theme, so you stay up to date.</p>`,
-      browser: `<ol><li>Add the <strong>Stylus</strong> extension to your browser.</li><li>Open <a href="${url}">this link</a> and choose <strong>Install style</strong>.</li></ol><p class="note">Using the Vencord browser extension instead? Follow the Vencord steps.</p>`,
+      vencord: `<div class="linkrow"><code title="${url}">${url}</code><button id="copylink">Copy link</button></div><p class="note">Paste into Settings → <strong>Themes</strong> → <strong>Online Themes</strong>. Same for Vesktop, Equicord and Equibop.</p>`,
+      betterdiscord: `<div class="linkrow"><code title="${url}">${url}</code><a class="btn" href="${url}">Open file</a></div><p class="note">Save it with the same name into Settings → <strong>Themes</strong> → <strong>Open Themes Folder</strong>, then switch it on.</p>`,
+      browser: `<div class="linkrow"><code title="${url}">${url}</code><a class="btn" href="${url}">Install</a></div><p class="note">Needs the <strong>Stylus</strong> extension. With the Vencord extension, choose Vencord instead.</p>`,
     }[client];
-    $('where').textContent = { vencord: 'QuickCSS', betterdiscord: 'Custom CSS', browser: 'a new Stylus style for discord.com' }[client];
+    const link = $('copylink');
+    if (link) link.onclick = () => copy(url, link);
+    update();
+  }
+  async function copy(text, button) {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = Object.assign(document.createElement('textarea'), { value: text }); document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    button.textContent = 'Copied'; button.classList.add('done');
   }
 
   // keep in sync with theme/mine.mjs
@@ -268,14 +265,15 @@
       l.dataset.font = font; document.head.append(l);
     }
     $('accent').hidden = !own;
-    $('titlebarv').textContent = value('titlebar') === '0' ? 'hidden' : value('titlebar') + ' of 3';
-    $('gapv').textContent = value('gap') + ' px';
+    $('titlebarv').textContent = '· ' + (value('titlebar') === '0' ? 'hidden' : value('titlebar') + ' of 3');
+    $('uidrow').hidden = value('mine') !== 'right';
+    $('gapv').textContent = `· ${value('gap')} px`;
     const id = $('uid').value.trim(), bad = id && !/^\d{15,22}$/.test(id);
     $('uid').setAttribute('aria-invalid', bad ? 'true' : 'false');
-    $('msg').className = 'msg' + (bad ? ' err' : '');
     $('msg').textContent = bad ? 'A user ID is 15–22 digits.' : '';
     $('out').value = css();
-    $('out').placeholder = 'Nothing to paste: these are the look\'s own settings.';
+    const where = { vencord: 'QuickCSS', betterdiscord: 'Custom CSS', browser: 'a new Stylus style for discord.com' }[client];
+    $('hint').textContent = $('out').value ? `Paste into ${where}, replacing any earlier M3E settings.` : 'Nothing to paste yet: change a setting and it appears below.';
     $('copy').disabled = !$('out').value; $('copy').textContent = 'Copy CSS'; $('copy').classList.remove('done');
   }
 
@@ -287,15 +285,13 @@
     $('titlebar').value = value('titlebar'); $('gap').value = value('gap');
   }
 
-  $('variants').innerHTML = Object.entries(LOOKS).map(([id, [n, d]]) =>
-    `<button class="variant" data-look="${id}"><b>${n}</b><small>${d}</small></button>`).join('');
   function pickLook(id) {
     look = id;
-    for (const b of document.querySelectorAll('[data-look]')) b.setAttribute('aria-pressed', b.dataset.look === id);
-    controls(); install(); update();
+    controls(); install();
   }
-  $('variants').onclick = e => { const b = e.target.closest('[data-look]'); if (b) pickLook(b.dataset.look); };
-  radios($('client'), 'client', Object.entries(CLIENTS).map(([k, [n]]) => [k, n]), client, v => { client = v; install(); });
+  radios($('variants'), 'look', Object.entries(LOOKS).map(([id, [n]]) => [id, n]), look, pickLook);
+  radios($('client'), 'client', Object.entries(CLIENTS), client, v => { client = v; install(); });
+  radios($('tabs'), 'tab', TABS, 'style', v => { for (const t of document.querySelectorAll('[data-tab]')) t.hidden = t.dataset.tab !== v; });
   for (const [id, list] of [['font', FONTS], ['codefont', CODEFONTS]]) {
     $(id).innerHTML = `<option value="">The theme's own</option>${list.map(f => `<option>${f}</option>`).join('')}<option value="own">One on my computer…</option>`;
     $(id).onchange = () => { $(id + 'name').hidden = $(id).value !== 'own'; update(); };
@@ -304,11 +300,7 @@
   for (const k of ['titlebar', 'gap']) $(k).oninput = () => { chosen[k] = $(k).value; update(); };
   $('accent').oninput = update;
   $('uid').oninput = update;
-  $('copy').onclick = async () => {
-    try { await navigator.clipboard.writeText($('out').value); }
-    catch { $('out').select(); document.execCommand('copy'); }
-    $('copy').textContent = 'Copied'; $('copy').classList.add('done');
-  };
+  $('copy').onclick = () => copy($('out').value, $('copy'));
   pickLook('midnight');
 </script>
 </body>
