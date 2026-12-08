@@ -41,6 +41,8 @@
   color: var(--m3e-on-primary-c) !important;
   font-weight: 700;
 }
+/* the call timer (green) and the channel status (grey) vanish on the accent */
+.wrapper_TNyK-N.modeSelected_TNyK-N :is(.channelInfo_Wx6SnQ, .subtitle_TNyK-N) * { color: var(--m3e-on-primary-c) !important; }
 .wrapper_TNyK-N.modeUnreadImportant_TNyK-N .name_TNyK-N { font-weight: 700; color: var(--m3e-on-s); }
 .wrapper_TNyK-N.modeMuted_TNyK-N .link_TNyK-N { background-color: transparent; }
 .unread_TNyK-N { background: var(--m3e-on-s) !important; border-radius: 4px !important; }

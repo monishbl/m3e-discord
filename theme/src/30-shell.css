@@ -38,6 +38,10 @@
   box-sizing: border-box;
 }
 
+/* Discord paints popup footers and scroll fades "surface-high", the colour of its own popups.
+   Ours are lower, so inside one that name has to mean the popup's colour or footers show as square bands. */
+.container_dvN-MP { --background-surface-high: var(--m3e-s-low); }
+
 /* ── left column ── */
 .sidebar_pog62O { margin: 0 var(--gap) var(--gap) var(--gap); }
 .wrapper_5dqHTG { mask: none; }

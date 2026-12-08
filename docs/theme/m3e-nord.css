@@ -2,7 +2,7 @@
  * @name M3E Discord Nord
  * @description M3E Discord in Nord: the colours of refact0r's Midnight (nord) flavour (Polar Night panels, Snow Storm text, Frost accent, Aurora highlights).
  * @author monishbl
- * @version 2.1.2
+ * @version 2.1.3
  * @source https://github.com/monishbl/m3e-discord
  */
 
@@ -593,6 +593,10 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
   box-sizing: border-box;
 }
 
+/* Discord paints popup footers and scroll fades "surface-high", the colour of its own popups.
+   Ours are lower, so inside one that name has to mean the popup's colour or footers show as square bands. */
+.container_dvN-MP { --background-surface-high: var(--m3e-s-low); }
+
 /* ── left column ── */
 .sidebar_pog62O { margin: 0 var(--gap) var(--gap) var(--gap); }
 .wrapper_5dqHTG { mask: none; }
@@ -898,6 +902,8 @@ body {
   color: var(--m3e-on-primary-c) !important;
   font-weight: 700;
 }
+/* the call timer (green) and the channel status (grey) vanish on the accent */
+.wrapper_TNyK-N.modeSelected_TNyK-N :is(.channelInfo_Wx6SnQ, .subtitle_TNyK-N) * { color: var(--m3e-on-primary-c) !important; }
 .wrapper_TNyK-N.modeUnreadImportant_TNyK-N .name_TNyK-N { font-weight: 700; color: var(--m3e-on-s); }
 .wrapper_TNyK-N.modeMuted_TNyK-N .link_TNyK-N { background-color: transparent; }
 .unread_TNyK-N { background: var(--m3e-on-s) !important; border-radius: 4px !important; }
