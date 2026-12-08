@@ -87,11 +87,16 @@
   div.row { display: flex; align-items: center; gap: 8px; }
   /* short windows: shallower pictures, so every step still fits */
   @media (max-height: 760px) {
-    .art { height: 64px; margin-bottom: 5px; } [data-step="5"] .art { height: 48px; } #variants .art { height: 66px; } .a-font { height: 40px; } .a-font b { font-size: 19px; } .a-font small { display: none; } .a-app { height: 34px; }
+    .art { height: 64px; margin-bottom: 5px; } [data-step="5"] .art { height: 48px; } [data-step="2"] .art { height: 44px; } [data-step="2"] input[type="text"] { height: 36px; } [data-step="2"] .private { margin-top: 6px; padding-block: 7px; } #variants .art { height: 66px; } .a-font { height: 40px; } .a-font b { font-size: 19px; } .a-font small { display: none; } .a-app { height: 34px; }
     #swatches span { height: 66px; }
     .tiles span { padding-bottom: 6px; }
     h1 { font-size: 30px; } .step { padding: 6px 0; } .step > p { margin-bottom: 10px; } .field { margin-bottom: 8px; }
   }
+  .req { font-weight: 600; font-size: 11px; margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: var(--tertiary-c); color: var(--on-tertiary-c); }
+  .private { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 9px 12px; border-radius: 14px; background: var(--s-high); font-size: 12.5px; color: var(--on-s-var); }
+  .private svg { width: 18px; height: 18px; flex: none; fill: var(--primary); } .private strong { color: var(--on-s); }
+  #msg.err { color: var(--error); }
+  #addid { margin: 6px 0 0; }
   #accent { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   input[type="text"], select { height: 42px; width: 100%; max-width: 320px; border: none; border-radius: 14px; padding: 0 14px; background: var(--s-highest); color: var(--on-s); font: inherit; }
   .tiles + input[type="text"] { margin-top: 8px; }
@@ -206,8 +211,9 @@
         <p>How the conversation reads.</p>
         <div class="field"><b>Style</b><div class="seg tiles" data-opt="bubbles" style="--cols:2" aria-label="Message style"></div></div>
      <div class="field"><b>Yours sit</b><div class="seg tiles" data-opt="mine" style="--cols:2" aria-label="Your messages"></div></div>
-     <div class="field" id="uidrow"><b>Your user ID</b><input type="text" id="uid" inputmode="numeric" autocomplete="off" placeholder="123456789012345678" aria-label="Your user ID">
-       <small id="msg" role="status"></small></div>
+     <div class="field" id="uidrow"><b>Your user ID <span class="req">required · needs a profile picture</span></b><input type="text" id="uid" inputmode="numeric" autocomplete="off" placeholder="123456789012345678" aria-label="Your user ID" aria-required="true" aria-describedby="msg private">
+       <small id="msg" role="status"></small>
+       <div class="private" id="private"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><span><strong>Not stored or sent anywhere.</strong> Only written into the CSS you copy later.</span></div></div>
       </section>
       <section class="step" data-step="3" aria-labelledby="h3" hidden>
         <small>Step 4 of 8</small>
@@ -245,7 +251,7 @@
         <div class="field"><b>Your app</b><div class="seg tiles" id="client" style="--cols:3" aria-label="Your app"></div></div>
      <div class="field"><b>1 · The theme</b><div id="install"></div></div>
      <div class="field"><div class="row" style="justify-content:space-between"><b>2 · Your settings</b><button class="btn small" id="copy">Copy CSS</button></div>
-       <small id="hint"></small><textarea id="out" readonly aria-label="Your settings as CSS"></textarea></div>
+       <small id="hint"></small><button class="btn small quiet" id="addid" hidden>Add your user ID</button><textarea id="out" readonly aria-label="Your settings as CSS"></textarea></div>
       </section>
     </div>
     <div class="nav"><button class="btn quiet" id="back">Back</button><button class="btn" id="next">Next</button></div>
@@ -463,11 +469,17 @@ let musicals = 0.5;  // 0O1lI</pre>
     $('uidrow').hidden = value('mine') !== 'right';
     const id = $('uid').value.trim(), bad = id && !/^\d{15,22}$/.test(id);
     $('uid').setAttribute('aria-invalid', bad ? 'true' : 'false');
-    $('msg').textContent = bad ? 'A user ID is 15–22 digits.' : 'Settings → Advanced → Developer Mode, then right-click your name → Copy User ID. It stays on this page and needs a profile picture.';
+    $('msg').textContent = bad ? 'That isn\'t a user ID: it\'s 15–22 digits.' : 'Turn on Developer Mode, right-click your name → Copy User ID.';
+    $('msg').classList.toggle('err', !!bad);
     $('out').value = css();
     const where = { vencord: 'QuickCSS', betterdiscord: 'Custom CSS', browser: 'a new Stylus style for discord.com' }[client];
-    $('hint').textContent = $('out').value ? `Paste into ${where}, replacing any earlier M3E settings.` : 'Nothing to paste: you kept the look as it comes.';
-    $('copy').disabled = !$('out').value; $('copy').textContent = 'Copy CSS'; $('copy').classList.remove('done');
+    const missing = needsId();
+    $('hint').textContent = missing ? 'Your messages are set to the right, which needs your user ID. Add it, or switch them to the left on step 3.'
+      : $('out').value ? `Paste into ${where}, replacing any earlier M3E settings.` : 'Nothing to paste: you kept the look as it comes.';
+    $('addid').hidden = !missing;
+    $('out').hidden = missing;
+    $('copy').disabled = missing || !$('out').value;
+    nav(); $('copy').textContent = 'Copy CSS'; $('copy').classList.remove('done');
   }
 
   function controls() {
@@ -476,14 +488,19 @@ let musicals = 0.5;  // 0O1lI</pre>
       radios(box, k, CHOICES[k], value(k), v => { chosen[k] = v; update(); });
     }
   }
+  const ID_STEP = 2;
+  const needsId = () => value('mine') === 'right' && !/^\d{15,22}$/.test($('uid').value.trim());
+  const nav = () => { $('next').disabled = step === ID_STEP && needsId(); $('next').title = $('next').disabled ? 'Add your user ID, or put your messages on the left' : ''; };
   function go(i) {
     step = Math.max(0, Math.min(LAST, i));
+    if (step > ID_STEP && step < LAST && needsId()) step = ID_STEP;   // "just give me the link" still goes straight there
     for (const el of document.querySelectorAll('[data-step], [data-scene]')) el.hidden = +(el.dataset.step ?? el.dataset.scene) !== step;
     [...$('progress').children].forEach((b, n) => { b.classList.toggle('past', n <= step); b.setAttribute('aria-current', n === step ? 'step' : 'false'); });
     $('back').style.visibility = step ? '' : 'hidden';
     $('next').textContent = step === LAST ? 'Start over' : step === LAST - 1 ? 'Install it' : 'Next';
     $('next').classList.toggle('quiet', step === LAST);
     $('skip').hidden = step === LAST;
+    nav();
     $('steps').scrollTop = 0;
     if (steps[step].querySelector('#font')) loadSamples();
   }
@@ -521,6 +538,7 @@ let musicals = 0.5;  // 0O1lI</pre>
     $(id + 'name').oninput = update;
   }
   $('uid').oninput = update;
+  $('addid').onclick = () => { go(ID_STEP); $('uid').focus(); };
   $('copy').onclick = () => copy($('out').value, $('copy'));
   controls(); install(); go(0);
 </script>
