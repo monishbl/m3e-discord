@@ -92,6 +92,14 @@ try {
     return [a.querySelector('[class*="attachButton_"]'),a.querySelector('[class*="placeholder_"]'),a.querySelector('[class*="buttons_"] svg')].filter(Boolean).map(e=>Math.round(c(e)-c(a)))`);
   check('chat bar: +, text and icons share the centre line', mid.length >= 2 && mid.every(d => Math.abs(d) <= 1), 'off centre by ' + j(mid));
 
+  const bouncy = await run(`const still=document.getElementById('m3e-still');still.disabled=true;await T.wait(200);const split=s=>s.split(/,(?![^(]*\\))/).map(x=>x.trim());const bad=new Set();let n=0;
+    for(const e of document.querySelectorAll('#app-mount *')){const c=getComputedStyle(e),props=split(c.transitionProperty),fns=split(c.transitionTimingFunction),durs=split(c.transitionDuration);
+      props.forEach((p,i)=>{if(!/radius/.test(p)||parseFloat(durs[i%durs.length])===0)return;n++;const f=fns[i%fns.length];
+        const v=f.startsWith('linear(')?f.slice(7,-1).split(',').map(parseFloat):f.startsWith('cubic-bezier(')?f.slice(13,-1).split(',').filter((_,k)=>k%2).map(parseFloat):[0];
+        if(Math.max(...v)>1.005)bad.add(e.className.toString().split(' ')[0])})}
+    still.disabled=false;return {n,bad:[...bad].slice(0,5)}`);
+  check('motion: no corner bounces (no square flashes)', !bouncy.bad.length, `${bouncy.n} animated corners${bouncy.bad.length ? ', overshooting: ' + bouncy.bad.join(' ') : ''}`);
+
   // ── settings flags: density and fonts ──
   const flags = await run(`const read=()=>({row:T.r('.wrapper_TNyK-N .link_TNyK-N')?.h,bar:T.$('.channelTextArea_z_gUBg')?.offsetHeight,font:T.css(document.body,'font-family'),title:T.css('.chat_z_gUBg > .subtitleContainer_z_gUBg','font-family')});
     const before=read();const s=document.createElement('style');s.textContent=':root:root:root{--m3e-density:compact;--m3e-font:"Comic Neue";--m3e-code-font:"Fira Code"}';document.head.append(s);await T.go('/channels/@me');await T.go(${j(cfg.channel)});

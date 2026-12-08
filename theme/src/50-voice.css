@@ -9,7 +9,7 @@
 .buttons_g6VwXp .audioButtonParent_gKpIZP {
   background-color: var(--m3e-s-high) !important;
   border-radius: 8px !important;
-  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), min-width var(--m3e-dur-effects) var(--m3e-spring-effects), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), min-width var(--m3e-dur-size) var(--m3e-spring-size), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
 }
 .buttons_g6VwXp > button { min-width: 32px; }
 .buttons_g6VwXp > .audioButtonParent_gKpIZP { min-width: 49px; }
@@ -37,7 +37,7 @@
 .actionButtons_9U6LUN { display: flex !important; gap: 2px !important; }
 .actionButtons_9U6LUN > * {
   flex: 1 1 0; min-width: 0;
-  transition: flex-grow var(--m3e-dur-effects) var(--m3e-spring-effects);
+  transition: flex-grow var(--m3e-dur-size) var(--m3e-spring-size);
 }
 .actionButtons_9U6LUN > :has(.buttonActive_9U6LUN), .actionButtons_9U6LUN > .buttonActive_9U6LUN { flex-grow: 1.6; }
 .actionButtons_9U6LUN .button_9U6LUN {
@@ -71,7 +71,7 @@
    button; on, it expands into a secondary pill, as a QS tile does */
 .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z {
   min-width: 32px; height: 32px; margin: 0 !important; border-radius: 16px;
-  transition: min-width var(--m3e-dur-effects) var(--m3e-spring-effects), border-radius var(--m3e-dur-effects) var(--m3e-spring-effects),
+  transition: min-width var(--m3e-dur-size) var(--m3e-spring-size), border-radius var(--m3e-dur-effects) var(--m3e-spring-effects),
               background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast),
               color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }

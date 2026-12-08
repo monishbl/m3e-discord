@@ -160,10 +160,10 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
 }
 .buttonsInner_SY_P2T [role="button"],
 .buttonsInner_SY_P2T button {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }
-.buttonsInner_SY_P2T [role="button"]:active { border-radius: 8px !important; }
+.buttonsInner_SY_P2T [role="button"]:active { border-radius: 12px !important; }
 @keyframes m3e-pop { from { scale: 0.85; opacity: 0; } to { scale: 1; opacity: 1; } }
 
 /* unread "NEW" line + date chips */

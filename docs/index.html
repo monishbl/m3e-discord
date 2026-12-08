@@ -103,8 +103,8 @@
   input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   input[aria-invalid="true"] { box-shadow: inset 0 -2px 0 var(--error); }
   input[type="range"] { width: 100%; max-width: 320px; accent-color: var(--primary); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 26px; border: none; border-radius: 999px; background: var(--primary-c); color: var(--on-primary-c); font: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-radius 175ms var(--ease), scale 220ms var(--bounce); }
-  .btn:active { border-radius: 12px; scale: 0.96; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 26px; border: none; border-radius: 22px; background: var(--primary-c); color: var(--on-primary-c); font: inherit; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-radius 175ms var(--ease), scale 220ms var(--bounce); }
+  .btn:active { border-radius: 14px; scale: 0.96; }
   .btn.quiet { background: var(--s-highest); color: var(--on-s); }
   .btn.small { height: 36px; padding: 0 18px; font-size: 13.5px; }
   .btn:disabled { opacity: 0.38; cursor: default; }
@@ -164,10 +164,11 @@
   .bar { display: flex; align-items: center; gap: 0.8em; height: 3.6em; padding: 0 0.6em; background: var(--p-s); border-radius: 99em; box-shadow: 0 0.2em 0.9em rgb(0 0 0 / 0.35); transition: border-radius 220ms var(--ease), height 200ms var(--ease); }
   .bar b { width: 2.5em; height: 2.5em; flex: none; display: grid; place-items: center; border-radius: 99em; background: var(--p-high); font-weight: 600; }
   .bar span { flex: 1; opacity: 0.6; white-space: nowrap; overflow: hidden; }
-  .bar b.send { background: var(--p-accent); color: var(--p-on-accent); animation: press 2.4s var(--bounce) infinite; }
-  .calm .bar b.send { animation: press-calm 2.4s var(--ease) infinite; }
-  @keyframes press { 0%, 60%, 100% { scale: 1; border-radius: 99em; width: 2.5em; } 70% { scale: 0.86; border-radius: 0.6em; width: 2.5em; } 82% { scale: 1.1; width: 3.4em; } }
-  @keyframes press-calm { 0%, 60%, 100% { border-radius: 99em; } 70%, 82% { border-radius: 0.6em; } }
+  /* size bounces, corners only ease: an overshooting corner flashes square */
+  .bar b.send { background: var(--p-accent); color: var(--p-on-accent); border-radius: 1.25em; animation: press 2.4s var(--bounce) infinite, press-shape 2.4s var(--ease) infinite; }
+  .calm .bar b.send { animation: press-shape 2.4s var(--ease) infinite; }
+  @keyframes press { 0%, 60%, 100% { scale: 1; width: 2.5em; } 70% { scale: 0.86; width: 2.5em; } 82% { scale: 1.1; width: 3.4em; } }
+  @keyframes press-shape { 0%, 60%, 100% { border-radius: 1.25em; } 70%, 82% { border-radius: 0.9em; } }
   .inline .bar { border-radius: 1em; box-shadow: none; background: var(--p-high); }
   .compact .bar { height: 3em; }
 

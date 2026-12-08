@@ -492,6 +492,8 @@ body {
   --custom-guild-list-width: calc(var(--guildbar-avatar-size) + var(--custom-guild-list-padding) * 2);
   --custom-channel-header-height: calc(var(--guildbar-avatar-size) + var(--space-xs));
   --chatbar-height: 56px;
+  --m3e-spring-size: var(--m3e-spring-effects);   /* width changes (toggles expanding); expressive motion makes them bounce */
+  --m3e-dur-size: var(--m3e-dur-effects);
   --custom-channel-textarea-text-area-height: var(--chatbar-height);
 
   /* Discord's radius tokens on the M3 shape scale */
@@ -915,13 +917,13 @@ body {
 
 /* top-of-list rows (Events, Members, Boosts) */
 .sidebarList_pog62O [class*="containerDefault_"]:not(.containerDefault_Wx6SnQ):not(.containerDefault_yOdhm_) > div {
-  border-radius: 999px;
+  border-radius: 24px;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press);
 }
 
 /* DM list */
 .channel_zln_tS [class*="interactive_"] {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }
 .channel_zln_tS [class*="selected_"][class*="interactive_"] {
@@ -973,7 +975,7 @@ h2 + .channel_zln_tS.dm_zln_tS [class*="interactive_"]:not([class*="selected_"])
 .buttons_g6VwXp .audioButtonParent_gKpIZP {
   background-color: var(--m3e-s-high) !important;
   border-radius: 8px !important;
-  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), min-width var(--m3e-dur-effects) var(--m3e-spring-effects), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), min-width var(--m3e-dur-size) var(--m3e-spring-size), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
 }
 .buttons_g6VwXp > button { min-width: 32px; }
 .buttons_g6VwXp > .audioButtonParent_gKpIZP { min-width: 49px; }
@@ -1001,7 +1003,7 @@ h2 + .channel_zln_tS.dm_zln_tS [class*="interactive_"]:not([class*="selected_"])
 .actionButtons_9U6LUN { display: flex !important; gap: 2px !important; }
 .actionButtons_9U6LUN > * {
   flex: 1 1 0; min-width: 0;
-  transition: flex-grow var(--m3e-dur-effects) var(--m3e-spring-effects);
+  transition: flex-grow var(--m3e-dur-size) var(--m3e-spring-size);
 }
 .actionButtons_9U6LUN > :has(.buttonActive_9U6LUN), .actionButtons_9U6LUN > .buttonActive_9U6LUN { flex-grow: 1.6; }
 .actionButtons_9U6LUN .button_9U6LUN {
@@ -1035,7 +1037,7 @@ h2 + .channel_zln_tS.dm_zln_tS [class*="interactive_"]:not([class*="selected_"])
    button; on, it expands into a secondary pill, as a QS tile does */
 .toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z {
   min-width: 32px; height: 32px; margin: 0 !important; border-radius: 16px;
-  transition: min-width var(--m3e-dur-effects) var(--m3e-spring-effects), border-radius var(--m3e-dur-effects) var(--m3e-spring-effects),
+  transition: min-width var(--m3e-dur-size) var(--m3e-spring-size), border-radius var(--m3e-dur-effects) var(--m3e-spring-effects),
               background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast),
               color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }
@@ -1212,10 +1214,10 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
 }
 .buttonsInner_SY_P2T [role="button"],
 .buttonsInner_SY_P2T button {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }
-.buttonsInner_SY_P2T [role="button"]:active { border-radius: 8px !important; }
+.buttonsInner_SY_P2T [role="button"]:active { border-radius: 12px !important; }
 @keyframes m3e-pop { from { scale: 0.85; opacity: 0; } to { scale: 1; opacity: 1; } }
 
 /* unread "NEW" line + date chips */
@@ -1378,7 +1380,7 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
               background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
 }
 .reaction_MmKct8:hover { background-color: var(--m3e-s-highest) !important; }
-.reaction_MmKct8:active { border-radius: 8px !important; }
+.reaction_MmKct8:active { border-radius: 12px !important; }
 .reaction_MmKct8.reactionMe_MmKct8 {
   border-radius: 15px !important;
   border-color: transparent !important;
@@ -1429,13 +1431,13 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
   display: grid; place-items: center;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press);
 }
-.attachWrapper_7TM4SO .attachButton_7TM4SO:active { border-radius: 8px !important; }
+.attachWrapper_7TM4SO .attachButton_7TM4SO:active { border-radius: 12px !important; }
 .buttons_2x8-Qn .buttonContainer_2x8-Qn [class*="button_"],
 .buttons_2x8-Qn [class*="button_"][role="button"] {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }
-.buttons_2x8-Qn [class*="button_"]:active { border-radius: 8px !important; }
+.buttons_2x8-Qn [class*="button_"]:active { border-radius: 12px !important; }
 /* the reply / upload bars above the input */
 .stackedBars_2x8-Qn, .floatingBars_2x8-Qn > * { border-radius: 20px 20px 4px 4px !important; }
 
@@ -1459,12 +1461,12 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
    BUTTONS — round by default, press morphs to a smaller corner
    ════════════════════════════════════════════════════════════════ */
 .button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):not(.sizeIcon_9OQtot) {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   font-weight: 650;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press),
               background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
 }
-.button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active { border-radius: 8px !important; }
+.button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active { border-radius: 12px !important; }
 .button_9OQtot.sizeLarge_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active { border-radius: 12px !important; }
 .lookFilled_9OQtot.colorBrand_9OQtot { background-color: var(--m3e-primary-c) !important; color: var(--m3e-on-primary-c) !important; }
 .lookFilled_9OQtot.colorPrimary_9OQtot { background-color: var(--m3e-secondary-c) !important; color: var(--m3e-on-secondary-c) !important; }
@@ -1473,11 +1475,11 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
 /* Discord's newer button component */
 button[class*="button_"][class*="sm_"], button[class*="button_"][class*="md_"],
 button[class*="button_"][class*="lg_"] {
-  border-radius: 999px;
+  border-radius: 24px;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press);
 }
 button[class*="button_"][class*="sm_"]:active, button[class*="button_"][class*="md_"]:active,
-button[class*="button_"][class*="lg_"]:active { border-radius: 8px; }
+button[class*="button_"][class*="lg_"]:active { border-radius: 12px; }
 
 /* ════════════════════════════════════════════════════════════════
    MENUS, TOOLTIPS, POPOUTS, MODALS
@@ -1517,12 +1519,12 @@ button[class*="button_"][class*="lg_"]:active { border-radius: 8px; }
   background-color: var(--m3e-s-highest) !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }
-.wrapper_Qi4I4L > :first-child .button_Qi4I4L { border-radius: 999px 8px 8px 999px !important; }
-.wrapper_Qi4I4L > :last-child .button_Qi4I4L { border-radius: 8px 999px 999px 8px !important; }
+.wrapper_Qi4I4L > :first-child .button_Qi4I4L { border-radius: 24px 8px 8px 24px !important; }
+.wrapper_Qi4I4L > :last-child .button_Qi4I4L { border-radius: 8px 24px 24px 8px !important; }
 .wrapper_Qi4I4L .button_Qi4I4L:hover { background-color: color-mix(in oklab, var(--m3e-on-s) 8%, var(--m3e-s-highest)) !important; }
-.wrapper_Qi4I4L .button_Qi4I4L:active { border-radius: 4px !important; }
-.wrapper_Qi4I4L > :first-child .button_Qi4I4L:active { border-radius: 999px 4px 4px 999px !important; }
-.wrapper_Qi4I4L > :last-child .button_Qi4I4L:active { border-radius: 4px 999px 999px 4px !important; }
+.wrapper_Qi4I4L .button_Qi4I4L:active { border-radius: 12px !important; }
+.wrapper_Qi4I4L > :first-child .button_Qi4I4L:active { border-radius: 24px 12px 12px 24px !important; }
+.wrapper_Qi4I4L > :last-child .button_Qi4I4L:active { border-radius: 12px 24px 24px 12px !important; }
 
 /* tooltips: a raised tonal surface in the look's own colours (not M3's inverse white), rounded, no arrow */
 .tooltip_3_v8qp, .tooltip_ZDdyhE {
@@ -1552,7 +1554,7 @@ input[class*="input_"], [class*="inputWrapper_"] input { border-radius: 14px; }
    SETTINGS — nav as pills
    ════════════════════════════════════════════════════════════════ */
 .side_6zZYhF .item_6zZYhF {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   padding-inline: 14px !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
 }
@@ -1564,7 +1566,7 @@ input[class*="input_"], [class*="inputWrapper_"] input { border-radius: 14px; }
 
 /* new settings modal nav */
 .item_xyJHva {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
 }
 .item_xyJHva.active_xyJHva {
@@ -1637,8 +1639,9 @@ input[class*="input_"], [class*="inputWrapper_"] input { border-radius: 14px; }
 @keyframes m3e-rise-item { from { scale: 0.92; opacity: 0; translate: 0 -4px; } }
 @keyframes m3e-msg-in { from { translate: 0 12px; scale: 0.96; opacity: 0; } }
 @container root style(--m3e-motion: expressive) {
-  /* shape changes (press morphs, selections) on the press spring: a small bounce */
-  body { --m3e-spring-effects: var(--m3e-spring-press); --m3e-dur-effects: var(--m3e-dur-press); }
+  /* only sizes bounce. Corners stay on the effects spring (Material's rule): an overshooting corner shoots past its
+     target to 0 and flashes square */
+  body { --m3e-spring-size: var(--m3e-spring-press); --m3e-dur-size: var(--m3e-dur-press); }
 
   /* ── press: swell + bounce ── */
   .button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active,

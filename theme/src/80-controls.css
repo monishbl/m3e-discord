@@ -2,12 +2,12 @@
    BUTTONS — round by default, press morphs to a smaller corner
    ════════════════════════════════════════════════════════════════ */
 .button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):not(.sizeIcon_9OQtot) {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   font-weight: 650;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press),
               background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
 }
-.button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active { border-radius: 8px !important; }
+.button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active { border-radius: 12px !important; }
 .button_9OQtot.sizeLarge_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active { border-radius: 12px !important; }
 .lookFilled_9OQtot.colorBrand_9OQtot { background-color: var(--m3e-primary-c) !important; color: var(--m3e-on-primary-c) !important; }
 .lookFilled_9OQtot.colorPrimary_9OQtot { background-color: var(--m3e-secondary-c) !important; color: var(--m3e-on-secondary-c) !important; }
@@ -16,11 +16,11 @@
 /* Discord's newer button component */
 button[class*="button_"][class*="sm_"], button[class*="button_"][class*="md_"],
 button[class*="button_"][class*="lg_"] {
-  border-radius: 999px;
+  border-radius: 24px;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press);
 }
 button[class*="button_"][class*="sm_"]:active, button[class*="button_"][class*="md_"]:active,
-button[class*="button_"][class*="lg_"]:active { border-radius: 8px; }
+button[class*="button_"][class*="lg_"]:active { border-radius: 12px; }
 
 /* ════════════════════════════════════════════════════════════════
    MENUS, TOOLTIPS, POPOUTS, MODALS
@@ -60,12 +60,12 @@ button[class*="button_"][class*="lg_"]:active { border-radius: 8px; }
   background-color: var(--m3e-s-highest) !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }
-.wrapper_Qi4I4L > :first-child .button_Qi4I4L { border-radius: 999px 8px 8px 999px !important; }
-.wrapper_Qi4I4L > :last-child .button_Qi4I4L { border-radius: 8px 999px 999px 8px !important; }
+.wrapper_Qi4I4L > :first-child .button_Qi4I4L { border-radius: 24px 8px 8px 24px !important; }
+.wrapper_Qi4I4L > :last-child .button_Qi4I4L { border-radius: 8px 24px 24px 8px !important; }
 .wrapper_Qi4I4L .button_Qi4I4L:hover { background-color: color-mix(in oklab, var(--m3e-on-s) 8%, var(--m3e-s-highest)) !important; }
-.wrapper_Qi4I4L .button_Qi4I4L:active { border-radius: 4px !important; }
-.wrapper_Qi4I4L > :first-child .button_Qi4I4L:active { border-radius: 999px 4px 4px 999px !important; }
-.wrapper_Qi4I4L > :last-child .button_Qi4I4L:active { border-radius: 4px 999px 999px 4px !important; }
+.wrapper_Qi4I4L .button_Qi4I4L:active { border-radius: 12px !important; }
+.wrapper_Qi4I4L > :first-child .button_Qi4I4L:active { border-radius: 24px 12px 12px 24px !important; }
+.wrapper_Qi4I4L > :last-child .button_Qi4I4L:active { border-radius: 12px 24px 24px 12px !important; }
 
 /* tooltips: a raised tonal surface in the look's own colours (not M3's inverse white), rounded, no arrow */
 .tooltip_3_v8qp, .tooltip_ZDdyhE {
@@ -95,7 +95,7 @@ input[class*="input_"], [class*="inputWrapper_"] input { border-radius: 14px; }
    SETTINGS — nav as pills
    ════════════════════════════════════════════════════════════════ */
 .side_6zZYhF .item_6zZYhF {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   padding-inline: 14px !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
 }
@@ -107,7 +107,7 @@ input[class*="input_"], [class*="inputWrapper_"] input { border-radius: 14px; }
 
 /* new settings modal nav */
 .item_xyJHva {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
 }
 .item_xyJHva.active_xyJHva {

@@ -36,13 +36,13 @@
   display: grid; place-items: center;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press);
 }
-.attachWrapper_7TM4SO .attachButton_7TM4SO:active { border-radius: 8px !important; }
+.attachWrapper_7TM4SO .attachButton_7TM4SO:active { border-radius: 12px !important; }
 .buttons_2x8-Qn .buttonContainer_2x8-Qn [class*="button_"],
 .buttons_2x8-Qn [class*="button_"][role="button"] {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }
-.buttons_2x8-Qn [class*="button_"]:active { border-radius: 8px !important; }
+.buttons_2x8-Qn [class*="button_"]:active { border-radius: 12px !important; }
 /* the reply / upload bars above the input */
 .stackedBars_2x8-Qn, .floatingBars_2x8-Qn > * { border-radius: 20px 20px 4px 4px !important; }
 

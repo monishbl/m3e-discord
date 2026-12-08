@@ -60,13 +60,13 @@
 
 /* top-of-list rows (Events, Members, Boosts) */
 .sidebarList_pog62O [class*="containerDefault_"]:not(.containerDefault_Wx6SnQ):not(.containerDefault_yOdhm_) > div {
-  border-radius: 999px;
+  border-radius: 24px;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press);
 }
 
 /* DM list */
 .channel_zln_tS [class*="interactive_"] {
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
 }
 .channel_zln_tS [class*="selected_"][class*="interactive_"] {
