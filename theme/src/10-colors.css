@@ -1,0 +1,83 @@
+/* ════════════════════════════════════════════════════════════════
+   COLOUR ROLES
+   Surfaces: blue-grey (hue 220), pulled darker so islands
+   float on the canvas. Accents: material-color-utilities "expressive"
+   scheme seeded from the accent oklch(70% .1 215).
+   ════════════════════════════════════════════════════════════════ */
+body {
+  --m3e-canvas: #08090c;
+  --m3e-s-low: #14161b;       /* islands */
+  --m3e-s: #1a1d23;           /* list segments, inputs */
+  --m3e-s-high: #21242c;      /* bubbles, cards, menus */
+  --m3e-s-highest: #292d36;   /* chat bar, hover toolbars */
+  --m3e-s-bright: #333844;
+  --m3e-on-s: #e7ebf3;
+  --m3e-on-s-var: #a4adbe;
+  --m3e-outline: #6e788a;
+  --m3e-outline-var: #353a46;
+
+  /* accents sit at a deep tone (Midnight's accent is oklch(.75 .1 215)) with a little more colour: Material's
+     dark-scheme pastels (tone 80–90) read washed out on these surfaces */
+  --m3e-primary: oklch(0.82 0.12 215);     --m3e-on-primary: oklch(0.24 0.05 215);
+  --m3e-primary-c: oklch(0.75 0.13 215);   --m3e-on-primary-c: oklch(0.22 0.06 215);
+  --m3e-secondary-c: oklch(0.35 0.06 215); --m3e-on-secondary-c: oklch(0.93 0.035 215);
+  --m3e-tertiary: oklch(0.80 0.14 310);
+  --m3e-tertiary-c: oklch(0.73 0.17 310);  --m3e-on-tertiary-c: oklch(0.22 0.08 310);
+  --m3e-error: oklch(0.72 0.17 10);
+  --m3e-error-c: oklch(0.40 0.12 10);      --m3e-on-error-c: oklch(0.94 0.035 10);
+  --m3e-inverse-primary: oklch(0.52 0.11 215);
+  --m3e-on-error: oklch(0.22 0.07 10);
+  --m3e-on-online: #00382a;
+  --m3e-code-bg: #0a0b0e;        /* code blocks sit below the surface */
+  --m3e-inline-code-bg: rgb(0 0 0 / 0.32);
+  --m3e-chip-bg: rgb(255 255 255 / 0.08);
+  --m3e-mention-fg: #e6f9ff;
+  --m3e-state: 164 173 190;      /* r g b of the state-layer tint (hover/press overlays, hairlines) */
+
+  /* text ramp, states and status */
+  --m3e-text-1: #f1f4fa;
+  --m3e-text-2: #cdd4e1;
+  --m3e-text-3: #aeb6c6;
+  --m3e-text-4: #7b8598;
+  --m3e-text-5: #4a5161;
+  --m3e-hover: rgb(var(--m3e-state) / 0.08);
+  --m3e-active: rgb(var(--m3e-state) / 0.12);
+  --m3e-active-2: rgb(var(--m3e-state) / 0.16);
+  --m3e-border: rgb(var(--m3e-state) / 0.12);
+  --m3e-online: #5bc4a3;
+  --m3e-idle: #c9ab56;
+  --m3e-dnd: var(--m3e-error);
+  --m3e-streaming: #b48ead;
+}
+/* ── a custom accent: --m3e-accent: #hex ──
+   Material's way: the seed gives the hue (and how colourful it may get); each role keeps its own fixed
+   lightness (tone) with the chroma capped, so a pale or dark seed still lands on readable pairs. A grey
+   seed (say, the panels' own colour) has no hue to give: below ~0.02 chroma the roles fall back to the
+   look's accent, blending in up to 0.06. Tones are per look (light.css flips them). tools/accent-check.mjs sweeps
+   every hue and a grey seed through these tables and checks WCAG contrast after sRGB clipping. */
+body {
+  --m3e-t-primary-l: 0.82; --m3e-t-primary-ch: 0.12;   --m3e-t-on-primary-l: 0.24; --m3e-t-on-primary-ch: 0.05;
+  --m3e-t-primary-c-l: 0.75; --m3e-t-primary-c-ch: 0.13; --m3e-t-on-primary-c-l: 0.22; --m3e-t-on-primary-c-ch: 0.06;
+  --m3e-t-secondary-c-l: 0.35; --m3e-t-secondary-c-ch: 0.06; --m3e-t-on-secondary-c-l: 0.93; --m3e-t-on-secondary-c-ch: 0.035;
+  --m3e-t-tertiary-l: 0.80; --m3e-t-tertiary-ch: 0.14;  --m3e-t-tertiary-c-l: 0.73; --m3e-t-tertiary-c-ch: 0.17; --m3e-t-on-tertiary-c-l: 0.22; --m3e-t-on-tertiary-c-ch: 0.08;
+  --m3e-t-hue: 215;            /* the look's own accent hue: a grey or near-grey seed falls back towards it */
+  --m3e-t-inverse-primary-l: 0.52; --m3e-t-inverse-primary-ch: 0.11; --m3e-t-mention-l: 0.97; --m3e-t-mention-ch: 0.03;
+}
+@container root not style(--m3e-accent: auto) {
+  html body {
+    /* the seed, normalised once: l carries the blend weight w (0 for a grey seed, c < 0.02 → 1 from c 0.06),
+       c the seed's own chroma (kept above 0 so its hue survives), h the seed's hue blended towards the look's */
+    --m3e-seed: oklch(from var(--m3e-accent) clamp(0, (c - 0.02) / 0.04, 1) max(c, 0.001) calc(h * clamp(0, (c - 0.02) / 0.04, 1) + var(--m3e-t-hue) * (1 - clamp(0, (c - 0.02) / 0.04, 1))));
+    --m3e-primary: oklch(from var(--m3e-seed) var(--m3e-t-primary-l) calc(min(c, var(--m3e-t-primary-ch)) * l + var(--m3e-t-primary-ch) * (1 - l)) h);
+    --m3e-on-primary: oklch(from var(--m3e-seed) var(--m3e-t-on-primary-l) calc(min(c, var(--m3e-t-on-primary-ch)) * l + var(--m3e-t-on-primary-ch) * (1 - l)) h);
+    --m3e-primary-c: oklch(from var(--m3e-seed) var(--m3e-t-primary-c-l) calc(min(c, var(--m3e-t-primary-c-ch)) * l + var(--m3e-t-primary-c-ch) * (1 - l)) h);
+    --m3e-on-primary-c: oklch(from var(--m3e-seed) var(--m3e-t-on-primary-c-l) calc(min(c, var(--m3e-t-on-primary-c-ch)) * l + var(--m3e-t-on-primary-c-ch) * (1 - l)) h);
+    --m3e-secondary-c: oklch(from var(--m3e-seed) var(--m3e-t-secondary-c-l) calc(min(c, var(--m3e-t-secondary-c-ch)) * l + var(--m3e-t-secondary-c-ch) * (1 - l)) h);
+    --m3e-on-secondary-c: oklch(from var(--m3e-seed) var(--m3e-t-on-secondary-c-l) calc(min(c, var(--m3e-t-on-secondary-c-ch)) * l + var(--m3e-t-on-secondary-c-ch) * (1 - l)) h);
+    --m3e-tertiary: oklch(from var(--m3e-seed) var(--m3e-t-tertiary-l) calc(min(c, var(--m3e-t-tertiary-ch)) * l + var(--m3e-t-tertiary-ch) * (1 - l)) calc(h + 95));
+    --m3e-tertiary-c: oklch(from var(--m3e-seed) var(--m3e-t-tertiary-c-l) calc(min(c, var(--m3e-t-tertiary-c-ch)) * l + var(--m3e-t-tertiary-c-ch) * (1 - l)) calc(h + 95));
+    --m3e-on-tertiary-c: oklch(from var(--m3e-seed) var(--m3e-t-on-tertiary-c-l) calc(min(c, var(--m3e-t-on-tertiary-c-ch)) * l + var(--m3e-t-on-tertiary-c-ch) * (1 - l)) calc(h + 95));
+    --m3e-inverse-primary: oklch(from var(--m3e-seed) var(--m3e-t-inverse-primary-l) calc(min(c, var(--m3e-t-inverse-primary-ch)) * l + var(--m3e-t-inverse-primary-ch) * (1 - l)) h);
+    --m3e-mention-fg: oklch(from var(--m3e-seed) var(--m3e-t-mention-l) calc(min(c, var(--m3e-t-mention-ch)) * l + var(--m3e-t-mention-ch) * (1 - l)) h);
+  }
+}

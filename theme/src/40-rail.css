@@ -1,0 +1,86 @@
+/* ════════════════════════════════════════════════════════════════
+   SERVER RAIL — shape library + morphs
+   rest: circle · hover: rounded square · selected: a cookie / flower
+   ════════════════════════════════════════════════════════════════ */
+@container root style(--m3e-shapes: on) {
+  .listItem_rwEpIL foreignObject[mask],
+  .folderGroup_RTMSuZ foreignObject[mask] {
+    mask: none !important;
+  }
+  /* fill Discord's 40×40 icon box exactly so the shape is never cut by it */
+  .listItem_rwEpIL foreignObject > div, .listItem_rwEpIL .wrapper_JJ-hgR, .listItem_rwEpIL .icon_JJ-hgR { width: 100% !important; height: 100% !important; }
+  .listItem_rwEpIL .wrapper_JJ-hgR,
+  .listItem_rwEpIL .circleIconButton_g8YUxD,
+  .folderIconWrapper_RTMSuZ {
+    border-radius: 0 !important;
+    clip-path: var(--m3e-shape-circle);
+    transition: clip-path var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press),
+                background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+  }
+  /* hover: 8% state layer only (no shape change) */
+  .listItem_rwEpIL:hover .wrapper_JJ-hgR:not(.selected_JJ-hgR) { filter: brightness(1.08); }
+  /* press: morph to a squircle, spring back on release (effects spring, no bounce) */
+  .listItem_rwEpIL .wrapper_JJ-hgR:active,
+  .listItem_rwEpIL .circleIconButton_g8YUxD:active,
+  .folderIconWrapper_RTMSuZ:active { clip-path: var(--m3e-shape-squircle) !important; }
+  .listItem_rwEpIL .wrapper_JJ-hgR.selected_JJ-hgR { clip-path: var(--m3e-shape-cookie9); }
+  .listItem_rwEpIL:nth-child(6n+2) .wrapper_JJ-hgR.selected_JJ-hgR { clip-path: var(--m3e-shape-cookie7); }
+  .listItem_rwEpIL:nth-child(6n+3) .wrapper_JJ-hgR.selected_JJ-hgR { clip-path: var(--m3e-shape-flower); }
+  .listItem_rwEpIL:nth-child(6n+4) .wrapper_JJ-hgR.selected_JJ-hgR { clip-path: var(--m3e-shape-cookie12); }
+  .listItem_rwEpIL:nth-child(6n+5) .wrapper_JJ-hgR.selected_JJ-hgR { clip-path: var(--m3e-shape-clover8); }
+  .listItem_rwEpIL:nth-child(6n+6) .wrapper_JJ-hgR.selected_JJ-hgR { clip-path: var(--m3e-shape-cookie6); }
+
+  /* add-server / discover: soft outline glyphs on a tonal shape */
+  .listItem_rwEpIL .circleIconButton_g8YUxD {
+    background-color: var(--m3e-s-low) !important;
+    color: var(--m3e-online);
+  }
+  [data-list-item-id="guildsnav___create-join-button"]:hover {
+    background-color: var(--m3e-online) !important; color: var(--m3e-on-online) !important;
+  }
+  [data-list-item-id="guildsnav___guild-discover-button"]:hover {
+    background-color: var(--m3e-primary-c) !important; color: var(--m3e-on-primary-c) !important;
+  }
+  [data-list-item-id^="guildsnav___"]:is([data-list-item-id$="create-join-button"], [data-list-item-id$="discover-button"]) * { color: inherit; }
+}
+
+/* the side pill */
+.item__o8_Xq {
+  background-color: var(--m3e-on-s) !important;
+  width: 6px !important;
+  border-radius: 0 6px 6px 0 !important;
+  transition: height var(--m3e-dur-fast) var(--m3e-spring-fast), translate var(--m3e-dur-fast) var(--m3e-spring-fast) !important;
+}
+.item__o8_Xq.selected__o8_Xq { background-color: var(--m3e-primary) !important; }
+
+/* folders: an open folder is a tonal pill */
+.folderGroupBackground_RTMSuZ {
+  background-color: var(--m3e-s-low) !important;
+  border-radius: 999px !important;
+}
+.folderIconWrapper_RTMSuZ, .folderButton_RTMSuZ { color: var(--m3e-tertiary); }
+
+/* unread/mention counts: the error scheme's own on-colour (not the accent's) */
+.numberBadge_lMvXrQ { color: var(--m3e-on-error) !important; }
+
+/* badges sit on the canvas */
+.listItem_rwEpIL [class*="lowerBadge_"] [class*="numberBadge_"],
+.listItem_rwEpIL [class*="upperBadge_"] > div {
+  box-shadow: 0 0 0 3px var(--m3e-canvas);
+  font-weight: 800;
+}
+
+/* the side pill sits in the rail's padding */
+.item__o8_Xq { margin-left: calc((var(--custom-guild-list-padding) - 4px) / 2); }
+
+/* home button: a crescent for the night theme (drawn here, no external asset) */
+.wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR > svg { display: none; }
+.wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR::before {
+  content: ''; position: absolute; width: 58%; height: 58%;
+  background: var(--m3e-on-s-var);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.3 2a10 10 0 1 0 9.6 13.2.8.8 0 0 0-1-1 8 8 0 0 1-9.6-10 .8.8 0 0 0-1-2.2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: rotate var(--m3e-dur-fast) var(--m3e-spring-fast), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+}
+.wrapper_JJ-hgR[data-list-item-id='guildsnav___home']:hover > .childWrapper_JJ-hgR::before { background: var(--m3e-on-s); }
+.wrapper_JJ-hgR[data-list-item-id='guildsnav___home'].selected_JJ-hgR > .childWrapper_JJ-hgR::before { background: var(--m3e-on-primary-c); rotate: -360deg; }
+.wrapper_JJ-hgR[data-list-item-id='guildsnav___home'].selected_JJ-hgR > .childWrapper_JJ-hgR { background-color: var(--m3e-primary-c); }

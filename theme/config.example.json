@@ -1,4 +1,10 @@
 {
-  "userId": "YOUR_DISCORD_USER_ID",
-  "mineChain": 24
+ "userId": "YOUR_DISCORD_USER_ID",
+ "mineChain": 24,
+ "check": {
+  "dm": "/channels/@me/<channel id with your messages and images>",
+  "channel": "/channels/<guild>/<text channel>",
+  "voice": "/channels/<guild>/<voice channel>",
+  "longListGuild": "<guild id with many channels>"
+ }
 }

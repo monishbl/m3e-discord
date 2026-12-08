@@ -1,0 +1,58 @@
+/* ════════════════════════════════════════════════════════════════
+   EXPRESSIVE MOTION — iRice's Material look, in CSS (on by default;
+   :root { --m3e-motion: calm; } turns the bounce off)
+   · hover: a colour tint only, nothing moves
+   · press: the control swells ~6% (≤ ~10 px), its corners square off to 70%,
+     both on the press spring; on release it springs back past its size and settles
+   · opening: panels and menus rise from 86% and fade in on the rise spring, their
+     items staggered one after another
+   · groups: the pressed button widens, its neighbours make room
+   · the typing indicator is Material's morphing loading shape
+   ════════════════════════════════════════════════════════════════ */
+@keyframes m3e-rise { from { scale: 0.86; opacity: 0; } }
+@keyframes m3e-rise-item { from { scale: 0.92; opacity: 0; translate: 0 -4px; } }
+@keyframes m3e-msg-in { from { translate: 0 12px; scale: 0.96; opacity: 0; } }
+@container root style(--m3e-motion: expressive) {
+  /* shape changes (press morphs, selections) on the press spring: a small bounce */
+  body { --m3e-spring-effects: var(--m3e-spring-press); --m3e-dur-effects: var(--m3e-dur-press); }
+
+  /* ── press: swell + bounce ── */
+  .button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active,
+  button[class*="button_"][class*="sm_"]:active, button[class*="button_"][class*="md_"]:active, button[class*="button_"][class*="lg_"]:active { scale: 1.05; }
+  .buttons_2x8-Qn [class*="button_"]:active, .attachWrapper_7TM4SO .attachButton_7TM4SO:active,
+  .buttonsInner_SY_P2T [role="button"]:active, .toolbar_ybUK7Z .clickable_ybUK7Z:active,
+  .wrapper_Qi4I4L .button_Qi4I4L:active, .reaction_MmKct8:active { scale: 1.1; }
+  .listItem_rwEpIL .blobContainer_IaPwK5 { transition: scale var(--m3e-dur-press) var(--m3e-spring-press); }
+  .listItem_rwEpIL .blobContainer_IaPwK5:active { scale: 1.08; }
+  .wrapper_TNyK-N .link_TNyK-N:active, .member_86es0b.container_J1Adu_:active,
+  .item_xyJHva:active, .side_6zZYhF .item_6zZYhF:active, .menu_M3qk4j .item_M3qk4j:active { scale: 1.03; }
+
+  /* ── button group: the pressed one widens, the rest make room ── */
+  .buttons_g6VwXp > button:active { min-width: 38px; }
+  .buttons_g6VwXp > .audioButtonParent_gKpIZP:active { min-width: 57px; }
+  .buttons_g6VwXp > button[aria-checked="true"]:active { min-width: 50px; }
+  .buttons_g6VwXp > .audioButtonParent_gKpIZP:has(> [role="switch"][aria-checked="true"]):active { min-width: 67px; }
+
+  /* ── opening: rise in, items one after another ── */
+  /* (fill: backwards only. A transform still applied after the animation would make the element the positioning box
+     of fixed children: the image viewer, whose wrapper is a zero-size box, collapsed around the screen centre) */
+  .layer_VVADeK > *, .focusLock__KoJTP:not(:has(> .carouselModal_7QK1F9)), .menu_M3qk4j { animation: m3e-rise var(--m3e-dur-rise) var(--m3e-spring-rise) backwards; transform-origin: top center; }
+  .layer_VVADeK > .menu_M3qk4j, .layer_VVADeK > * .menu_M3qk4j { animation: none; }
+  .menu_M3qk4j .item_M3qk4j, .menu_M3qk4j .wrapper_Qi4I4L {
+    animation: m3e-rise-item var(--m3e-dur-rise) var(--m3e-spring-rise) backwards;
+    animation-delay: calc(min(sibling-index(), 12) * 14ms);
+  }
+  .tooltip_3_v8qp, .tooltip_ZDdyhE { animation: m3e-rise var(--m3e-dur-press) var(--m3e-spring-press); transform-origin: bottom center; }
+
+  /* the newest message rises in (only the last row, so opening a channel animates once) */
+  li.messageListItem_SY_P2T:last-of-type > .message_SY_P2T { animation: m3e-msg-in var(--m3e-dur-rise) var(--m3e-spring-rise) backwards; transform-origin: left bottom; }
+  @container style(--m3e-own: 1) { li.messageListItem_SY_P2T:last-of-type > .message_SY_P2T { transform-origin: right bottom; } }
+  /* your reactions pop in */
+  .reactionMe_MmKct8 { animation: m3e-rise var(--m3e-dur-press) var(--m3e-spring-press); }
+
+  /* ── selection: emphasized type (one step heavier) ── */
+  .link_TNyK-N [class*="name_"] { transition: font-weight var(--m3e-dur-fast) var(--m3e-spring-fast); }
+
+  /* ── Material's loading indicator for "is typing" ── */
+  .typing_U9Tvvz .typingDots_U9Tvvz::before { animation: m3e-loader 4550ms infinite, m3e-spin 4666ms linear infinite; }
+}

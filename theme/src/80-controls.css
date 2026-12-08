@@ -1,0 +1,154 @@
+/* ════════════════════════════════════════════════════════════════
+   BUTTONS — round by default, press morphs to a smaller corner
+   ════════════════════════════════════════════════════════════════ */
+.button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):not(.sizeIcon_9OQtot) {
+  border-radius: 999px !important;
+  font-weight: 650;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press),
+              background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+}
+.button_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active { border-radius: 8px !important; }
+.button_9OQtot.sizeLarge_9OQtot:not(.lookBlank_9OQtot):not(.lookLink_9OQtot):active { border-radius: 12px !important; }
+.lookFilled_9OQtot.colorBrand_9OQtot { background-color: var(--m3e-primary-c) !important; color: var(--m3e-on-primary-c) !important; }
+.lookFilled_9OQtot.colorPrimary_9OQtot { background-color: var(--m3e-secondary-c) !important; color: var(--m3e-on-secondary-c) !important; }
+.lookFilled_9OQtot.colorRed_9OQtot { background-color: var(--m3e-error-c) !important; color: var(--m3e-on-error-c) !important; }
+.lookOutlined_9OQtot { box-shadow: inset 0 0 0 1px var(--m3e-outline) !important; border: none !important; }
+/* Discord's newer button component */
+button[class*="button_"][class*="sm_"], button[class*="button_"][class*="md_"],
+button[class*="button_"][class*="lg_"] {
+  border-radius: 999px;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press);
+}
+button[class*="button_"][class*="sm_"]:active, button[class*="button_"][class*="md_"]:active,
+button[class*="button_"][class*="lg_"]:active { border-radius: 8px; }
+
+/* ════════════════════════════════════════════════════════════════
+   MENUS, TOOLTIPS, POPOUTS, MODALS
+   ════════════════════════════════════════════════════════════════ */
+.menu_M3qk4j {
+  border-radius: 20px !important;
+  border: none !important;
+  background-color: var(--m3e-s-high) !important;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.55) !important;
+  padding: 6px !important;
+  animation: m3e-menu var(--m3e-dur-fast) var(--m3e-spring-fast);
+  transform-origin: top left;
+}
+@keyframes m3e-menu { from { scale: 0.9; opacity: 0; } to { scale: 1; opacity: 1; } }
+.menu_M3qk4j .item_M3qk4j {
+  min-height: 40px;
+  border-radius: 12px !important;
+  margin: 1px 0;
+  font-weight: 500;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+}
+.menu_M3qk4j .item_M3qk4j.focused_M3qk4j {
+  background-color: var(--m3e-tertiary-c) !important;
+  color: var(--m3e-on-tertiary-c) !important;
+}
+/* .focused_ follows the mouse in Discord menus, so it is a hover state: colour only. Press morphs the item. */
+.menu_M3qk4j .item_M3qk4j:active { border-radius: 20px !important; }
+.menu_M3qk4j .item_M3qk4j.focused_M3qk4j * { color: inherit !important; }
+.menu_M3qk4j .item_M3qk4j.colorDanger_M3qk4j.focused_M3qk4j { background-color: var(--m3e-error-c) !important; color: var(--m3e-on-error-c) !important; }
+.menu_M3qk4j [class*="separator_"] { background: none !important; border: none !important; height: 9px !important; margin: 0 !important; position: relative; }
+/* one M3 divider (1 px, outline-variant); Discord's own border is dropped so it isn't drawn twice */
+.menu_M3qk4j [class*="separator_"]::after { content: ""; position: absolute; left: 12px; right: 12px; top: 4px; height: 1px; background: var(--m3e-outline-var); }
+/* quick reactions: connected button group (2px gap, inner 8 → 4 pressed, pill ends) */
+.wrapper_Qi4I4L { gap: 2px !important; }
+.wrapper_Qi4I4L .button_Qi4I4L {
+  border-radius: 8px !important;
+  background-color: var(--m3e-s-highest) !important;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+}
+.wrapper_Qi4I4L > :first-child .button_Qi4I4L { border-radius: 999px 8px 8px 999px !important; }
+.wrapper_Qi4I4L > :last-child .button_Qi4I4L { border-radius: 8px 999px 999px 8px !important; }
+.wrapper_Qi4I4L .button_Qi4I4L:hover { background-color: color-mix(in oklab, var(--m3e-on-s) 8%, var(--m3e-s-highest)) !important; }
+.wrapper_Qi4I4L .button_Qi4I4L:active { border-radius: 4px !important; }
+.wrapper_Qi4I4L > :first-child .button_Qi4I4L:active { border-radius: 999px 4px 4px 999px !important; }
+.wrapper_Qi4I4L > :last-child .button_Qi4I4L:active { border-radius: 4px 999px 999px 4px !important; }
+
+/* tooltips: a raised tonal surface in the look's own colours (not M3's inverse white), rounded, no arrow */
+.tooltip_3_v8qp, .tooltip_ZDdyhE {
+  background-color: var(--m3e-s-bright) !important;
+  color: var(--m3e-on-s) !important;
+  border-radius: 10px !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.4) !important;
+  font-weight: 600;
+}
+.tooltip_3_v8qp *, .tooltip_ZDdyhE * { color: inherit !important; }
+.tooltipPointer_3_v8qp, .tooltipPointerBg_3_v8qp, .caretIcon_ZDdyhE { display: none !important; }
+
+/* popouts & modals: dialog corner 28 */
+[role="dialog"] > [class*="root_"],
+[class*="userPopoutOuter_"],
+[class*="userProfileOuter_"],
+.container_dvN-MP {
+  border-radius: 28px !important;
+}
+
+/* inputs: filled field look */
+input[class*="input_"], [class*="inputWrapper_"] input { border-radius: 14px; }
+[class*="searchBar_"] { border-radius: 999px !important; }
+
+/* ════════════════════════════════════════════════════════════════
+   SETTINGS — nav as pills
+   ════════════════════════════════════════════════════════════════ */
+.side_6zZYhF .item_6zZYhF {
+  border-radius: 999px !important;
+  padding-inline: 14px !important;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+}
+.side_6zZYhF .item_6zZYhF.selected_6zZYhF {
+  background-color: var(--m3e-secondary-c) !important;
+  color: var(--m3e-on-secondary-c) !important;
+  font-weight: 700;
+}
+
+/* new settings modal nav */
+.item_xyJHva {
+  border-radius: 999px !important;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+}
+.item_xyJHva.active_xyJHva {
+  background-color: var(--m3e-secondary-c) !important;
+  color: var(--m3e-on-secondary-c) !important;
+}
+.item_xyJHva.active_xyJHva * { color: inherit !important; font-weight: 700; }
+
+/* ════════════════════════════════════════════════════════════════
+   SWITCHES — M3 switch: track 52×32, handle 16 off / 24 on / 28 pressed
+   ════════════════════════════════════════════════════════════════ */
+.switchIndicator_9AraPt {
+  position: relative;
+  width: 52px !important;
+  height: 32px !important;
+  border: none !important;
+  border-radius: 16px !important;
+  background-color: var(--m3e-s-highest) !important;
+  box-shadow: inset 0 0 0 2px var(--m3e-outline);
+  transition: background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast), box-shadow var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+}
+.switchIndicator_9AraPt .thumb_9AraPt { opacity: 0 !important; }
+.switchIndicator_9AraPt::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--m3e-outline);
+  translate: -50% -50%;
+  transition: left var(--m3e-dur-fast) var(--m3e-spring-fast), width var(--m3e-dur-fast) var(--m3e-spring-fast),
+              height var(--m3e-dur-fast) var(--m3e-spring-fast), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+}
+.container_9AraPt:has(input:checked) .switchIndicator_9AraPt {
+  background-color: var(--m3e-primary) !important;
+  box-shadow: none;
+}
+.container_9AraPt:has(input:checked) .switchIndicator_9AraPt::after {
+  left: 36px; width: 24px; height: 24px; background-color: var(--m3e-on-primary);
+}
+.container_9AraPt:active .switchIndicator_9AraPt::after { width: 28px; height: 28px; }
+.container_9AraPt:has(input:disabled) { opacity: 0.38; }

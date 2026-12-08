@@ -1,0 +1,46 @@
+/**
+ * @name M3E Discord (source — build with theme/build.mjs)
+ * @author monishbl
+ * @version 2.0.0
+ * @description Material 3 Expressive for Discord: tonal islands, morphing shapes, spring motion, message bubbles.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,1..1000,0..100&family=Google+Sans+Code:wght@300..800&display=swap');
+
+/* ════════════════════════════════════════════════════════════════
+   SETTINGS — change these
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  --m3e-bubbles: on;          /* on: message bubbles · off: classic flat messages */
+  --m3e-accent: auto;         /* auto: the look's own accent · any colour (#5865f2, #e0a3ff, …): every accent role is built
+                                 from its hue at fixed, contrast-checked lightness, so text always stays readable */
+  --m3e-shapes: on;           /* on: server icons / avatars use the M3E shape library · off: circles */
+  --m3e-chatbar: floating;    /* floating: pill chat bar island · inline */
+  --m3e-mine: right;          /* right: your messages sit on the right (needs userId in theme/config.json) · left */
+  --m3e-motion: expressive;   /* expressive: presses swell and bounce, panels rise in (iRice's Material look) · calm: no bounce */
+  --m3e-titlebar: 0;          /* title bar height in steps: 0 hidden (the top edge is one --gap) · 3 Discord's full bar · anything between, e.g. 1.5 */
+  --m3e-wincontrols: on;      /* on: minimise / maximise / close at the top right · off: use your window manager */
+
+}
+body {
+  --gap: 8px;                 /* space between islands */
+  --m3e-island-radius: 28px;  /* corner of the big panels (M3 extraLarge) */
+  --m3e-bubble-max: 80%;      /* widest a bubble gets (share of the column) */
+  --m3e-chat-max: 1280px;     /* the message column is centred at this width (none = full width); the chat bar spans the island */
+}
+
+/* ════════════════════════════════════════════════════════════════
+   GENERATED: shapes, springs, loader keyframes
+   ════════════════════════════════════════════════════════════════ */
+$shapes
+$springs
+$loaderframes
+
+@property --m3e-bubbles { syntax: 'on | off'; inherits: false; initial-value: on; }
+@property --m3e-accent { syntax: '<color> | auto'; inherits: true; initial-value: auto; }
+@property --m3e-shapes { syntax: 'on | off'; inherits: false; initial-value: on; }
+@property --m3e-chatbar { syntax: 'floating | inline'; inherits: false; initial-value: floating; }
+@property --m3e-motion { syntax: 'calm | expressive'; inherits: false; initial-value: expressive; }
+@property --m3e-mine { syntax: 'right | left'; inherits: false; initial-value: right; }
+@property --m3e-titlebar { syntax: '<number> | on | off'; inherits: true; initial-value: 0; }  /* (on / off: the old switch, = 3 / 0) */
+@property --m3e-wincontrols { syntax: 'on | off'; inherits: false; initial-value: on; }

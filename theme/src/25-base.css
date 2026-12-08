@@ -1,0 +1,69 @@
+/* ════════════════════════════════════════════════════════════════
+   BASE — sizes, fonts, shape scale
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  container-name: root;            /* every `@container root style(…)` flag in the theme reads from here */
+  --custom-guild-list-padding: 12px;
+}
+body {
+  --guildbar-avatar-size: 40px;    /* Discord draws icons in a fixed 40×40 foreignObject; bigger gets cut */
+  --custom-guild-list-width: calc(var(--guildbar-avatar-size) + var(--custom-guild-list-padding) * 2);
+  --custom-channel-header-height: calc(var(--guildbar-avatar-size) + var(--space-xs));
+  --chatbar-height: 56px;
+  --custom-channel-textarea-text-area-height: var(--chatbar-height);
+
+  /* Discord's radius tokens on the M3 shape scale */
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: var(--m3e-island-radius);
+  --radius-xl: 32px;
+  --radius-xxl: 48px;
+  --elevation-low: none;
+  --elevation-medium: none;
+  --elevation-high: none;
+
+  --font-primary: 'Google Sans Flex', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif;
+  --font-display: 'Google Sans Flex', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif;
+  --font-headline: var(--font-display);
+  --font-code: 'Google Sans Code', 'gg mono', 'Source Code Pro', Consolas, monospace;
+}
+.app_QbT-Jy, #app-mount, body { background: transparent !important; }
+
+:is(div, span, code, a)::selection { background: var(--m3e-primary-c); color: var(--m3e-on-primary-c); }
+
+/* scrollbars: thin rounded */
+[class*="scroller"]::-webkit-scrollbar-thumb,
+[class*="Scroller"]::-webkit-scrollbar-thumb {
+  border-radius: 999px !important;
+  background-color: var(--m3e-s-bright) !important;
+  border: 3px solid transparent !important;
+  background-clip: padding-box !important;
+}
+
+/* status dots: Discord paints these as fixed SVG fills */
+rect[fill='#45a366'], path[fill='#45a366'] { fill: var(--m3e-online); }
+rect[fill='#ffc04e'] { fill: var(--m3e-idle); }
+rect[fill='#da3e44'] { fill: var(--m3e-dnd); }
+rect[fill='#9147ff'] { fill: var(--m3e-streaming); }
+rect[fill='#84858d'] { fill: var(--m3e-text-4); }
+
+/* type: Google Sans Flex, rounder + wider where it's emphasized */
+:root { --m3e-round: "ROND" 100; }
+body, input, textarea, button, select { font-feature-settings: "ss02" on; }
+h1, h2, h3,
+[class*="title_"] h1,
+.headerText_2i8Bfm .username_2i8Bfm,
+.name_yOdhm_,
+.markup_ku1OHH h1, .markup_ku1OHH h2, .markup_ku1OHH h3 {
+  font-variation-settings: var(--m3e-round);
+}
+
+/* respect reduce-motion everywhere */
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}

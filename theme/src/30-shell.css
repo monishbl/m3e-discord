@@ -1,0 +1,128 @@
+/* ════════════════════════════════════════════════════════════════
+   SHELL — tonal islands on a near-black canvas, --gap between them
+   Rail and channel list share Discord's sidebar box; the user panel floats over its bottom; every page keeps one
+   --gap on its right and bottom. Layout approach informed by refact0r's Midnight (MIT).
+   ════════════════════════════════════════════════════════════════ */
+.bg_Fd0FEH { background: var(--m3e-canvas) !important; }
+
+/* every island: one surface, one corner, no border */
+.sidebarList_pog62O,
+.panels_pog62O,
+.chat_z_gUBg > .subtitleContainer_z_gUBg,
+.messagesWrapper_8AE1Qq,
+.container_86es0b,
+.content_z_gUBg > .membersWrap_86es0b,
+.container_zrUwGA > .container_ybUK7Z,           /* friends header */
+.container_nMe-a6 > .container_ybUK7Z,           /* message requests header */
+.container_nMe-a6 > .content_z_gUBg,
+.homeWrapper_8iSxT3 > .container_ybUK7Z,         /* nitro header */
+.container_FrbQJp > .container_ybUK7Z,           /* thread / voice-chat header */
+.container_UU236g > .container_ybUK7Z,
+.peopleColumn_zrUwGA,
+.nowPlayingColumn_zrUwGA,
+.mainPageScroller_IRnLy8,                        /* nitro */
+.headerBar_tSk_LE, .scroller_jkJlMe,             /* quests */
+.shop_Mqg79R,
+.searchResultsWrap_QHVbp3,
+.container_BkGrJJ,                               /* forum */
+.chat_UU236g,                                    /* new thread */
+.container_I4BhVZ,                               /* discovery */
+.callContainer_hbKzX7, .callContainer_DwQMm_,    /* voice, stage */
+.chat_z_gUBg > .header_zjGJlN, .chat_z_gUBg > .scrollerBase_tqapBM,   /* server members page */
+.chat_z_gUBg > .header_xTP3zy, .chat_z_gUBg > .container_xTP3zy,      /* channels & roles */
+.container_rhYbEd > .toolbar_rhYbEd, .container_rhYbEd > .contentContainer_rhYbEd,  /* boosts */
+.container_dvN-MP {                              /* popout modals */
+  background-color: var(--m3e-s-low);
+  border: none !important;
+  border-radius: var(--m3e-island-radius);
+  box-sizing: border-box;
+}
+
+/* ── left column ── */
+.sidebar_pog62O { margin: 0 var(--gap) var(--gap) var(--gap); }
+.wrapper_5dqHTG { mask: none; }
+.sidebar_pog62O::after { display: none; }
+.guilds_pog62O { margin: 0 var(--gap) calc(var(--custom-app-panels-height, 0px) + var(--gap)) 0; background: transparent !important; }
+.guilds_pog62O + div:not(.sidebarList_pog62O) { width: 100% !important; }   /* BetterFolders */
+.scroller_5dqHTG { padding-block: var(--custom-guild-list-padding) !important; }
+.folderGroup_RTMSuZ, .listItem_rwEpIL { width: var(--custom-guild-list-width); }
+.unreadMentionsIndicatorTop_5dqHTG, .unreadMentionsIndicatorBottom_5dqHTG {
+  width: var(--custom-guild-list-width); padding: calc(var(--custom-guild-list-padding) / 2);
+}
+.sidebarList_pog62O { margin-bottom: calc(var(--custom-app-panels-height, 0px) + var(--gap)); overflow: hidden; }
+.container_H5ozaj { padding-bottom: 0; background: none; }
+.header_XH4OpX, .privateChannels_u88IQl, .scroller_Bce46W { background: none; }
+.scroller_ysO7Gy, .scroller_Bce46W { margin-bottom: 0; }
+.bottom_t1P8Sn, .unreadBottom_ysO7Gy { bottom: 0; }
+/* server banners fill the island's top */
+.bannerImage_XH4OpX, .bannerImg_XH4OpX { width: 100%; }
+.bannerVisible_XH4OpX .headerEllipseBackdrop_XH4OpX { display: none; }
+.headerGlass_XH4OpX { inset: 0 0 auto 0; width: auto; border-radius: var(--m3e-island-radius) var(--m3e-island-radius) 0 0; }
+.panels_pog62O { bottom: 0; left: 0; width: 100%; overflow: hidden; }
+.container_g6VwXp .container_AFi54G { inset: 0 auto auto 0; width: 100%; height: 100%; border-radius: var(--m3e-island-radius); }  /* nameplate */
+.listeningAlong_Zar2Rk { border-top: none !important; }
+
+/* ── pages ── */
+.page_pog62O, .container_zrUwGA { padding: 0 var(--gap) var(--gap) 0; border: none !important; background: none; }
+.page_pog62O > .chat_z_gUBg, .page_pog62O > .container_zrUwGA { padding: 0; background: none !important; }
+.page_pog62O > .container_rhYbEd { background: none !important; }
+.chat_z_gUBg { border: none !important; background: none; }
+.subtitleContainer_z_gUBg { margin-bottom: var(--gap); }
+.chat_z_gUBg > .subtitleContainer_z_gUBg,
+.subtitleContainer_z_gUBg .title_z_gUBg.container_ybUK7Z { height: var(--custom-channel-header-height); }
+.title_z_gUBg { border: none; background: none !important; margin-bottom: 0; }
+.subtitleContainer_z_gUBg .followButton_z_gUBg { padding-block: 0; }
+#app-mount .container_ybUK7Z:not(.title_z_gUBg) { margin-bottom: var(--gap); }
+.title_z_gUBg h1 { font-size: 18px; font-weight: 650; font-variation-settings: "ROND" 100, "wdth" 108; }
+.page_pog62O > div > .chat_z_gUBg > .content_z_gUBg { border-left: none; }
+
+/* messages and the chat bar are two separate islands */
+.chatContent_z_gUBg { background: none; border: none; border-radius: 0; overflow: hidden; }
+.messagesWrapper_8AE1Qq { overflow: hidden; }
+.scrollerSpacer_8AE1Qq { height: calc(26px + var(--space-xs)); }
+.scroller_8AE1Qq::-webkit-scrollbar-track { margin-bottom: 26px; }
+
+/* member list / profile / search: right-hand islands */
+.container_86es0b, .content_z_gUBg > .membersWrap_86es0b { margin-left: var(--gap); overflow: hidden; height: auto; min-width: fit-content; }
+.members_86es0b, .member_86es0b { background: none; }
+.searchResultsWrap_QHVbp3 { margin-left: var(--gap); }
+.aside_HbUF2J { padding: 0; background: none; }
+.aside_HbUF2J .user-profile-sidebar { margin-left: var(--gap); box-shadow: none; background-position: center; background-size: cover; }
+.outer_P1YEjQ, .inner_P1YEjQ { border-radius: var(--m3e-island-radius) !important; }
+.root_NxZlvf { background: none; }
+#user-profile-editing-panel.isExpanded_s3DB6Y + .outer_P1YEjQ { border-radius: 0 var(--m3e-island-radius) var(--m3e-island-radius) 0 !important; }
+.sidebarContainer_MLLsfk { margin-inline-start: var(--gap); }   /* mod view */
+
+/* friends, nitro, quests, shop, discovery */
+.tabBody_zrUwGA { border: none !important; background: none; }
+.nowPlayingColumn_zrUwGA { margin-left: var(--gap); }
+.container_GNEh_C, .scroller_GNEh_C { background: none; border: none; }
+.homeWrapper_8iSxT3, .applicationStore_6U3jXZ, .container_ZTJWQo { border: none; background: none; }
+.shop_Mqg79R { overflow: hidden; height: auto; }
+.shop_XBXDcd { margin-top: calc(var(--custom-channel-header-height) * -1 - 16px); }
+.container_I4BhVZ { overflow: hidden; }
+.backdrop_Y0eJLL { background-color: var(--m3e-s-low); }
+
+/* threads, voice, popouts */
+.container_FrbQJp, .channelChatWrapper_hbKzX7, .container_UU236g, .wrapper_hbKzX7 { border: none; background: none; }
+.chat_fjXxyy::before, .chat_UU236g::before { display: none; }
+.resizeHandle_FrbQJp { background: transparent; }
+.page_pog62O > div > .chatLayerWrapper_FrbQJp { margin: 0 var(--gap) var(--gap) 0; height: calc(100% - var(--gap)); }
+.container_FrbQJp { padding-left: calc(var(--gap) - var(--chat-resize-handle-width)); }
+.wrapper_hbKzX7.fullScreen_hbKzX7 { margin: var(--gap) 0 0 var(--gap); width: calc(100% - var(--gap)); height: calc(100% - var(--gap)); }
+.wrapper_hbKzX7.fullScreen_hbKzX7 + div + div .container_FrbQJp { margin-top: var(--gap); }
+.popout_9Aa-7R .content_9Aa-7R { margin: 0 var(--gap) var(--gap); }
+.popout_9Aa-7R .content_9Aa-7R:has(> div > .wrapper_hbKzX7.fullScreen_hbKzX7) { margin-left: 0; }
+#app-mount .popout_9Aa-7R { background-color: var(--m3e-canvas); }
+.titleBar_9Aa-7R { background: none; }
+.wrapper_hbKzX7 ~ .content_z_gUBg { padding-top: var(--gap); }
+#app-mount::backdrop { display: none; }
+
+/* settings (legacy full-screen view), notices, loading placeholders */
+.standardSidebarView_jnk11m, .contentRegion_jnk11m, .contentRegionScroller_jnk11m { background: none; }
+.notice_Q02kKo, .notice_6g5Jai { margin: 0 var(--gap) var(--gap) 0; height: 40px; border-radius: var(--radius-md); box-sizing: border-box; }
+.wrapper_oQjLgZ, .wrapper_oQjLgZ > .wrapper_oITdBA { background: none; }
+.barBase_j9Vvzj:not(.bottomBar_j9Vvzj) { top: 12px; left: 12px; right: 12px; padding: 0 8px; border-radius: var(--radius-sm); }
+.chatHeaderBar_rsucr8 { margin: 0 0 var(--gap); padding-left: 28px; border: none; border-radius: var(--m3e-island-radius); background-color: var(--m3e-s-low); }
+.chatHeaderBar_rsucr8::after { display: none; }
+#vc-spotify-player { background: none; }

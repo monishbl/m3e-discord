@@ -1,0 +1,26 @@
+/* ════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  body { --gap: 6px; --m3e-island-radius: 22px; --m3e-bubble-max: 100%; }
+  /* header: keep the channel name readable, let the search pill shrink */
+  .upperContainer_ybUK7Z .children_ybUK7Z { min-width: 110px !important; }
+  .upperContainer_ybUK7Z .toolbar_ybUK7Z { min-width: 0; }
+  .toolbar_ybUK7Z .search_bWCaDq { flex: 0 1 160px !important; min-width: 44px !important; }
+  .toolbar_ybUK7Z .search_bWCaDq > * { width: 100% !important; min-width: 0 !important; }
+  /* member list collapses into an avatar rail so the chat keeps its width */
+  .container_86es0b,
+  .container_86es0b .membersWrap_86es0b,
+  .container_86es0b .members_86es0b { width: 72px !important; min-width: 72px !important; }
+  .container_86es0b .member_86es0b.container_J1Adu_ { margin: 0 6px 2px !important; padding: 0 !important; }
+  .container_86es0b .member_86es0b .content_J1Adu_,
+  .container_86es0b [class*="container_g7esM5"],
+  .container_86es0b .membersGroupHeader_86es0b > :not(:first-child) { display: none !important; }
+  .container_86es0b .memberInner_Iy0c7A, .container_86es0b .layout_J1Adu_ { justify-content: center; padding: 6px 0 !important; }
+  .container_86es0b .avatar_J1Adu_ { margin: 0 !important; }
+  .container_86es0b .membersGroup_86es0b { font-size: 0 !important; height: 14px !important; padding: 8px 0 0 !important; }
+  .container_86es0b .membersGroup_86es0b * { display: none !important; }
+}
+@media (max-height: 640px) {
+  body { --chatbar-height: 48px; }
+}

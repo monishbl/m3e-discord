@@ -1,7 +1,7 @@
 // Build M3E Discord.
 //   node theme/build.mjs            -> dist/m3e-<variant>.theme.css for every variants/*.css (+ dist/dev.css for live injection)
 //   node theme/build.mjs --install  -> also writes them into ~/.config/Vencord/themes/, with your user ID from config.json
-// The source (src/theme.css) uses three macros the build expands:
+// The source (src/*.css, concatenated in name order) uses three macros the build expands:
 //   $shapes        -> :root { --m3e-shape-<name>[-r<deg>]: polygon(...) } for every shape referenced as var(--m3e-shape-…)
 //   $springs       -> :root { --m3e-spring-<name>: linear(...); --m3e-dur-<name>: <ms> }
 //   $loaderframes  -> @keyframes m3e-loader { … } (M3E loading indicator cycle)
@@ -61,7 +61,8 @@ function polygon(name, rot = 0) {
 }
 
 /* ---------- build ---------- */
-let src = fs.readFileSync(path.join(here, 'src/theme.css'), 'utf8');
+const parts = fs.readdirSync(path.join(here, 'src')).filter(f => f.endsWith('.css')).sort();   // numbered: order is the cascade
+let src = parts.map(f => fs.readFileSync(path.join(here, 'src', f), 'utf8').trimEnd()).join('\n\n') + '\n';
 const used = new Set([...src.matchAll(/--m3e-shape-([a-zA-Z0-9]+(?:-r-?\d+)?)/g)].map(m => m[1]));
 const shapeVars = [...used].sort().map(k => { const [, n, r] = k.match(/^([a-zA-Z0-9]+?)(?:-r(-?\d+))?$/); return `  --m3e-shape-${k}: ${polygon(n, +(r || 0))};`; }).join('\n');
 const springVars = Object.entries(SPRINGS).map(([n, [z, k]]) => { const s = spring(z, k); return `  --m3e-spring-${n}: ${s.css};\n  --m3e-dur-${n}: ${s.ms}ms;`; }).join('\n');
@@ -96,6 +97,6 @@ for (const vf of variants) {
   console.log(`built dist/${name} (${(css.length / 1024).toFixed(1)} KB)`);
   if (install) { fs.writeFileSync(path.join(themesDir, name), build(vf, personalMine)); console.log(`  installed ${name}${personalMine ? ' (with your user ID)' : ''}`); }
 }
-// dev.css: the midnight variant, personal, without Midnight's @import (inject on top of a running theme with tools/cdp.mjs)
-fs.writeFileSync(path.join(dist, 'dev.css'), build('midnight.css', personalMine).replace(/@import url\('https:\/\/refact0r[^\n]*\n/, ''));
+// dev.css: the midnight variant, personal (inject into a running Discord with tools/cdp.mjs css)
+fs.writeFileSync(path.join(dist, 'dev.css'), build('midnight.css', personalMine));
 console.log(`${used.size} shapes`);

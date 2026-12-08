@@ -1,0 +1,97 @@
+/* ════════════════════════════════════════════════════════════════
+   CHANNEL LIST — Expressive segmented lists
+   items 2 apart, group corners 16, inner 4; hover 12; selected 16
+   ════════════════════════════════════════════════════════════════ */
+.containerDefault_Wx6SnQ { padding-top: 0 !important; padding-bottom: 2px !important; }
+/* the lists end with the same breathing room as the island's sides */
+#channels, .scroller_Bce46W, .members_86es0b { padding-bottom: 8px !important; box-sizing: border-box; }
+/* the channel list is virtualised: Discord sizes the <ul> from its own row estimate and our taller rows spill past it,
+   so the scroller's padding lands inside the spill. A spacer after the last row is in flow, after wherever it ends. */
+#channels > ul::after { content: ""; display: block; height: 8px; }
+.wrapper_TNyK-N .link_TNyK-N {
+  min-height: 40px;
+  padding-inline: 10px 8px;
+  margin-inline: 4px;
+  border-radius: 4px;
+  background-color: var(--m3e-s);
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press),
+              background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast),
+              color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+}
+/* Discord lays links out as a row or a column; auto block margins centre the content vertically in both */
+.wrapper_TNyK-N .link_TNyK-N > * { margin-block: auto !important; }
+.wrapper_TNyK-N .link_TNyK-N > .linkBottom_TNyK-N { margin-block: 0 !important; }  /* voice channels: an (often empty) second row */
+/* group ends: first channel after a category / list start, last before the next category */
+:not(.containerDefault_Wx6SnQ) + .containerDefault_Wx6SnQ .link_TNyK-N,
+.containerDefault_Wx6SnQ:first-child .link_TNyK-N {
+  border-top-left-radius: 16px; border-top-right-radius: 16px;
+}
+.containerDefault_Wx6SnQ:not(:has(+ .containerDefault_Wx6SnQ)) .link_TNyK-N {
+  border-bottom-left-radius: 16px; border-bottom-right-radius: 16px;
+}
+.wrapper_TNyK-N:hover .link_TNyK-N { background-color: var(--m3e-s-high); }
+.wrapper_TNyK-N .link_TNyK-N:active { border-radius: 16px; }
+.wrapper_TNyK-N.modeSelected_TNyK-N .link_TNyK-N {
+  border-radius: 16px;
+  background-color: var(--m3e-primary-c) !important;
+}
+.wrapper_TNyK-N.modeSelected_TNyK-N .name_TNyK-N,
+.wrapper_TNyK-N.modeSelected_TNyK-N .icon_TNyK-N,
+.wrapper_TNyK-N.modeSelected_TNyK-N .children_TNyK-N svg {
+  color: var(--m3e-on-primary-c) !important;
+  font-weight: 700;
+}
+.wrapper_TNyK-N.modeUnreadImportant_TNyK-N .name_TNyK-N { font-weight: 700; color: var(--m3e-on-s); }
+.wrapper_TNyK-N.modeMuted_TNyK-N .link_TNyK-N { background-color: transparent; }
+.unread_TNyK-N { background: var(--m3e-on-s) !important; border-radius: 4px !important; }
+.wrapper_TNyK-N .numberBadge_TNyK-N, .wrapper_TNyK-N [class*="numberBadge_"] { font-weight: 800; }
+/* threads under a channel stay light */
+.typeThread_TNyK-N .link_TNyK-N { background-color: transparent; }
+
+/* categories: label-medium caps */
+.name_yOdhm_ {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.containerDefault_yOdhm_ { padding-top: 14px !important; }
+.containerDefault_yOdhm_ .icon_yOdhm_ { transition: rotate var(--m3e-dur-fast) var(--m3e-spring-fast) !important; }
+
+/* top-of-list rows (Events, Members, Boosts) */
+.sidebarList_pog62O [class*="containerDefault_"]:not(.containerDefault_Wx6SnQ):not(.containerDefault_yOdhm_) > div {
+  border-radius: 999px;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press);
+}
+
+/* DM list */
+.channel_zln_tS [class*="interactive_"] {
+  border-radius: 999px !important;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+}
+.channel_zln_tS [class*="selected_"][class*="interactive_"] {
+  background-color: var(--m3e-secondary-c) !important;
+  border-radius: 16px !important;
+}
+.channel_zln_tS [class*="selected_"] [class*="name_"] { color: var(--m3e-on-secondary-c) !important; }
+
+/* ════════════════════════════════════════════════════════════════
+   MEMBER LIST — segmented
+   ════════════════════════════════════════════════════════════════ */
+.member_86es0b.container_J1Adu_ {
+  margin: 0 8px 2px !important;
+  max-width: none !important;
+  background-color: var(--m3e-s);
+  border-radius: 4px !important;
+  overflow: hidden;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+}
+.member_86es0b .childContainer_J1Adu_ { border-radius: inherit !important; }
+.membersGroup_86es0b + .member_86es0b.container_J1Adu_ { border-top-left-radius: 16px !important; border-top-right-radius: 16px !important; }
+.member_86es0b.container_J1Adu_:not(:has(+ .member_86es0b)) { border-bottom-left-radius: 16px !important; border-bottom-right-radius: 16px !important; }
+.member_86es0b.container_J1Adu_:hover { background-color: var(--m3e-s-high); }
+.member_86es0b.container_J1Adu_:active { border-radius: 16px !important; }
+.member_86es0b.container_J1Adu_.selected_J1Adu_ { border-radius: 16px !important; background-color: var(--m3e-secondary-c); }
+.container_86es0b [class*="container_g7esM5"] { border-radius: 20px !important; margin-inline: 8px; }
+.membersGroup_86es0b { padding-top: 18px !important; }
+.membersGroup_86es0b h3, .membersGroupName_86es0b { font-weight: 700; letter-spacing: 0.06em; font-size: 11.5px; }

@@ -1,0 +1,193 @@
+/* ════════════════════════════════════════════════════════════════
+   MESSAGES — bubbles (cozy mode only; compact stays flat)
+   ════════════════════════════════════════════════════════════════ */
+@container root style(--m3e-bubbles: on) {
+  .cozy_2i8Bfm .messageContent_2i8Bfm:not(:empty) {
+    width: fit-content;
+    max-width: min(100%, var(--m3e-bubble-max));
+    box-sizing: border-box;
+    padding: 8px 14px 9px !important;
+    margin-left: 0 !important;
+    margin-top: 2px;
+    background-color: var(--m3e-s-high);
+    color: var(--m3e-on-s);
+    border-radius: 6px 22px 22px 6px;
+    overflow-wrap: anywhere;
+    transition: background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+  }
+  /* the last bubble of a group rounds off (flag set on the row, see --m3e-run-end below) */
+  @container style(--m3e-run-end: 1) {
+    .cozy_2i8Bfm .messageContent_2i8Bfm:not(:empty) { border-bottom-left-radius: 22px; }
+  }
+  .cozy_2i8Bfm:hover .messageContent_2i8Bfm:not(:empty) {
+    background-color: var(--m3e-s-highest);
+  }
+  /* messages that ping you */
+  .mentioned_SY_P2T .messageContent_2i8Bfm:not(:empty) {
+    background-color: color-mix(in oklab, var(--m3e-tertiary-c) 18%, var(--m3e-s-high)) !important;
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--m3e-tertiary) 65%, transparent);
+  }
+  /* emoji-only (jumbo) and system messages: no bubble */
+  .messageContent_2i8Bfm:has(> .emojiJumbo_lTEMT6),
+  .isSystemMessage_2i8Bfm .messageContent_2i8Bfm,
+  .systemMessage_SY_P2T .messageContent_2i8Bfm {
+    background: none !important;
+    box-shadow: none !important;
+    padding-inline: 0;
+  }
+  /* ephemeral ("only you can see this") */
+  .ephemeral_SY_P2T .messageContent_2i8Bfm:not(:empty) {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--m3e-outline-var);
+  }
+  /* the row itself no longer highlights; the bubble does */
+  .message_SY_P2T.mentioned_SY_P2T,
+  .message_SY_P2T.replying_SY_P2T,
+  .message_SY_P2T.selected_SY_P2T,
+  .message_SY_P2T:hover { background: transparent !important; }
+  /* a faint row highlight lives on the list row (li), which has no gaps inside it, so it never flickers
+     between bubbles; it stays on while that message's popout (react picker, menu) is open */
+  li.messageListItem_SY_P2T {
+    border-radius: 16px;
+    transition: background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+  }
+  li.messageListItem_SY_P2T:hover,
+  li.messageListItem_SY_P2T:has(> .selected_SY_P2T) {
+    background-color: color-mix(in oklab, var(--m3e-on-s) 4%, transparent);
+  }
+  .message_SY_P2T.mentioned_SY_P2T::before,
+  .message_SY_P2T.replying_SY_P2T::before { display: none; }
+  .message_SY_P2T.replying_SY_P2T .messageContent_2i8Bfm:not(:empty) {
+    box-shadow: inset 0 0 0 2px var(--m3e-primary);
+  }
+  /* editing a message: the editor becomes the bubble */
+  .cozy_2i8Bfm [class*="channelTextArea_"] { border-radius: 20px !important; }
+}
+
+/* ── the text space: one centred column (max-width + auto inline margins) ──
+   only the messages; the chat bar spans the same width as the messages island above it */
+.scrollerInner_8AE1Qq {
+  width: 100%;
+  max-width: var(--m3e-chat-max);
+  margin-inline: auto !important;
+  box-sizing: border-box;
+}
+
+/* ── your messages: right side, accent bubble, mirrored corners ──
+   The (long, unrolled) "is this mine?" selector runs ONCE per message row and only sets flags; everything inside reads
+   the flags with style queries. Putting the chain in front of every descendant rule cost ~250 ms per channel switch. */
+$mine { --m3e-own: 1; }
+/* uploads in progress: Discord draws them as bare div.cozy_ rows at the end of the list (no <li>, no message id, so the
+   "is this mine?" chain never sees them), and they are only ever yours */
+[data-list-id="chat-messages"] > div.cozy_2i8Bfm { --m3e-own: 1; }
+/* the upload card is its own surface: no bubble around it */
+[data-list-id="chat-messages"] > div.cozy_2i8Bfm .messageContent_2i8Bfm:has(> .fileWrapper_-9z-XO) { background: none !important; padding: 0 !important; box-shadow: none !important; }
+/* last row of a run: the next item is a new group, a divider or the end (type-based so :has invalidation stays cheap:
+   rows are <li>, dividers/spacer are <div>) */
+li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2T)) { --m3e-run-end: 1; }
+@container root style(--m3e-bubbles: on) and style(--m3e-mine: right) {
+  @container style(--m3e-own: 1) {
+    .message_SY_P2T { padding-right: 16px !important; }
+    .avatar_2i8Bfm, .avatarDecoration_2i8Bfm, .headerText_2i8Bfm { display: none !important; }
+    .header_2i8Bfm { text-align: right; justify-content: flex-end; }
+    .repliedMessage_2i8Bfm { margin-left: auto; justify-content: flex-end; }
+    .repliedMessage_2i8Bfm::before, .repliedMessageClickableSpine_2i8Bfm { display: none !important; }  /* the spine points at an avatar we hide */
+    .cozy_2i8Bfm .messageContent_2i8Bfm:not(:empty) {
+      margin-left: auto !important;
+      background-color: var(--m3e-primary-c);
+      color: var(--m3e-on-primary-c);
+      border-radius: 22px 6px 6px 22px;
+    }
+    .cozy_2i8Bfm.message_SY_P2T:hover .messageContent_2i8Bfm:not(:empty) {
+      background-color: color-mix(in oklab, var(--m3e-on-primary-c) 8%, var(--m3e-primary-c));
+    }
+    .messageContent_2i8Bfm a { color: inherit !important; text-decoration: underline; }
+    /* markdown (headings, bold, lists, quotes, -# small text) takes the bubble's ink, not Discord's light heading colour */
+    .messageContent_2i8Bfm :is(h1, h2, h3, strong, em, u, s, ul, ol, li, blockquote, small) { color: inherit !important; }
+    .messageContent_2i8Bfm code.inline { background: color-mix(in oklab, var(--m3e-on-primary-c) 14%, transparent) !important; color: inherit !important; }
+    .messageContent_2i8Bfm .timestamp_2i8Bfm, .messageContent_2i8Bfm [class*="edited_"] { color: inherit; opacity: 0.7; }
+    /* attachments, embeds, polls and reactions line up on the right too */
+    .container_YUQhib { display: flex !important; flex-direction: column; align-items: safe flex-end; }
+    .container_YUQhib > * { margin-left: auto; }   /* (no max-width here: it would replace Discord's own cap on media, which then fills the row) */
+    /* a narrow image (a tall screenshot) is an inline block inside Discord's fixed 550 px media box: push it to the box's
+       right end too (its own contents keep normal alignment) */
+    .visualMediaItemContainer_idVBIj { text-align: end; }
+    .visualMediaItemContainer_idVBIj > * { text-align: start; }
+    /* last bubble of your run rounds its bottom-right */
+    @container style(--m3e-run-end: 1) {
+      .cozy_2i8Bfm .messageContent_2i8Bfm:not(:empty) { border-bottom-right-radius: 22px; }
+    }
+  }
+}
+
+/* name / timestamp row */
+.cozy_2i8Bfm .header_2i8Bfm { margin-bottom: 2px; }
+.cozy_2i8Bfm .username_2i8Bfm {
+  font-weight: 650;
+  font-variation-settings: "ROND" 100, "wdth" 104;
+}
+.timestamp_2i8Bfm { font-size: 11.5px; }
+.edited_2i8Bfm { font-size: 11px; opacity: 0.7; }
+
+/* avatars: plain circles — per-message shape morphs were too expensive while scrolling */
+.cozy_2i8Bfm .avatar_2i8Bfm { border-radius: 50%; }
+
+/* replies: a quote chip above the bubble */
+.repliedMessage_2i8Bfm {
+  width: fit-content;
+  max-width: min(100%, var(--m3e-bubble-max));
+  padding: 4px 12px 4px 8px;
+  margin-bottom: 2px;
+  border-radius: 14px;
+  background-color: var(--m3e-s);
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press);
+}
+.repliedMessage_2i8Bfm::before { border-color: var(--m3e-outline-var) !important; border-top-left-radius: 10px !important; }
+.cozy_2i8Bfm .repliedMessage_2i8Bfm .repliedTextContent_2i8Bfm.messageContent_2i8Bfm:not(:empty) {
+  /* the quoted text reuses .messageContent_ — keep it plain text, not a bubble */
+  background: none !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important;
+  width: auto !important; max-width: none !important; box-shadow: none !important; color: var(--m3e-on-s-var) !important;
+}
+
+/* hover toolbar → small floating toolbar */
+.buttons_SY_P2T .buttonsInner_SY_P2T {
+  border-radius: 999px !important;
+  padding: 2px 4px;
+  background-color: var(--m3e-s-highest) !important;
+  border: none !important;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.5) !important;
+  animation: m3e-pop var(--m3e-dur-fast) var(--m3e-spring-fast);
+}
+.buttonsInner_SY_P2T [role="button"],
+.buttonsInner_SY_P2T button {
+  border-radius: 999px !important;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+}
+.buttonsInner_SY_P2T [role="button"]:active { border-radius: 8px !important; }
+@keyframes m3e-pop { from { scale: 0.85; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+/* unread "NEW" line + date chips */
+.divider_4TfzT5.isUnread_4TfzT5 { border-color: var(--m3e-error) !important; }
+.unreadPill_4TfzT5 {
+  background-color: var(--m3e-error) !important;
+  color: var(--m3e-on-error) !important;
+  border-radius: 999px !important;
+  padding: 0 8px !important;
+  font-weight: 800;
+}
+.unreadPillCap_4TfzT5 { display: none; }
+.divider_4TfzT5.hasContent_4TfzT5:not(.isUnread_4TfzT5) .content_4TfzT5 {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background-color: var(--m3e-s-high);
+  color: var(--m3e-on-s-var);
+  font-weight: 600;
+}
+
+/* rows: rounded, inset from the island edge; slim rounded unread / highlight markers */
+.message_SY_P2T, .flashOverlay_EajVQV { border-radius: var(--radius-md); margin-left: 6px; }
+.divider_4TfzT5 { border-width: 2px; border-radius: 2px; }
+.divider_4TfzT5 .content_4TfzT5 { margin-top: -2px; }
+.message_SY_P2T.mentioned_SY_P2T::before, .replying_SY_P2T::before, .ephemeral_SY_P2T::before {
+  width: 2px; border-radius: 2px; height: calc(100% - 24px); top: 12px; left: 6px;
+}

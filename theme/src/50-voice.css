@@ -1,0 +1,98 @@
+/* ════════════════════════════════════════════════════════════════
+   USER PANEL — connected button group, tonal toggles
+   ════════════════════════════════════════════════════════════════ */
+.panels_pog62O { overflow: hidden; }
+.container_g6VwXp { padding: 8px; }
+.accountPopoutButton_g6VwXp { border-radius: 999px !important; }
+.buttons_g6VwXp { gap: 2px; }
+.buttons_g6VwXp > button,
+.buttons_g6VwXp .audioButtonParent_gKpIZP {
+  background-color: var(--m3e-s-high) !important;
+  border-radius: 8px !important;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), min-width var(--m3e-dur-effects) var(--m3e-spring-effects), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+}
+.buttons_g6VwXp > button { min-width: 32px; }
+.buttons_g6VwXp > .audioButtonParent_gKpIZP { min-width: 49px; }
+.buttons_g6VwXp .audioButtonParent_gKpIZP > button { background: transparent !important; border-radius: inherit !important; }
+.buttons_g6VwXp > :first-child { border-top-left-radius: 18px !important; border-bottom-left-radius: 18px !important; }
+.buttons_g6VwXp > :last-child { border-top-right-radius: 18px !important; border-bottom-right-radius: 18px !important; }
+.buttons_g6VwXp > button:hover,
+.buttons_g6VwXp .audioButtonParent_gKpIZP:hover { background-color: var(--m3e-s-highest) !important; }
+.buttons_g6VwXp > :is(button, .audioButtonParent_gKpIZP):active { border-radius: 4px !important; }
+.buttons_g6VwXp > :first-child:active { border-radius: 18px 4px 4px 18px !important; }
+.buttons_g6VwXp > :last-child:active { border-radius: 4px 18px 18px 4px !important; }
+/* a toggled mic / headset / game: like a QS tile switching on, it expands
+   and rounds into a pill; switched off, it collapses back to its corners */
+.buttons_g6VwXp .audioButtonParent_gKpIZP:has(> [role="switch"][aria-checked="true"]),
+.buttons_g6VwXp > button[aria-checked="true"] {
+  background-color: var(--m3e-error-c) !important;
+  border-radius: 16px !important;
+}
+.buttons_g6VwXp > .audioButtonParent_gKpIZP:has(> [role="switch"][aria-checked="true"]) { min-width: 61px; }
+.buttons_g6VwXp > button[aria-checked="true"] { min-width: 44px; }
+/* pressed while on: a little squarer than the pill (×0.7), not square */
+.buttons_g6VwXp .audioButtonParent_gKpIZP:has(> [role="switch"][aria-checked="true"]):active,
+.buttons_g6VwXp > button[aria-checked="true"]:active { border-radius: 11px !important; }
+
+/* voice connected card: a connected button group. Discord wraps each button in its own element (so :first-child
+   is the wrapper's), paints the colour on an inner .buttonColor_ and marks "on" there, and lays them out in a grid;
+   flex lets the active one widen. */
+.wrapper_9U6LUN { padding-bottom: 4px; }
+.connection_9U6LUN { border-radius: 20px; }
+.actionButtons_9U6LUN { display: flex !important; gap: 2px !important; }
+.actionButtons_9U6LUN > * {
+  flex: 1 1 0; min-width: 0;
+  transition: flex-grow var(--m3e-dur-effects) var(--m3e-spring-effects);
+}
+.actionButtons_9U6LUN > :has(.buttonActive_9U6LUN), .actionButtons_9U6LUN > .buttonActive_9U6LUN { flex-grow: 1.6; }
+.actionButtons_9U6LUN .button_9U6LUN {
+  width: 100%;
+  border-radius: 8px !important;
+  background-color: var(--m3e-s-high) !important;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+}
+.actionButtons_9U6LUN .button_9U6LUN .buttonColor_9U6LUN { background: transparent !important; border: 0 !important; border-radius: inherit !important; color: inherit !important; }
+.actionButtons_9U6LUN .button_9U6LUN:hover { background-color: var(--m3e-s-highest) !important; }
+.actionButtons_9U6LUN > :first-child:is(.button_9U6LUN), .actionButtons_9U6LUN > :first-child .button_9U6LUN { border-radius: 20px 8px 8px 20px !important; }
+.actionButtons_9U6LUN > :last-child:is(.button_9U6LUN), .actionButtons_9U6LUN > :last-child .button_9U6LUN { border-radius: 8px 20px 20px 8px !important; }
+.actionButtons_9U6LUN .button_9U6LUN:active { border-radius: 4px !important; }
+.actionButtons_9U6LUN > :first-child:is(.button_9U6LUN):active, .actionButtons_9U6LUN > :first-child .button_9U6LUN:active { border-radius: 20px 4px 4px 20px !important; }
+.actionButtons_9U6LUN > :last-child:is(.button_9U6LUN):active, .actionButtons_9U6LUN > :last-child .button_9U6LUN:active { border-radius: 4px 20px 20px 4px !important; }
+/* on (camera, screen share, activity): expands into a secondary pill */
+.actionButtons_9U6LUN .button_9U6LUN:is(.buttonActive_9U6LUN, :has(> .buttonActive_9U6LUN)) {
+  background-color: var(--m3e-secondary-c) !important; color: var(--m3e-on-secondary-c) !important; border-radius: 20px !important;
+}
+.actionButtons_9U6LUN .button_9U6LUN:is(.buttonActive_9U6LUN, :has(> .buttonActive_9U6LUN)):active { border-radius: 14px !important; }
+
+/* ── DM / group calls above the chat ──
+   one island: nothing lighter behind its rounded corners, no line along the resize handle */
+.wrapper_hbKzX7:not(.fullScreen_hbKzX7) { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+.wrapper_hbKzX7:not(.fullScreen_hbKzX7) .callContainer_hbKzX7 { border: 0 !important; border-radius: var(--m3e-island-radius) !important; overflow: hidden; }
+.resizeHandle_hbKzX7 { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+/* dragged tall, the call still leaves the chat bar its room (more with a file attached) */
+/* (only when a chat really sits under the call, as in a DM. A server voice channel page has an empty box there and
+   must keep its full height in every mode, connected or not) */
+.chat_z_gUBg .wrapper_hbKzX7:not(.fullScreen_hbKzX7):has(~ .content_z_gUBg > .chatContent_z_gUBg) { max-height: calc(100% - 200px); }
+.chat_z_gUBg:has(.channelAttachmentArea_iH8bsl) .wrapper_hbKzX7:not(.fullScreen_hbKzX7):has(~ .content_z_gUBg > .chatContent_z_gUBg) { max-height: calc(100% - 400px); }
+.form_z_gUBg { flex-shrink: 0; }
+
+/* channel header toggles (members, threads, pins, inbox): off, a round icon
+   button; on, it expands into a secondary pill, as a QS tile does */
+.toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z {
+  min-width: 32px; height: 32px; margin: 0 !important; border-radius: 16px;
+  transition: min-width var(--m3e-dur-effects) var(--m3e-spring-effects), border-radius var(--m3e-dur-effects) var(--m3e-spring-effects),
+              scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast),
+              color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+}
+.toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:hover { background-color: color-mix(in oklab, var(--m3e-on-s) 8%, transparent); }
+.toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:active { border-radius: 8px; }
+.toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:is(.selected_ybUK7Z, [aria-expanded="true"]) {
+  min-width: 52px;
+  background-color: var(--m3e-secondary-c);
+  color: var(--m3e-on-secondary-c) !important;
+}
+.toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:is(.selected_ybUK7Z, [aria-expanded="true"]):hover {
+  background-color: color-mix(in oklab, var(--m3e-on-secondary-c) 8%, var(--m3e-secondary-c));
+}
+.toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:is(.selected_ybUK7Z, [aria-expanded="true"]):active { border-radius: 11px; }
+.toolbar_ybUK7Z .iconWrapper_ybUK7Z.clickable_ybUK7Z:is(.selected_ybUK7Z, [aria-expanded="true"]) svg { color: inherit !important; }

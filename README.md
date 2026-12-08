@@ -115,7 +115,7 @@ Discord renames its building blocks now and then, and a few pieces of the theme 
 <details>
 <summary><b>Will it slow my Discord down?</b></summary>
 <br>
-No: it's as quick as the theme it's built on. If your system asks for less motion, the animations politely stand down.
+It's a single stylesheet with nothing extra to download but its font. If your system asks for less motion, the animations politely stand down.
 </details>
 
 <details>
@@ -134,9 +134,9 @@ It's made for Vencord and Vesktop. BetterDiscord might be fine, but nobody's tri
 <summary><b>I want to tinker.</b></summary>
 <br>
 
-The theme lives in `theme/src/theme.css`, each look's tweaks are in `theme/variants/`, and `node theme/build.mjs` builds them all into `dist/`. Add `--install` to drop them straight into Vencord. Put your ID in `theme/config.json` (copy `config.example.json`) and you won't need the snippet.
+The theme lives in `theme/src/`, one file per area (colours, layout, title bar, messages and so on), each look's tweaks are in `theme/variants/`, and `node theme/build.mjs` builds them all into `dist/`. Add `--install` to drop them straight into Vencord. Put your ID in `theme/config.json` (copy `config.example.json`) and you won't need the snippet.
 
-To watch changes live, start Discord with `--remote-debugging-port=9222`. Then `node tools/cdp.mjs css dist/dev.css` puts your build on screen. The `tools/` folder also has a lag meter, a contrast checker, `accent-check.mjs`, which runs every possible accent colour through the theme and checks it stays readable, and `selcheck.mjs`, which asks Discord's own browser engine whether every selector in a build is valid. `mockups/` holds the early sketches this grew from.
+To watch changes live, start Discord with `--remote-debugging-port=9222`. Then `node tools/cdp.mjs css dist/dev.css` puts your build on screen. `node tools/check.mjs` walks Discord and checks the things that have broken before (put a few of your channel paths in `config.json` first). The `tools/` folder also has a lag meter, a contrast checker, `accent-check.mjs`, which runs every possible accent colour through the theme and checks it stays readable, and `selcheck.mjs`, which asks Discord's own browser engine whether every selector in a build is valid. `mockups/` holds the early sketches this grew from.
 </details>
 
 <br>
@@ -144,5 +144,5 @@ To watch changes live, start Discord with `--remote-debugging-port=9222`. Then `
 ---
 
 <sub>
-Made by <a href="https://github.com/monishbl">monishbl</a> · MIT license. Built on <a href="https://github.com/refact0r/midnight-discord">Midnight</a> by refact0r, which does a lot of the heavy lifting. Colours come from Google's Material colour tools; the font is Google Sans Flex. Not affiliated with Discord or Google. They just make nice things.
+Made by <a href="https://github.com/monishbl">monishbl</a> · MIT license. Colours and layout started from <a href="https://github.com/refact0r/midnight-discord">Midnight</a> by refact0r. Colours come from Google's Material colour tools; the font is Google Sans Flex. Not affiliated with Discord or Google. They just make nice things.
 </sub>

@@ -1,13 +1,11 @@
 /**
  * @name M3E Discord
- * @description Material 3 Expressive for Discord on refact0r's Midnight: tonal islands, shape morphs, spring motion, message bubbles. Midnight cyan on blue-grey night surfaces.
+ * @description Material 3 Expressive for Discord: tonal islands, shape morphs, spring motion, message bubbles. Cyan on blue-grey night surfaces.
  * @author monishbl
- * @version 1.1.0
+ * @version 2.0.0
  * @source https://github.com/monishbl/m3e-discord
  */
 
-/* Midnight provides the panel layout and its many per-screen fixes; this file restyles it. */
-@import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,1..1000,0..100&family=Google+Sans+Code:wght@300..800&display=swap');
 
 /* ════════════════════════════════════════════════════════════════
@@ -83,9 +81,9 @@ body {
 
 /* ════════════════════════════════════════════════════════════════
    COLOUR ROLES
-   Surfaces: Midnight's blue-grey (hue 220), pulled darker so islands
+   Surfaces: blue-grey (hue 220), pulled darker so islands
    float on the canvas. Accents: material-color-utilities "expressive"
-   scheme seeded from Midnight's accent oklch(70% .1 215).
+   scheme seeded from the accent oklch(70% .1 215).
    ════════════════════════════════════════════════════════════════ */
 body {
   --m3e-canvas: #08090c;
@@ -99,8 +97,8 @@ body {
   --m3e-outline: #6e788a;
   --m3e-outline-var: #353a46;
 
-  /* accents sit at Midnight's own depth (its accent is oklch(.75 .1 215)) with a little more colour: Material's
-     dark-scheme pastels (tone 80–90) read washed out on Midnight's surfaces */
+  /* accents sit at a deep tone (Midnight's accent is oklch(.75 .1 215)) with a little more colour: Material's
+     dark-scheme pastels (tone 80–90) read washed out on these surfaces */
   --m3e-primary: oklch(0.82 0.12 215);     --m3e-on-primary: oklch(0.24 0.05 215);
   --m3e-primary-c: oklch(0.75 0.13 215);   --m3e-on-primary-c: oklch(0.22 0.06 215);
   --m3e-secondary-c: oklch(0.35 0.06 215); --m3e-on-secondary-c: oklch(0.93 0.035 215);
@@ -117,38 +115,20 @@ body {
   --m3e-mention-fg: #e6f9ff;
   --m3e-state: 164 173 190;      /* r g b of the state-layer tint (hover/press overlays, hairlines) */
 
-  /* Midnight's inputs → our roles (Midnight maps these onto Discord's tokens) */
-  --text-0: var(--m3e-on-primary-c);
-  --text-1: #f1f4fa;
-  --text-2: #cdd4e1;
-  --text-3: #aeb6c6;
-  --text-4: #7b8598;
-  --text-5: #4a5161;
-  --bg-1: var(--m3e-s-bright);
-  --bg-2: var(--m3e-s-highest);
-  --bg-3: var(--m3e-s-high);
-  --bg-4: var(--m3e-s-low);
-  --hover: rgb(var(--m3e-state) / 0.08);
-  --active: rgb(var(--m3e-state) / 0.12);
-  --active-2: rgb(var(--m3e-state) / 0.16);
-  --message-hover: transparent;
-  --accent-1: var(--m3e-primary);
-  --accent-2: var(--m3e-primary-c);
-  --accent-3: var(--m3e-primary-c);
-  --accent-4: color-mix(in oklab, var(--m3e-primary-c), white 14%);
-  --accent-5: color-mix(in oklab, var(--m3e-primary-c), black 10%);
-  --accent-new: var(--m3e-error);
-  --mention: transparent;
-  --mention-hover: transparent;
-  --reply: transparent;
-  --reply-hover: transparent;
-  --online: #5bc4a3;
-  --idle: #c9ab56;
-  --dnd: var(--m3e-error);
-  --border-light: transparent;
-  --border: rgb(var(--m3e-state) / 0.12);
-  --border-hover: transparent;
-  --button-border: transparent;
+  /* text ramp, states and status */
+  --m3e-text-1: #f1f4fa;
+  --m3e-text-2: #cdd4e1;
+  --m3e-text-3: #aeb6c6;
+  --m3e-text-4: #7b8598;
+  --m3e-text-5: #4a5161;
+  --m3e-hover: rgb(var(--m3e-state) / 0.08);
+  --m3e-active: rgb(var(--m3e-state) / 0.12);
+  --m3e-active-2: rgb(var(--m3e-state) / 0.16);
+  --m3e-border: rgb(var(--m3e-state) / 0.12);
+  --m3e-online: #5bc4a3;
+  --m3e-idle: #c9ab56;
+  --m3e-dnd: var(--m3e-error);
+  --m3e-streaming: #b48ead;
 }
 /* ── a custom accent: --m3e-accent: #hex ──
    Material's way: the seed gives the hue (and how colourful it may get); each role keeps its own fixed
@@ -183,17 +163,332 @@ body {
   }
 }
 
+/* ════════════════════════════════════════════════════════════════
+   DISCORD'S COLOUR TOKENS → OUR ROLES
+   Discord colours itself through these variables; mapping them here themes every screen (including ones this theme
+   never restyles) without touching its class names. Tokens not listed keep Discord's own values: brand artwork,
+   quests, badges for shop rarities, code syntax, charts.
+   (:not(#_) lifts specificity above Discord's theme classes without !important.)
+   ════════════════════════════════════════════════════════════════ */
+body:not(#_),
+.theme-dark:not(.custom-user-profile-theme):not(#_),
+.theme-midnight:not(.custom-user-profile-theme):not(#_) {
+  --app-frame-background: var(--m3e-canvas);
+  --app-frame-border: transparent;
+  --app-message-embed-secondary-text: var(--m3e-text-3);
+  --background-accent: var(--m3e-s-high);
+  --background-base-low: var(--m3e-s-low);
+  --background-base-lower: var(--m3e-s-low);
+  --background-base-lowest: var(--m3e-canvas);
+  --background-brand: var(--m3e-primary-c);
+  --background-code: var(--m3e-code-bg);
+  --background-feedback-critical: color-mix(in oklab, var(--m3e-error) 16%, transparent);
+  --background-feedback-info: color-mix(in oklab, var(--m3e-primary) 16%, transparent);
+  --background-feedback-mod-critical: color-mix(in oklab, var(--m3e-error) 24%, transparent);
+  --background-feedback-mod-info: color-mix(in oklab, var(--m3e-primary) 24%, transparent);
+  --background-feedback-mod-positive: color-mix(in oklab, var(--m3e-online) 24%, transparent);
+  --background-feedback-mod-warning: color-mix(in oklab, var(--m3e-idle) 24%, transparent);
+  --background-feedback-notification: var(--m3e-error);
+  --background-feedback-positive: color-mix(in oklab, var(--m3e-online) 16%, transparent);
+  --background-feedback-warning: color-mix(in oklab, var(--m3e-idle) 16%, transparent);
+  --background-mod-muted: var(--m3e-hover);
+  --background-mod-normal: var(--m3e-s-high);
+  --background-mod-strong: var(--m3e-s-highest);
+  --background-mod-subtle: var(--m3e-hover);
+  --background-scrim: rgb(0 0 0 / 0.68);
+  --background-scrim-lightbox: rgb(0 0 0 / 0.9);
+  --background-secondary-alt: var(--m3e-s);
+  --background-surface-high: var(--m3e-s-high);
+  --background-surface-higher: var(--m3e-s-highest);
+  --background-surface-highest: var(--m3e-s-highest);
+  --badge-expressive-background: var(--m3e-primary-c);
+  --badge-expressive-text: var(--m3e-on-primary-c);
+  --badge-notification-background: var(--m3e-error);
+  --badge-notification-text: var(--m3e-on-error);
+  --badge-primary-background: var(--m3e-primary-c);
+  --badge-primary-text: var(--m3e-on-primary-c);
+  --badge-secondary-background: var(--m3e-s-highest);
+  --badge-secondary-text: var(--m3e-on-s);
+  --border-feedback-critical: color-mix(in oklab, var(--m3e-error) 50%, transparent);
+  --border-feedback-info: color-mix(in oklab, var(--m3e-primary) 50%, transparent);
+  --border-feedback-positive: color-mix(in oklab, var(--m3e-online) 50%, transparent);
+  --border-feedback-warning: color-mix(in oklab, var(--m3e-idle) 50%, transparent);
+  --border-focus: var(--m3e-primary);
+  --border-muted: var(--m3e-border);
+  --border-normal: var(--m3e-border);
+  --border-strong: var(--m3e-outline-var);
+  --border-subtle: var(--m3e-border);
+  --card-background-default: var(--m3e-s-high);
+  --card-border-default: transparent;
+  --card-primary-pressed-bg: var(--m3e-s-highest);
+  --card-secondary-bg: var(--m3e-s);
+  --card-secondary-pressed-bg: var(--m3e-s-high);
+  --channel-background-default: var(--m3e-s-low);
+  --channel-icon: var(--m3e-text-4);
+  --channel-text-area-placeholder: var(--m3e-text-4);
+  --channels-default: var(--m3e-text-4);
+  --channeltextarea-background: var(--m3e-s-high);
+  --chat-background: var(--m3e-s-low);
+  --chat-background-default: var(--m3e-s-high);
+  --chat-border: transparent;
+  --chat-text-muted: var(--m3e-text-4);
+  --checkbox-background-active: var(--m3e-s-highest);
+  --checkbox-background-default: var(--m3e-s-high);
+  --checkbox-background-hover: var(--m3e-s-highest);
+  --checkbox-background-selected-default: var(--m3e-primary);
+  --checkbox-background-selected-hover: var(--m3e-primary);
+  --checkbox-border-active: var(--m3e-on-s-var);
+  --checkbox-border-default: var(--m3e-outline);
+  --checkbox-border-hover: var(--m3e-on-s-var);
+  --checkbox-border-selected-default: transparent;
+  --checkbox-border-selected-hover: transparent;
+  --checkbox-icon-active: var(--m3e-on-primary);
+  --control-brand-foreground: var(--m3e-primary);
+  --control-brand-foreground-new: var(--m3e-primary);
+  --control-connected-background-active: color-mix(in oklab, var(--m3e-on-primary-c) 14%, var(--m3e-primary-c));
+  --control-connected-background-default: var(--m3e-primary-c);
+  --control-connected-background-hover: color-mix(in oklab, var(--m3e-on-primary-c) 8%, var(--m3e-primary-c));
+  --control-connected-border-active: transparent;
+  --control-connected-border-default: transparent;
+  --control-connected-border-hover: transparent;
+  --control-connected-icon-active: var(--m3e-on-primary-c);
+  --control-connected-icon-default: var(--m3e-on-primary-c);
+  --control-connected-icon-hover: var(--m3e-on-primary-c);
+  --control-connected-text-active: var(--m3e-on-primary-c);
+  --control-connected-text-default: var(--m3e-on-primary-c);
+  --control-connected-text-hover: var(--m3e-on-primary-c);
+  --control-critical-primary-background-active: var(--m3e-error-c);
+  --control-critical-primary-background-default: var(--m3e-error-c);
+  --control-critical-primary-background-hover: var(--m3e-error-c);
+  --control-critical-primary-border-active: transparent;
+  --control-critical-primary-border-default: transparent;
+  --control-critical-primary-border-hover: transparent;
+  --control-critical-primary-icon-active: var(--m3e-on-error-c);
+  --control-critical-primary-icon-default: var(--m3e-on-error-c);
+  --control-critical-primary-icon-hover: var(--m3e-on-error-c);
+  --control-critical-primary-text-active: var(--m3e-on-error-c);
+  --control-critical-primary-text-default: var(--m3e-on-error-c);
+  --control-critical-primary-text-hover: var(--m3e-on-error-c);
+  --control-critical-secondary-background-active: var(--m3e-s-bright);
+  --control-critical-secondary-background-default: var(--m3e-s-highest);
+  --control-critical-secondary-background-hover: var(--m3e-s-bright);
+  --control-critical-secondary-border-active: transparent;
+  --control-critical-secondary-border-default: transparent;
+  --control-critical-secondary-border-hover: transparent;
+  --control-critical-secondary-icon-active: var(--m3e-error);
+  --control-critical-secondary-icon-default: var(--m3e-error);
+  --control-critical-secondary-icon-hover: var(--m3e-error);
+  --control-critical-secondary-text-active: var(--m3e-error);
+  --control-critical-secondary-text-default: var(--m3e-error);
+  --control-critical-secondary-text-hover: var(--m3e-error);
+  --control-expressive-background-active: var(--m3e-text-3);
+  --control-expressive-background-default: var(--m3e-on-s);
+  --control-expressive-background-hover: var(--m3e-text-2);
+  --control-expressive-border-active: transparent;
+  --control-expressive-border-default: transparent;
+  --control-expressive-border-hover: transparent;
+  --control-expressive-icon-active: var(--m3e-s-low);
+  --control-expressive-icon-default: var(--m3e-s-low);
+  --control-expressive-icon-hover: var(--m3e-s-low);
+  --control-expressive-text-active: var(--m3e-s-low);
+  --control-expressive-text-default: var(--m3e-s-low);
+  --control-expressive-text-hover: var(--m3e-s-low);
+  --control-icon-only-background-active: var(--m3e-active);
+  --control-icon-only-background-hover: var(--m3e-hover);
+  --control-icon-only-border-active: transparent;
+  --control-icon-only-border-hover: transparent;
+  --control-icon-only-icon-active: var(--m3e-on-s);
+  --control-icon-only-icon-default: var(--m3e-text-4);
+  --control-icon-only-icon-hover: var(--m3e-on-s);
+  --control-overlay-primary-background-active: #d5d8e0;
+  --control-overlay-primary-background-default: #fff;
+  --control-overlay-primary-background-hover: #e8eaf0;
+  --control-overlay-primary-border-active: transparent;
+  --control-overlay-primary-border-default: transparent;
+  --control-overlay-primary-border-hover: transparent;
+  --control-overlay-primary-icon-active: #14161b;
+  --control-overlay-primary-icon-default: #14161b;
+  --control-overlay-primary-icon-hover: #14161b;
+  --control-overlay-primary-text-active: #14161b;
+  --control-overlay-primary-text-default: #14161b;
+  --control-overlay-primary-text-hover: #14161b;
+  --control-overlay-secondary-background-active: rgb(0 0 0 / 0.4);
+  --control-overlay-secondary-background-default: rgb(0 0 0 / 0.5);
+  --control-overlay-secondary-background-hover: rgb(0 0 0 / 0.65);
+  --control-overlay-secondary-border-active: transparent;
+  --control-overlay-secondary-border-default: transparent;
+  --control-overlay-secondary-border-hover: transparent;
+  --control-overlay-secondary-icon-active: #fff;
+  --control-overlay-secondary-icon-default: #fff;
+  --control-overlay-secondary-icon-hover: #fff;
+  --control-overlay-secondary-text-active: #fff;
+  --control-overlay-secondary-text-default: #fff;
+  --control-overlay-secondary-text-hover: #fff;
+  --control-primary-background-active: color-mix(in oklab, var(--m3e-on-primary-c) 14%, var(--m3e-primary-c));
+  --control-primary-background-default: var(--m3e-primary-c);
+  --control-primary-background-hover: color-mix(in oklab, var(--m3e-on-primary-c) 8%, var(--m3e-primary-c));
+  --control-primary-border-active: transparent;
+  --control-primary-border-default: transparent;
+  --control-primary-border-hover: transparent;
+  --control-primary-icon-active: var(--m3e-on-primary-c);
+  --control-primary-icon-default: var(--m3e-on-primary-c);
+  --control-primary-icon-hover: var(--m3e-on-primary-c);
+  --control-primary-text-active: var(--m3e-on-primary-c);
+  --control-primary-text-default: var(--m3e-on-primary-c);
+  --control-primary-text-hover: var(--m3e-on-primary-c);
+  --control-secondary-background-active: var(--m3e-s-bright);
+  --control-secondary-background-default: var(--m3e-s-highest);
+  --control-secondary-background-hover: var(--m3e-s-bright);
+  --control-secondary-border-active: transparent;
+  --control-secondary-border-default: transparent;
+  --control-secondary-border-hover: transparent;
+  --control-secondary-icon-active: var(--m3e-on-s);
+  --control-secondary-icon-default: var(--m3e-on-s);
+  --control-secondary-icon-hover: var(--m3e-on-s);
+  --control-secondary-text-active: var(--m3e-on-s);
+  --control-secondary-text-default: var(--m3e-on-s);
+  --control-secondary-text-hover: var(--m3e-on-s);
+  --icon-brand: var(--m3e-primary);
+  --icon-default: var(--m3e-text-3);
+  --icon-feedback-critical: var(--m3e-error);
+  --icon-feedback-info: var(--m3e-primary);
+  --icon-feedback-notification: var(--m3e-error);
+  --icon-feedback-positive: var(--m3e-online);
+  --icon-feedback-warning: var(--m3e-idle);
+  --icon-link: var(--m3e-primary);
+  --icon-muted: var(--m3e-text-4);
+  --icon-status-dnd: var(--m3e-dnd);
+  --icon-status-idle: var(--m3e-idle);
+  --icon-status-offline: var(--m3e-text-4);
+  --icon-status-online: var(--m3e-online);
+  --icon-strong: var(--m3e-text-1);
+  --icon-subtle: var(--m3e-text-3);
+  --icon-voice-connected: var(--m3e-online);
+  --icon-voice-disconnected: var(--m3e-error);
+  --icon-voice-muted: var(--m3e-error);
+  --icon-voice-speaking: var(--m3e-online);
+  --input-background-default: var(--m3e-s-high);
+  --input-background-error-default: var(--m3e-s-high);
+  --input-border-active: var(--m3e-primary);
+  --input-border-default: transparent;
+  --input-border-error-default: var(--m3e-error);
+  --input-border-hover: var(--m3e-outline-var);
+  --input-border-readonly: transparent;
+  --input-icon-default: var(--m3e-text-3);
+  --input-placeholder-text-default: var(--m3e-text-4);
+  --input-text-default: var(--m3e-on-s);
+  --input-text-error-default: var(--m3e-error);
+  --interactive-accent-background-active: var(--m3e-primary-c);
+  --interactive-accent-background-default: var(--m3e-primary-c);
+  --interactive-accent-background-hover: var(--m3e-primary);
+  --interactive-accent-background-selected: var(--m3e-primary-c);
+  --interactive-background-active: var(--m3e-active-2);
+  --interactive-background-default: transparent;
+  --interactive-background-hover: var(--m3e-hover);
+  --interactive-background-selected: var(--m3e-active);
+  --interactive-icon-active: var(--m3e-text-1);
+  --interactive-icon-default: var(--m3e-text-4);
+  --interactive-icon-hover: var(--m3e-text-2);
+  --interactive-muted: var(--m3e-text-5);
+  --interactive-text-active: var(--m3e-text-1);
+  --interactive-text-default: var(--m3e-text-3);
+  --interactive-text-hover: var(--m3e-text-2);
+  --message-automod-background-default: color-mix(in oklab, var(--m3e-error) 10%, transparent);
+  --message-automod-background-hover: color-mix(in oklab, var(--m3e-error) 14%, transparent);
+  --message-background-hover: transparent;
+  --message-highlight-background-default: color-mix(in oklab, var(--m3e-primary) 12%, transparent);
+  --message-highlight-background-hover: color-mix(in oklab, var(--m3e-primary) 16%, transparent);
+  --message-mentioned-background-default: color-mix(in oklab, var(--m3e-tertiary) 10%, transparent);
+  --message-mentioned-background-hover: color-mix(in oklab, var(--m3e-tertiary) 14%, transparent);
+  --modal-background: var(--m3e-s-low);
+  --modal-footer-background: var(--m3e-s-low);
+  --radio-background-active: var(--m3e-s-highest);
+  --radio-background-default: var(--m3e-s-high);
+  --radio-background-hover: var(--m3e-s-highest);
+  --radio-background-selected-default: var(--m3e-primary);
+  --radio-background-selected-hover: var(--m3e-primary);
+  --radio-border-active: var(--m3e-on-s-var);
+  --radio-border-default: var(--m3e-outline);
+  --radio-border-hover: var(--m3e-on-s-var);
+  --radio-border-selected-default: transparent;
+  --radio-border-selected-hover: transparent;
+  --radio-thumb-background-active: var(--m3e-primary);
+  --reaction-background-active: var(--m3e-s-highest);
+  --reaction-background-default: var(--m3e-s-high);
+  --reaction-background-hover: var(--m3e-s-highest);
+  --reaction-background-reacted-default: var(--m3e-secondary-c);
+  --reaction-background-reacted-hover: var(--m3e-secondary-c);
+  --reaction-border-default: var(--m3e-outline-var);
+  --reaction-border-hover: var(--m3e-outline-var);
+  --reaction-text-default: var(--m3e-text-3);
+  --reaction-text-hover: var(--m3e-text-2);
+  --reaction-text-reacted-default: var(--m3e-on-secondary-c);
+  --scrollbar-auto-scrollbar-color-thumb: var(--m3e-s-bright);
+  --scrollbar-auto-scrollbar-color-track: transparent;
+  --scrollbar-auto-thumb: var(--m3e-s-bright);
+  --scrollbar-auto-track: transparent;
+  --scrollbar-thin-thumb: var(--m3e-s-bright);
+  --scrollbar-thin-track: transparent;
+  --spoiler-hidden-background: var(--m3e-s-highest);
+  --spoiler-hidden-background-hover: var(--m3e-s-bright);
+  --spoiler-revealed-background: var(--m3e-s-high);
+  --status-danger: var(--m3e-error);
+  --status-online: var(--m3e-online);
+  --status-positive: var(--m3e-online);
+  --status-positive-background: var(--m3e-online);
+  --status-positive-text: var(--m3e-on-online);
+  --status-speaking: var(--m3e-online);
+  --status-warning: var(--m3e-idle);
+  --status-warning-background: var(--m3e-idle);
+  --status-warning-text: #201a00;
+  --switch-background-default: var(--m3e-s-highest);
+  --switch-background-hover: var(--m3e-s-highest);
+  --switch-background-selected-default: var(--m3e-primary);
+  --switch-background-selected-hover: var(--m3e-primary);
+  --switch-border-default: var(--m3e-outline);
+  --switch-border-hover: var(--m3e-outline);
+  --switch-thumb-background-default: var(--m3e-outline);
+  --switch-thumb-background-selected-default: var(--m3e-on-primary);
+  --text-brand: var(--m3e-primary);
+  --text-default: var(--m3e-text-2);
+  --text-feedback-critical: var(--m3e-error);
+  --text-feedback-info: var(--m3e-primary);
+  --text-feedback-positive: var(--m3e-online);
+  --text-feedback-warning: var(--m3e-idle);
+  --text-link: var(--m3e-primary);
+  --text-muted: var(--m3e-text-4);
+  --text-status-dnd: var(--m3e-dnd);
+  --text-status-idle: var(--m3e-idle);
+  --text-status-offline: var(--m3e-text-4);
+  --text-status-online: var(--m3e-online);
+  --text-strong: var(--m3e-text-1);
+  --text-subtle: var(--m3e-text-3);
+  --text-voice-connected: var(--m3e-online);
+  --text-voice-disconnected: var(--m3e-error);
+  --text-voice-speaking: var(--m3e-online);
+  --textbox-markdown-syntax: var(--m3e-text-4);
+  --mention-background: color-mix(in oklab, var(--m3e-inverse-primary) 55%, transparent);
+  --mention-foreground: var(--m3e-mention-fg);
+  --background-message-highlight: color-mix(in oklab, var(--m3e-primary) 12%, transparent);
+  --brand-500: var(--m3e-primary-c);
+  --brand-560: var(--m3e-primary-c);
+  --brand-360: var(--m3e-primary);
+  --brand-experiment: var(--m3e-primary-c);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BASE — sizes, fonts, shape scale
+   ════════════════════════════════════════════════════════════════ */
+:root {
+  container-name: root;            /* every `@container root style(…)` flag in the theme reads from here */
+  --custom-guild-list-padding: 12px;
+}
 body {
-  /* Midnight knobs */
-  --font: 'Google Sans Flex';
-  --code-font: 'Google Sans Code';
-  --border-thickness: 0px;
-  --divider-thickness: 2px;
-  --animations: off;               /* Midnight's margin-slide hovers; we use shape/spring motion instead */
-  --custom-chatbar: separated;
+  --guildbar-avatar-size: 40px;    /* Discord draws icons in a fixed 40×40 foreignObject; bigger gets cut */
+  --custom-guild-list-width: calc(var(--guildbar-avatar-size) + var(--custom-guild-list-padding) * 2);
+  --custom-channel-header-height: calc(var(--guildbar-avatar-size) + var(--space-xs));
   --chatbar-height: 56px;
-  --guildbar-avatar-size: 40px;  /* Discord draws icons in a fixed 40×40 foreignObject; bigger gets cut */
-  --list-item-transition: var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+  --custom-channel-textarea-text-area-height: var(--chatbar-height);
 
   /* Discord's radius tokens on the M3 shape scale */
   --radius-xs: 6px;
@@ -202,19 +497,34 @@ body {
   --radius-lg: var(--m3e-island-radius);
   --radius-xl: 32px;
   --radius-xxl: 48px;
+  --elevation-low: none;
+  --elevation-medium: none;
+  --elevation-high: none;
 
-  /* everything that should follow the roles even where Midnight maps elsewhere */
-  --app-frame-background: var(--m3e-canvas);
-  --background-base-lowest: var(--m3e-canvas);
-  --mention-background: color-mix(in oklab, var(--m3e-inverse-primary) 55%, transparent);
-  --mention-foreground: var(--m3e-mention-fg);
-  --message-reacted-background-default: var(--m3e-secondary-c);
-  --message-reacted-text-default: var(--m3e-on-secondary-c);
-  --divider-color: var(--m3e-error);
+  --font-primary: 'Google Sans Flex', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif;
+  --font-display: 'Google Sans Flex', 'gg sans', 'Noto Sans', Helvetica, Arial, sans-serif;
+  --font-headline: var(--font-display);
+  --font-code: 'Google Sans Code', 'gg mono', 'Source Code Pro', Consolas, monospace;
 }
-.theme-dark:not(.custom-user-profile-theme):not(#m3e-x) {
-  --app-frame-background: var(--m3e-canvas);
+.app_QbT-Jy, #app-mount, body { background: transparent !important; }
+
+:is(div, span, code, a)::selection { background: var(--m3e-primary-c); color: var(--m3e-on-primary-c); }
+
+/* scrollbars: thin rounded */
+[class*="scroller"]::-webkit-scrollbar-thumb,
+[class*="Scroller"]::-webkit-scrollbar-thumb {
+  border-radius: 999px !important;
+  background-color: var(--m3e-s-bright) !important;
+  border: 3px solid transparent !important;
+  background-clip: padding-box !important;
 }
+
+/* status dots: Discord paints these as fixed SVG fills */
+rect[fill='#45a366'], path[fill='#45a366'] { fill: var(--m3e-online); }
+rect[fill='#ffc04e'] { fill: var(--m3e-idle); }
+rect[fill='#da3e44'] { fill: var(--m3e-dnd); }
+rect[fill='#9147ff'] { fill: var(--m3e-streaming); }
+rect[fill='#84858d'] { fill: var(--m3e-text-4); }
 
 /* type: Google Sans Flex, rounder + wider where it's emphasized */
 :root { --m3e-round: "ROND" 100; }
@@ -237,38 +547,217 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 }
 
 /* ════════════════════════════════════════════════════════════════
-   ISLANDS — no borders, tonal surfaces on a near-black canvas
+   SHELL — tonal islands on a near-black canvas, --gap between them
+   Rail and channel list share Discord's sidebar box; the user panel floats over its bottom; every page keeps one
+   --gap on its right and bottom. Layout approach informed by refact0r's Midnight (MIT).
    ════════════════════════════════════════════════════════════════ */
-.guilds_pog62O,
+.bg_Fd0FEH { background: var(--m3e-canvas) !important; }
+
+/* every island: one surface, one corner, no border */
 .sidebarList_pog62O,
 .panels_pog62O,
 .chat_z_gUBg > .subtitleContainer_z_gUBg,
-.chatContent_z_gUBg,
 .messagesWrapper_8AE1Qq,
 .container_86es0b,
-.container_dvN-MP {
+.content_z_gUBg > .membersWrap_86es0b,
+.container_zrUwGA > .container_ybUK7Z,           /* friends header */
+.container_nMe-a6 > .container_ybUK7Z,           /* message requests header */
+.container_nMe-a6 > .content_z_gUBg,
+.homeWrapper_8iSxT3 > .container_ybUK7Z,         /* nitro header */
+.container_FrbQJp > .container_ybUK7Z,           /* thread / voice-chat header */
+.container_UU236g > .container_ybUK7Z,
+.peopleColumn_zrUwGA,
+.nowPlayingColumn_zrUwGA,
+.mainPageScroller_IRnLy8,                        /* nitro */
+.headerBar_tSk_LE, .scroller_jkJlMe,             /* quests */
+.shop_Mqg79R,
+.searchResultsWrap_QHVbp3,
+.container_BkGrJJ,                               /* forum */
+.chat_UU236g,                                    /* new thread */
+.container_I4BhVZ,                               /* discovery */
+.callContainer_hbKzX7, .callContainer_DwQMm_,    /* voice, stage */
+.chat_z_gUBg > .header_zjGJlN, .chat_z_gUBg > .scrollerBase_tqapBM,   /* server members page */
+.chat_z_gUBg > .header_xTP3zy, .chat_z_gUBg > .container_xTP3zy,      /* channels & roles */
+.container_rhYbEd > .toolbar_rhYbEd, .container_rhYbEd > .contentContainer_rhYbEd,  /* boosts */
+.container_dvN-MP {                              /* popout modals */
+  background-color: var(--m3e-s-low);
   border: none !important;
   border-radius: var(--m3e-island-radius);
-}
-.guilds_pog62O { background: transparent !important; }
-.bg_Fd0FEH { background: var(--m3e-canvas) !important; }
-.sidebarList_pog62O { border-top: none !important; }
-
-/* chat title bar */
-.title_z_gUBg [class*="titleWrapper_"] h1,
-.title_z_gUBg h1 {
-  font-size: 18px;
-  font-weight: 650;
-  font-variation-settings: "ROND" 100, "wdth" 108;
+  box-sizing: border-box;
 }
 
-/* scrollbars: thin rounded */
-[class*="scroller"]::-webkit-scrollbar-thumb,
-[class*="Scroller"]::-webkit-scrollbar-thumb {
-  border-radius: 999px !important;
-  background-color: var(--m3e-s-bright) !important;
-  border: 3px solid transparent !important;
-  background-clip: padding-box !important;
+/* ── left column ── */
+.sidebar_pog62O { margin: 0 var(--gap) var(--gap) var(--gap); }
+.wrapper_5dqHTG { mask: none; }
+.sidebar_pog62O::after { display: none; }
+.guilds_pog62O { margin: 0 var(--gap) calc(var(--custom-app-panels-height, 0px) + var(--gap)) 0; background: transparent !important; }
+.guilds_pog62O + div:not(.sidebarList_pog62O) { width: 100% !important; }   /* BetterFolders */
+.scroller_5dqHTG { padding-block: var(--custom-guild-list-padding) !important; }
+.folderGroup_RTMSuZ, .listItem_rwEpIL { width: var(--custom-guild-list-width); }
+.unreadMentionsIndicatorTop_5dqHTG, .unreadMentionsIndicatorBottom_5dqHTG {
+  width: var(--custom-guild-list-width); padding: calc(var(--custom-guild-list-padding) / 2);
+}
+.sidebarList_pog62O { margin-bottom: calc(var(--custom-app-panels-height, 0px) + var(--gap)); overflow: hidden; }
+.container_H5ozaj { padding-bottom: 0; background: none; }
+.header_XH4OpX, .privateChannels_u88IQl, .scroller_Bce46W { background: none; }
+.scroller_ysO7Gy, .scroller_Bce46W { margin-bottom: 0; }
+.bottom_t1P8Sn, .unreadBottom_ysO7Gy { bottom: 0; }
+/* server banners fill the island's top */
+.bannerImage_XH4OpX, .bannerImg_XH4OpX { width: 100%; }
+.bannerVisible_XH4OpX .headerEllipseBackdrop_XH4OpX { display: none; }
+.headerGlass_XH4OpX { inset: 0 0 auto 0; width: auto; border-radius: var(--m3e-island-radius) var(--m3e-island-radius) 0 0; }
+.panels_pog62O { bottom: 0; left: 0; width: 100%; overflow: hidden; }
+.container_g6VwXp .container_AFi54G { inset: 0 auto auto 0; width: 100%; height: 100%; border-radius: var(--m3e-island-radius); }  /* nameplate */
+.listeningAlong_Zar2Rk { border-top: none !important; }
+
+/* ── pages ── */
+.page_pog62O, .container_zrUwGA { padding: 0 var(--gap) var(--gap) 0; border: none !important; background: none; }
+.page_pog62O > .chat_z_gUBg, .page_pog62O > .container_zrUwGA { padding: 0; background: none !important; }
+.page_pog62O > .container_rhYbEd { background: none !important; }
+.chat_z_gUBg { border: none !important; background: none; }
+.subtitleContainer_z_gUBg { margin-bottom: var(--gap); }
+.chat_z_gUBg > .subtitleContainer_z_gUBg,
+.subtitleContainer_z_gUBg .title_z_gUBg.container_ybUK7Z { height: var(--custom-channel-header-height); }
+.title_z_gUBg { border: none; background: none !important; margin-bottom: 0; }
+.subtitleContainer_z_gUBg .followButton_z_gUBg { padding-block: 0; }
+#app-mount .container_ybUK7Z:not(.title_z_gUBg) { margin-bottom: var(--gap); }
+.title_z_gUBg h1 { font-size: 18px; font-weight: 650; font-variation-settings: "ROND" 100, "wdth" 108; }
+.page_pog62O > div > .chat_z_gUBg > .content_z_gUBg { border-left: none; }
+
+/* messages and the chat bar are two separate islands */
+.chatContent_z_gUBg { background: none; border: none; border-radius: 0; overflow: hidden; }
+.messagesWrapper_8AE1Qq { overflow: hidden; }
+.scrollerSpacer_8AE1Qq { height: calc(26px + var(--space-xs)); }
+.scroller_8AE1Qq::-webkit-scrollbar-track { margin-bottom: 26px; }
+
+/* member list / profile / search: right-hand islands */
+.container_86es0b, .content_z_gUBg > .membersWrap_86es0b { margin-left: var(--gap); overflow: hidden; height: auto; min-width: fit-content; }
+.members_86es0b, .member_86es0b { background: none; }
+.searchResultsWrap_QHVbp3 { margin-left: var(--gap); }
+.aside_HbUF2J { padding: 0; background: none; }
+.aside_HbUF2J .user-profile-sidebar { margin-left: var(--gap); box-shadow: none; background-position: center; background-size: cover; }
+.outer_P1YEjQ, .inner_P1YEjQ { border-radius: var(--m3e-island-radius) !important; }
+.root_NxZlvf { background: none; }
+#user-profile-editing-panel.isExpanded_s3DB6Y + .outer_P1YEjQ { border-radius: 0 var(--m3e-island-radius) var(--m3e-island-radius) 0 !important; }
+.sidebarContainer_MLLsfk { margin-inline-start: var(--gap); }   /* mod view */
+
+/* friends, nitro, quests, shop, discovery */
+.tabBody_zrUwGA { border: none !important; background: none; }
+.nowPlayingColumn_zrUwGA { margin-left: var(--gap); }
+.container_GNEh_C, .scroller_GNEh_C { background: none; border: none; }
+.homeWrapper_8iSxT3, .applicationStore_6U3jXZ, .container_ZTJWQo { border: none; background: none; }
+.shop_Mqg79R { overflow: hidden; height: auto; }
+.shop_XBXDcd { margin-top: calc(var(--custom-channel-header-height) * -1 - 16px); }
+.container_I4BhVZ { overflow: hidden; }
+.backdrop_Y0eJLL { background-color: var(--m3e-s-low); }
+
+/* threads, voice, popouts */
+.container_FrbQJp, .channelChatWrapper_hbKzX7, .container_UU236g, .wrapper_hbKzX7 { border: none; background: none; }
+.chat_fjXxyy::before, .chat_UU236g::before { display: none; }
+.resizeHandle_FrbQJp { background: transparent; }
+.page_pog62O > div > .chatLayerWrapper_FrbQJp { margin: 0 var(--gap) var(--gap) 0; height: calc(100% - var(--gap)); }
+.container_FrbQJp { padding-left: calc(var(--gap) - var(--chat-resize-handle-width)); }
+.wrapper_hbKzX7.fullScreen_hbKzX7 { margin: var(--gap) 0 0 var(--gap); width: calc(100% - var(--gap)); height: calc(100% - var(--gap)); }
+.wrapper_hbKzX7.fullScreen_hbKzX7 + div + div .container_FrbQJp { margin-top: var(--gap); }
+.popout_9Aa-7R .content_9Aa-7R { margin: 0 var(--gap) var(--gap); }
+.popout_9Aa-7R .content_9Aa-7R:has(> div > .wrapper_hbKzX7.fullScreen_hbKzX7) { margin-left: 0; }
+#app-mount .popout_9Aa-7R { background-color: var(--m3e-canvas); }
+.titleBar_9Aa-7R { background: none; }
+.wrapper_hbKzX7 ~ .content_z_gUBg { padding-top: var(--gap); }
+#app-mount::backdrop { display: none; }
+
+/* settings (legacy full-screen view), notices, loading placeholders */
+.standardSidebarView_jnk11m, .contentRegion_jnk11m, .contentRegionScroller_jnk11m { background: none; }
+.notice_Q02kKo, .notice_6g5Jai { margin: 0 var(--gap) var(--gap) 0; height: 40px; border-radius: var(--radius-md); box-sizing: border-box; }
+.wrapper_oQjLgZ, .wrapper_oQjLgZ > .wrapper_oITdBA { background: none; }
+.barBase_j9Vvzj:not(.bottomBar_j9Vvzj) { top: 12px; left: 12px; right: 12px; padding: 0 8px; border-radius: var(--radius-sm); }
+.chatHeaderBar_rsucr8 { margin: 0 0 var(--gap); padding-left: 28px; border: none; border-radius: var(--m3e-island-radius); background-color: var(--m3e-s-low); }
+.chatHeaderBar_rsucr8::after { display: none; }
+#vc-spotify-player { background: none; }
+
+/* ════════════════════════════════════════════════════════════════
+   TITLE BAR — flags --m3e-titlebar (height step 0…3) and --m3e-wincontrols
+   The bar shrinks to a drag strip and its buttons (inbox, window controls) sit in the page header's right end;
+   the header reserves --top-bar-right-margin for them.
+   ════════════════════════════════════════════════════════════════ */
+body { --m3e-tb: var(--m3e-titlebar); }
+@container root style(--m3e-titlebar: off) { body { --m3e-tb: 0; } }
+@container root style(--m3e-titlebar: on) { body { --m3e-tb: 3; } }
+body {
+  --m3e-tb-height: calc(var(--gap) + (32px - var(--gap)) * clamp(0, var(--m3e-tb), 3) / 3);
+  --custom-app-top-bar-height: var(--m3e-tb-height) !important;
+  --top-bar-height: var(--m3e-tb-height) !important;
+  --m3e-dot: 14px;
+  --m3e-dots-pad: calc(var(--gap) - var(--m3e-dot) / 2 + 1px);
+  --m3e-dots-width: calc(var(--m3e-dot) * 6 + var(--m3e-dots-pad) + var(--space-xs) * 2);
+}
+@container root style(--m3e-wincontrols: off) { body { --m3e-dots-width: 0px; } }
+
+/* the bar's own title and arrows are only whole at full height */
+@container root (not style(--m3e-titlebar: 3)) and (not style(--m3e-titlebar: on)) {
+  .bar_3zSH5d > :not(.trailing_3zSH5d) { visibility: hidden; }
+}
+.bar_3zSH5d .backForwardButtons_nS9Yqn { opacity: 0; pointer-events: none; }
+.title_3zSH5d, .trailing_3zSH5d > a[href='https://support.discord.com'] { display: none; }
+
+.trailing_3zSH5d {
+  position: absolute;
+  top: calc(var(--top-bar-height) + (var(--custom-channel-header-height) - 32px) / 2);
+  right: var(--gap);
+  height: 32px;
+  gap: var(--space-xs);
+  padding-right: var(--space-xs);
+  z-index: 1000;
+}
+.popout_9Aa-7R .trailing_3zSH5d { z-index: 1100; }
+.trailing_3zSH5d > div:not(.winButtons_3zSH5d), .trailing_3zSH5d div.clickable_fErCLM {
+  width: 32px !important; height: 32px !important; display: flex; justify-content: center; align-items: center;
+}
+.trailing_3zSH5d > div:not(.winButtons_3zSH5d) svg { width: 20px; height: 20px; }
+
+/* how many bar buttons the header has to leave room for */
+.base_pog62O:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(1)) { --button-count: 1; }
+.base_pog62O:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(2)) { --button-count: 2; }
+.base_pog62O:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(3)) { --button-count: 3; }
+.base_pog62O:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(4)) { --button-count: 4; }
+.base_pog62O:has(> .bar_3zSH5d > .trailing_3zSH5d > div:not(.winButtons_3zSH5d):nth-of-type(5)) { --button-count: 5; }
+.base_pog62O { --top-bar-right-margin: calc((32px + var(--space-xs)) * var(--button-count, 0)); }
+.base_pog62O:has(> .bar_3zSH5d > .trailing_3zSH5d > .winButtons_3zSH5d) {
+  --top-bar-right-margin: calc((32px + var(--space-xs)) * var(--button-count, 0) + var(--m3e-dots-width));
+}
+.popout_9Aa-7R:has(> .titleBar_9Aa-7R) { --top-bar-right-margin: var(--m3e-dots-width); }
+.toolbar_ybUK7Z, .navBarContent_jHfUxk, .headerBarContent_tSk_LE { padding-right: var(--top-bar-right-margin); }
+.headerBar_Y0eJLL { padding-right: calc(var(--top-bar-right-margin) + var(--space-sm)); }
+.searchFloating_B1ffsk { right: calc(var(--top-bar-right-margin) + var(--space-sm)); }
+.inviteToolbar_zrUwGA { padding-right: 0; }
+/* side chats and voice sidebars end the header themselves */
+.page_pog62O:has(> div > .chatLayerWrapper_FrbQJp) .chat_z_gUBg.threadSidebarOpen_z_gUBg .toolbar_ybUK7Z,
+.video_hbKzX7.sidebarOpen_hbKzX7 .toolbar_ybUK7Z { padding-right: 0; }
+.chat_z_gUBg > .layerContainer_VVADeK { z-index: 999; }
+.base_pog62O:has(> :is(.notice_Q02kKo, .notice_6g5Jai)) > .bar_3zSH5d > .trailing_3zSH5d {
+  top: calc(var(--top-bar-height) + 8px + 40px + var(--gap));
+}
+#app-mount, .modal__F9ieB { --custom-viewport-padding: calc(var(--space-40) + var(--custom-app-top-bar-height)); }
+.layerContainer_VVADeK .carouselModal_7QK1F9 { margin-top: var(--custom-viewport-padding); }
+
+/* window controls: three status-coloured dots */
+.winButtons_3zSH5d { gap: 0; padding: 0 var(--m3e-dots-pad) 0 0; }
+.winButtons_3zSH5d::before { height: 16px; width: var(--space-xs); margin: 0; box-sizing: border-box; }
+.winButton_3zSH5d { background: none !important; width: calc(var(--m3e-dot) * 2); height: calc(var(--m3e-dot) * 2); }
+.winButton_3zSH5d > svg { display: none; }
+.winButton_3zSH5d::after { content: ''; display: block; width: var(--m3e-dot); height: var(--m3e-dot); border-radius: 50%; }
+.winButton_3zSH5d:hover::after { filter: brightness(0.75); }
+.winButton_3zSH5d:active::after { scale: 0.9; }
+.winButtonMinMax_3zSH5d:nth-child(1)::after { background-color: var(--m3e-idle); }
+.winButtonMinMax_3zSH5d:nth-child(2)::after { background-color: var(--m3e-online); }
+.winButtonClose_3zSH5d::after { background-color: var(--m3e-dnd); }
+
+@container root style(--m3e-wincontrols: off) {
+  .winButtons_3zSH5d { display: none !important; }
+}
+@container root (style(--m3e-titlebar: 0) or style(--m3e-titlebar: off)) and style(--m3e-wincontrols: off) {
+  .bar_3zSH5d { display: none !important; }
+  .base_pog62O { --top-bar-right-margin: 0px !important; }
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -306,10 +795,10 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
   /* add-server / discover: soft outline glyphs on a tonal shape */
   .listItem_rwEpIL .circleIconButton_g8YUxD {
     background-color: var(--m3e-s-low) !important;
-    color: var(--online);
+    color: var(--m3e-online);
   }
   [data-list-item-id="guildsnav___create-join-button"]:hover {
-    background-color: var(--online) !important; color: var(--m3e-on-online) !important;
+    background-color: var(--m3e-online) !important; color: var(--m3e-on-online) !important;
   }
   [data-list-item-id="guildsnav___guild-discover-button"]:hover {
     background-color: var(--m3e-primary-c) !important; color: var(--m3e-on-primary-c) !important;
@@ -333,7 +822,7 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 }
 .folderIconWrapper_RTMSuZ, .folderButton_RTMSuZ { color: var(--m3e-tertiary); }
 
-/* unread/mention counts: the error scheme's own on-colour (Midnight's --text-0 is the primary on-colour) */
+/* unread/mention counts: the error scheme's own on-colour (not the accent's) */
 .numberBadge_lMvXrQ { color: var(--m3e-on-error) !important; }
 
 /* badges sit on the canvas */
@@ -342,6 +831,21 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
   box-shadow: 0 0 0 3px var(--m3e-canvas);
   font-weight: 800;
 }
+
+/* the side pill sits in the rail's padding */
+.item__o8_Xq { margin-left: calc((var(--custom-guild-list-padding) - 4px) / 2); }
+
+/* home button: a crescent for the night theme (drawn here, no external asset) */
+.wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR > svg { display: none; }
+.wrapper_JJ-hgR[data-list-item-id='guildsnav___home'] > .childWrapper_JJ-hgR::before {
+  content: ''; position: absolute; width: 58%; height: 58%;
+  background: var(--m3e-on-s-var);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.3 2a10 10 0 1 0 9.6 13.2.8.8 0 0 0-1-1 8 8 0 0 1-9.6-10 .8.8 0 0 0-1-2.2z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: rotate var(--m3e-dur-fast) var(--m3e-spring-fast), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast);
+}
+.wrapper_JJ-hgR[data-list-item-id='guildsnav___home']:hover > .childWrapper_JJ-hgR::before { background: var(--m3e-on-s); }
+.wrapper_JJ-hgR[data-list-item-id='guildsnav___home'].selected_JJ-hgR > .childWrapper_JJ-hgR::before { background: var(--m3e-on-primary-c); rotate: -360deg; }
+.wrapper_JJ-hgR[data-list-item-id='guildsnav___home'].selected_JJ-hgR > .childWrapper_JJ-hgR { background-color: var(--m3e-primary-c); }
 
 /* ════════════════════════════════════════════════════════════════
    CHANNEL LIST — Expressive segmented lists
@@ -421,6 +925,27 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 .channel_zln_tS [class*="selected_"] [class*="name_"] { color: var(--m3e-on-secondary-c) !important; }
 
 /* ════════════════════════════════════════════════════════════════
+   MEMBER LIST — segmented
+   ════════════════════════════════════════════════════════════════ */
+.member_86es0b.container_J1Adu_ {
+  margin: 0 8px 2px !important;
+  max-width: none !important;
+  background-color: var(--m3e-s);
+  border-radius: 4px !important;
+  overflow: hidden;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+}
+.member_86es0b .childContainer_J1Adu_ { border-radius: inherit !important; }
+.membersGroup_86es0b + .member_86es0b.container_J1Adu_ { border-top-left-radius: 16px !important; border-top-right-radius: 16px !important; }
+.member_86es0b.container_J1Adu_:not(:has(+ .member_86es0b)) { border-bottom-left-radius: 16px !important; border-bottom-right-radius: 16px !important; }
+.member_86es0b.container_J1Adu_:hover { background-color: var(--m3e-s-high); }
+.member_86es0b.container_J1Adu_:active { border-radius: 16px !important; }
+.member_86es0b.container_J1Adu_.selected_J1Adu_ { border-radius: 16px !important; background-color: var(--m3e-secondary-c); }
+.container_86es0b [class*="container_g7esM5"] { border-radius: 20px !important; margin-inline: 8px; }
+.membersGroup_86es0b { padding-top: 18px !important; }
+.membersGroup_86es0b h3, .membersGroupName_86es0b { font-weight: 700; letter-spacing: 0.06em; font-size: 11.5px; }
+
+/* ════════════════════════════════════════════════════════════════
    USER PANEL — connected button group, tonal toggles
    ════════════════════════════════════════════════════════════════ */
 .panels_pog62O { overflow: hidden; }
@@ -485,6 +1010,18 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
   background-color: var(--m3e-secondary-c) !important; color: var(--m3e-on-secondary-c) !important; border-radius: 20px !important;
 }
 .actionButtons_9U6LUN .button_9U6LUN:is(.buttonActive_9U6LUN, :has(> .buttonActive_9U6LUN)):active { border-radius: 14px !important; }
+
+/* ── DM / group calls above the chat ──
+   one island: nothing lighter behind its rounded corners, no line along the resize handle */
+.wrapper_hbKzX7:not(.fullScreen_hbKzX7) { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+.wrapper_hbKzX7:not(.fullScreen_hbKzX7) .callContainer_hbKzX7 { border: 0 !important; border-radius: var(--m3e-island-radius) !important; overflow: hidden; }
+.resizeHandle_hbKzX7 { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+/* dragged tall, the call still leaves the chat bar its room (more with a file attached) */
+/* (only when a chat really sits under the call, as in a DM. A server voice channel page has an empty box there and
+   must keep its full height in every mode, connected or not) */
+.chat_z_gUBg .wrapper_hbKzX7:not(.fullScreen_hbKzX7):has(~ .content_z_gUBg > .chatContent_z_gUBg) { max-height: calc(100% - 200px); }
+.chat_z_gUBg:has(.channelAttachmentArea_iH8bsl) .wrapper_hbKzX7:not(.fullScreen_hbKzX7):has(~ .content_z_gUBg > .chatContent_z_gUBg) { max-height: calc(100% - 400px); }
+.form_z_gUBg { flex-shrink: 0; }
 
 /* channel header toggles (members, threads, pins, inbox): off, a round icon
    button; on, it expands into a secondary pill, as a QS tile does */
@@ -573,33 +1110,6 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
   .cozy_2i8Bfm [class*="channelTextArea_"] { border-radius: 20px !important; }
 }
 
-/* ── title bar and window controls (flags: --m3e-titlebar, --m3e-wincontrols) ──
-   Midnight already moves the bar's buttons (inbox, window controls) into the
-   channel header's right end and pads the header for them; these only shrink
-   the bar or take the controls out. */
-/* height: one --gap at 0 (still a strip to drag the window by, matching the other edges) up to Discord's 32 px at 3 */
-body { --m3e-tb: var(--m3e-titlebar); }
-@container root style(--m3e-titlebar: off) { body { --m3e-tb: 0; } }
-@container root style(--m3e-titlebar: on) { body { --m3e-tb: 3; } }
-body {
-  --m3e-tb-height: calc(var(--gap) + (32px - var(--gap)) * clamp(0, var(--m3e-tb), 3) / 3);
-  --custom-app-top-bar-height: var(--m3e-tb-height) !important;
-  --top-bar-height: var(--m3e-tb-height) !important;
-}
-/* below full height the bar's own title and arrows would be clipped: only its buttons (moved into the header) stay */
-@container root (not style(--m3e-titlebar: 3)) and (not style(--m3e-titlebar: on)) {
-  .bar_3zSH5d > :not(.trailing_3zSH5d) { visibility: hidden; }
-}
-@container root style(--m3e-wincontrols: off) {
-  .winButtons_3zSH5d { display: none !important; }
-  /* the header keeps room only for the bar's buttons, not the controls */
-  #app-mount, .base_pog62O { --top-bar-right-margin: calc(32px * var(--button-count, 0) + var(--button-count, 0) * var(--space-xs)) !important; }
-}
-@container root (style(--m3e-titlebar: 0) or style(--m3e-titlebar: off)) and style(--m3e-wincontrols: off) {
-  .bar_3zSH5d { display: none !important; }
-  #app-mount, .base_pog62O { --top-bar-right-margin: 0px !important; }
-}
-
 /* ── the text space: one centred column (max-width + auto inline margins) ──
    only the messages; the chat bar spans the same width as the messages island above it */
 .scrollerInner_8AE1Qq {
@@ -608,18 +1118,6 @@ body {
   margin-inline: auto !important;
   box-sizing: border-box;
 }
-
-/* ── DM / group calls above the chat ──
-   one island: nothing lighter behind its rounded corners, no line along the resize handle */
-.wrapper_hbKzX7:not(.fullScreen_hbKzX7) { background: transparent !important; box-shadow: none !important; border: 0 !important; }
-.wrapper_hbKzX7:not(.fullScreen_hbKzX7) .callContainer_hbKzX7 { border: 0 !important; border-radius: var(--m3e-island-radius) !important; overflow: hidden; }
-.resizeHandle_hbKzX7 { background: transparent !important; border: 0 !important; box-shadow: none !important; }
-/* dragged tall, the call still leaves the chat bar its room (more with a file attached) */
-/* (only when a chat really sits under the call, as in a DM. A server voice channel page has an empty box there and
-   must keep its full height in every mode, connected or not) */
-.chat_z_gUBg .wrapper_hbKzX7:not(.fullScreen_hbKzX7):has(~ .content_z_gUBg > .chatContent_z_gUBg) { max-height: calc(100% - 200px); }
-.chat_z_gUBg:has(.channelAttachmentArea_iH8bsl) .wrapper_hbKzX7:not(.fullScreen_hbKzX7):has(~ .content_z_gUBg > .chatContent_z_gUBg) { max-height: calc(100% - 400px); }
-.form_z_gUBg { flex-shrink: 0; }
 
 /* ── your messages: right side, accent bubble, mirrored corners ──
    The (long, unrolled) "is this mine?" selector runs ONCE per message row and only sets flags; everything inside reads
@@ -730,6 +1228,14 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
   background-color: var(--m3e-s-high);
   color: var(--m3e-on-s-var);
   font-weight: 600;
+}
+
+/* rows: rounded, inset from the island edge; slim rounded unread / highlight markers */
+.message_SY_P2T, .flashOverlay_EajVQV { border-radius: var(--radius-md); margin-left: 6px; }
+.divider_4TfzT5 { border-width: 2px; border-radius: 2px; }
+.divider_4TfzT5 .content_4TfzT5 { margin-top: -2px; }
+.message_SY_P2T.mentioned_SY_P2T::before, .replying_SY_P2T::before, .ephemeral_SY_P2T::before {
+  width: 2px; border-radius: 2px; height: calc(100% - 24px); top: 12px; left: 6px;
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -880,8 +1386,17 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
 .container_g2fiji { border-radius: 16px !important; background-color: var(--m3e-s-high) !important; border: none !important; }
 
 /* ════════════════════════════════════════════════════════════════
-   CHAT BAR — floating pill island
+   CHAT BAR — its own island under the messages
    ════════════════════════════════════════════════════════════════ */
+.form_z_gUBg { display: flex; flex-direction: column; flex-shrink: 0; width: 100%; margin: 0; padding: 0; }
+.channelBottomBarArea_z_gUBg { margin-top: var(--gap); }
+#app-mount .channelTextArea_z_gUBg { margin: 0; border: none; }
+.stackedBars_2x8-Qn { background: none !important; }
+.slateTextArea_q99V_- { margin-left: 2px; }
+.attachedBars_2x8-Qn { background: none; }
+.typing_U9Tvvz { position: absolute; order: -1; top: calc(-1 * (26px + var(--gap))); left: 0; height: 26px; padding: 0 0 0 var(--space-sm); }
+.wrapper_ST_Y69 { margin: var(--gap) 0 0; height: var(--chatbar-height); padding: 0; border-radius: var(--m3e-island-radius); background-color: var(--m3e-s-low); }
+
 @container root style(--m3e-chatbar: floating) {
   #app-mount .channelTextArea_z_gUBg {
     border-radius: 28px !important;
@@ -896,7 +1411,7 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
     box-shadow: none;
   }
 }
-.channelTextArea_z_gUBg .themedBackground_2x8-Qn { background: transparent !important; }
+.form_z_gUBg .themedBackground_2x8-Qn { background: transparent !important; }
 .attachButton_7TM4SO, .attachButton_2x8-Qn {
   border-radius: 999px !important;
 }
@@ -932,27 +1447,6 @@ li.messageListItem_SY_P2T:is(:last-of-type, :has(+ div, + li > .groupStart_SY_P2
   will-change: rotate;
 }
 .typing_U9Tvvz { font-weight: 500; }
-
-/* ════════════════════════════════════════════════════════════════
-   MEMBER LIST — segmented
-   ════════════════════════════════════════════════════════════════ */
-.member_86es0b.container_J1Adu_ {
-  margin: 0 8px 2px !important;
-  max-width: none !important;
-  background-color: var(--m3e-s);
-  border-radius: 4px !important;
-  overflow: hidden;
-  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), scale var(--m3e-dur-press) var(--m3e-spring-press), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
-}
-.member_86es0b .childContainer_J1Adu_ { border-radius: inherit !important; }
-.membersGroup_86es0b + .member_86es0b.container_J1Adu_ { border-top-left-radius: 16px !important; border-top-right-radius: 16px !important; }
-.member_86es0b.container_J1Adu_:not(:has(+ .member_86es0b)) { border-bottom-left-radius: 16px !important; border-bottom-right-radius: 16px !important; }
-.member_86es0b.container_J1Adu_:hover { background-color: var(--m3e-s-high); }
-.member_86es0b.container_J1Adu_:active { border-radius: 16px !important; }
-.member_86es0b.container_J1Adu_.selected_J1Adu_ { border-radius: 16px !important; background-color: var(--m3e-secondary-c); }
-.container_86es0b [class*="container_g7esM5"] { border-radius: 20px !important; margin-inline: 8px; }
-.membersGroup_86es0b { padding-top: 18px !important; }
-.membersGroup_86es0b h3, .membersGroupName_86es0b { font-weight: 700; letter-spacing: 0.06em; font-size: 11.5px; }
 
 /* ════════════════════════════════════════════════════════════════
    BUTTONS — round by default, press morphs to a smaller corner
