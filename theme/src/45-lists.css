@@ -83,8 +83,9 @@
 .channel_zln_tS.dm_zln_tS [class*="interactive_"]:not([class*="selected_"]):hover { background-color: var(--m3e-s-high); }
 h2 + .channel_zln_tS.dm_zln_tS [class*="interactive_"]:not([class*="selected_"]) { border-top-left-radius: 16px !important; border-top-right-radius: 16px !important; }
 .channel_zln_tS.dm_zln_tS:not(:has(+ .dm_zln_tS)) [class*="interactive_"]:not([class*="selected_"]) { border-bottom-left-radius: 16px !important; border-bottom-right-radius: 16px !important; }
-.channel_zln_tS.dm_zln_tS [class*="selected_"][class*="interactive_"] { background-color: var(--m3e-primary-c) !important; }
-.channel_zln_tS.dm_zln_tS [class*="selected_"] :is([class*="name_"], [class*="subText_"], [class*="closeButton_"]) { color: var(--m3e-on-primary-c) !important; }
+/* the selected conversation keeps the deeper secondary tint, not the channels' bright accent: status icons sit on it,
+   and the idle moon and online dot vanish into the bright fill */
+.channel_zln_tS.dm_zln_tS [class*="selected_"] :is([class*="subText_"], [class*="closeButton_"]) { color: var(--m3e-on-secondary-c) !important; }
 
 /* ════════════════════════════════════════════════════════════════
    MEMBER LIST — segmented
