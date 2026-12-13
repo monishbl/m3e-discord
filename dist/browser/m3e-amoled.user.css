@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         M3E Discord AMOLED
 @namespace    github.com/monishbl/m3e-discord
-@version      2.1.4
+@version      2.1.5
 @description  M3E Discord on pure black: the canvas is #000 and every surface steps down, for OLED screens.
 @author       monishbl
 @license      MIT
@@ -986,7 +986,13 @@ h2 + .channel_zln_tS.dm_zln_tS [class*="interactive_"]:not([class*="selected_"])
    USER PANEL — connected button group, tonal toggles
    ════════════════════════════════════════════════════════════════ */
 .container_g6VwXp { padding: 8px; }
-.accountPopoutButton_g6VwXp { border-radius: 999px !important; }
+/* your name: the button you see is the wrapper (accountPopoutButton is a zero-size anchor) */
+.accountPopoutButtonWrapper_g6VwXp {
+  border-radius: 24px !important;
+  transition: border-radius var(--m3e-dur-effects) var(--m3e-spring-effects), background-color var(--m3e-dur-effectsFast) var(--m3e-spring-effectsFast) !important;
+}
+.accountPopoutButtonWrapper_g6VwXp:hover:not(.plated_g6VwXp) { background-color: var(--m3e-s-high); }
+.accountPopoutButtonWrapper_g6VwXp:active { border-radius: 16px !important; }
 .buttons_g6VwXp { gap: 2px; }
 .buttons_g6VwXp > button,
 .buttons_g6VwXp .audioButtonParent_gKpIZP {
